@@ -10,6 +10,8 @@ import numpy as np, pandas as pd
 H = Path(__file__).resolve().parent
 B = pd.read_csv(H.parent / "reports/suite/report/own_report/own_bench.csv")
 assert B.config.notna().all()
+# Ministral-3 on LPP excluded, as in make_figs.py (LPP embeddings extracted without the language-model weights); the pooled fits read this table
+B = B[~((B.dataset == "lpp_fmri") & B.model_id.str.startswith("mistralai/Ministral-3"))]
 B[["model_id", "config"]].drop_duplicates().to_csv(H / "data/model_to_config.csv", index=False)
 MEAN = ["score_norm", "score_full", "log_ppl"]
 keys = ["config", "dataset"]

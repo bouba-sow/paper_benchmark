@@ -29,6 +29,18 @@ for ax, lab in (("Behavior", "Behavior"), ("Brain", "Brain")):
 n = b.groupby("axis")[["n_models", "n_units"]].first()
 (H / "pooled_table.tex").write_text("\n".join(L) + "\n"); print(n.to_string()); print("\n".join(L))
 
+# ---------------- appendix: robustness of the pooled fit (robust_fits.R -> data/robust_coefficients.csv)
+r = pd.read_csv(H / "data/robust_coefficients.csv")
+LAB = {"base": "As in Table~\\ref{tab:pooled}", "lineage": "Random intercept for model family", "slope": "Random slope of size by dataset",
+       "slope_lin": "Both", "public": "Public models only", "le400M": "Models with at most 400M parameters",
+       "noabove1": "Without Pereira, Broderick, MEG-MASC"}
+R = []
+for s, lab in LAB.items():
+    q = r[r.spec == s]; nm = int(q.n_models.iloc[0])
+    cells = [("--" if (s == "noabove1" and ax == "Behavior") else cell(get(q, t, axis=ax))) for ax in ("Behavior", "Brain") for t in ("memory", "data")]
+    R.append(f"{lab} & {nm} & " + " & ".join(cells) + r" \\")
+(H / "robust_table.tex").write_text("\n".join(R) + "\n"); print("\n".join(R))
+
 # ---------------- matched
 w = pd.read_csv(S / "wrapup/coef_main.csv"); w = w[w.level == "fx_cls"]
 TT = ["Memory", "Data", "Memory:Data", "log_size"]
@@ -66,7 +78,7 @@ def fmt_n(v):
     return f"{v / 1e9:.1f}B".replace(".0B", "B") if v >= 1e9 else f"{v / 1e6:.0f}M"
 def fmt_tok(r):
     if pd.isna(r.train_tokens): return ""
-    v = r.train_tokens; s = f"{v / 1e12:.1f}T" if v >= 1e12 else f"{v / 1e9:.0f}B" if v >= 1e9 else f"{v / 1e6:.0f}M"
+    v = r.train_tokens; s = f"{v / 1e12:.1f}T" if v >= 1e12 else (f"{v / 1e9:.1f}B".replace(".0B", "B") if v < 1e10 else f"{v / 1e9:.0f}B") if v >= 1e9 else f"{v / 1e6:.0f}M"
     return s + ("$^{\\dagger}$" if str(r.train_tokens_estimated).lower() == "true" else "")
 tex = lambda s: s.replace("_", r"\_")
 rows = []; miss = 0

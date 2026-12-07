@@ -34,7 +34,7 @@ for ax, a, lab in zip(axes, ("reading", "brain"), ("Reading times (20 measures)"
     rho = spearmanr(q.lp, q[a]); std = q[q.group == "LLM"]; rs = spearmanr(std.lp, std[a]); ls = linregress(std.lp, std[a])
     out.append(dict(axis=a, n=len(q), slope_per_decade=r.slope, r=r.rvalue, spearman=rho.statistic, p=rho.pvalue,
                     n_std=len(std), slope_std=ls.slope, spearman_std=rs.statistic, p_std=rs.pvalue))
-    ax.set_xscale("log"); ax.set_xlabel("Parameters"); ax.set_ylabel("Median normalised score"); ax.set_title(lab, fontsize=9)
+    ax.set_xscale("log"); ax.set_xlabel("Parameters"); ax.set_ylabel("Median normalized score"); ax.set_title(lab, fontsize=9)
     ax.text(.03, .04 if a == "brain" else .04, f"Spearman $\\rho$ = {rho.statistic:+.2f}", transform=ax.transAxes, fontsize=8)
 axes[1].legend(frameon=False, fontsize=7, loc="upper left", handletextpad=.2)
 fig.tight_layout(); fig.savefig(H / "figures/fig_scaling.pdf"); plt.close(fig)
@@ -43,7 +43,7 @@ print(pd.DataFrame(out).round(4).to_string(index=False))
 fig, ax = plt.subplots(figsize=(5.6, 3.0)); q = C.dropna(subset=["reading", "brain"])
 for g, (name, col, mk) in GROUPS.items():
     s = q[q.group == g]; ax.scatter(s.reading, s.brain, s=10 + 9 * (s.lp - 7), color=col, marker=mk, alpha=.8, lw=0, label=name)
-ax.set_xlabel("Reading: median normalised score"); ax.set_ylabel("Brain: median normalised score")
+ax.set_xlabel("Reading: median normalized score"); ax.set_ylabel("Brain: median normalized score")
 rr = spearmanr(q.reading, q.brain); ax.text(.97, .95, f"$\\rho$ = {rr.statistic:+.2f}", transform=ax.transAxes, ha="right", va="top", fontsize=8)
 ax.legend(frameon=False, fontsize=7.5, loc="center left", bbox_to_anchor=(1.02, .5), handletextpad=.2)
 fig.tight_layout(); fig.savefig(H / "figures/fig_pareto.pdf"); plt.close(fig)
@@ -75,6 +75,9 @@ NAME = {"brown_spr": "Brown, SPR", "dundee_fp": "Dundee, first pass", "dundee_gp
         "pereira_fmri": "Pereira, fMRI", "podcast_ieeg": "Podcast, ECoG", "szewczyk_f2007": "Federmeier et al. (2007), N400",
         "szewczyk_h2019": "Hubbard et al. (2019), N400", "tuckute_fmri": "Tuckute, fMRI"}
 def star(p): return "^{*}" if p < .05 else ""
+# Holm correction within reading measures and within neural datasets (paper text and Table caption)
+from statsmodels.stats.multitest import multipletests
+for c in ("p", "p_std"): U[c] = U.groupby("axis")[c].transform(lambda x: multipletests(x, method="holm")[1])
 L = []
 for a, title in (("reading", "Reading times"), ("brain", "Brain recordings")):
     L.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\textit{{{title}}}}}\\")
@@ -103,7 +106,7 @@ hs = [Line2D([], [], marker="o", ls="", color=c, label=n) for n, c in dict(TY.va
 hs += [Line2D([], [], marker=m, ls="", color="#888888", label=s) for s, m in MK.items()]
 hs += [Line2D([], [], marker="o", ls="", color="#888888", label="Pile (filled)"), Line2D([], [], marker="o", ls="", mfc="none", color="#888888", label="BabyLM (open)")]
 ax.legend(handles=hs, frameon=False, fontsize=7, loc="center left", bbox_to_anchor=(1.02, .5))
-ax.set_xlabel("Reading: median normalised score"); ax.set_ylabel("Brain: median normalised score")
+ax.set_xlabel("Reading: median normalized score"); ax.set_ylabel("Brain: median normalized score")
 fig.tight_layout(); fig.savefig(H / "figures/fig_own_pareto.pdf"); plt.close(fig)
 print(OC.groupby(["corpus", "size", "type"])[["reading", "brain"]].mean().round(3).to_string())
 
@@ -139,7 +142,7 @@ W = B[B.dataset.isin(["podcast_ieeg", "naturalstories_spr"])].pivot_table(index=
 P2 = W.dropna().rename(columns={"podcast_ieeg": "x", "naturalstories_spr": "y"}).join(meta)
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 9})
 fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.3))
-for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "iEEG & SPR"), "AB"):
+for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "ECoG & SPR"), "AB"):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
@@ -147,7 +150,7 @@ for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "iEEG & SPR"), "AB")
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
     for n, (mid, r) in enumerate(F.iterrows()):
         ax.annotate(short(mid), (r.x, r.y), xytext=(6, 6 if n % 2 == 0 else -9), textcoords="offset points", fontsize=6)
-    ax.set_xlabel("BrainSimilarity", fontsize=11); ax.set_ylabel("BehavSimilarity", fontsize=11)
+    ax.set_xlabel("Brain similarity", fontsize=11); ax.set_ylabel("Behavioral similarity", fontsize=11)
     ax.set_title(ttl, fontsize=13, fontweight="bold"); ax.text(-.16, 1.07, let, transform=ax.transAxes, fontsize=17, fontweight="bold")
     ax.set_ylim(top=P.y.max() * 1.32); ax.set_xlim(right=P.x.max() * 1.12)
     h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=5) for n, c in PCOL.values()]
@@ -198,7 +201,7 @@ mdx = MD[MD.network == "md"].groupby("model_id")["rank"].agg(["mean", "size"]); 
 PC = pd.DataFrame({"y": C.reading, "x": mdx}).dropna().join(M2)
 fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.1))
 for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("High WM load", "High LTM load (rare words)", "MD network"),
-                               ("BrainSimilarity", "BrainSimilarity", "BrainSimilarity, MD network\n(mean percentile rank, 2 datasets)")):
+                               ("Brain similarity", "Brain similarity", "Brain similarity, MD network\n(mean percentile rank, 2 datasets)")):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
@@ -206,7 +209,7 @@ for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("High WM load", "High
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
     for n, (mid, r) in enumerate(F.iterrows()):
         ax.annotate(short(mid), (r.x, r.y), xytext=(6, 6 if n % 2 == 0 else -9), textcoords="offset points", fontsize=5.5)
-    ax.set_xlabel(xl, fontsize=10); ax.set_ylabel("BehavSimilarity", fontsize=10); ax.set_title(ttl, fontsize=12, fontweight="bold")
+    ax.set_xlabel(xl, fontsize=10); ax.set_ylabel("Behavioral similarity", fontsize=10); ax.set_title(ttl, fontsize=12, fontweight="bold")
     ax.text(-.17, 1.07, let, transform=ax.transAxes, fontsize=17, fontweight="bold"); ax.set_ylim(top=P.y.max() * 1.3); ax.set_xlim(right=P.x.max() * 1.1)
     print("panel", let, "n", len(P), "rho", round(spearmanr(P.x, P.y).statistic, 3), "front", [short(m) for m in F.index])
 h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=5) for n, c in PCOL.values()]

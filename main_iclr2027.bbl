@@ -1,4 +1,4 @@
-\begin{thebibliography}{88}
+\begin{thebibliography}{94}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -18,6 +18,13 @@ Badr AlKhamissi, Greta Tuckute, Yingtian Tang, Taha Osama~A Binhuraib, Antoine
 \newblock ISBN 979-8-89176-332-6.
 \newblock \doi{10.18653/v1/2025.emnlp-main.1237}.
 \newblock URL \url{https://aclanthology.org/2025.emnlp-main.1237/}.
+
+\bibitem[Antonello et~al.(2023)Antonello, Vaidya, and
+  Huth]{antonello2023scaling}
+Richard Antonello, Aditya Vaidya, and Alexander Huth.
+\newblock Scaling laws for language encoding models in {fMRI}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
 
 \bibitem[Berzak et~al.(2025)Berzak, Malmaud, Shubi, Meiri, Lion, and
   Levy]{berzak2025onestop}
@@ -221,6 +228,11 @@ Adam Goodkind and Klinton Bicknell.
 \newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
   Computational Linguistics (CMCL)}, pp.\  10--18, 2018.
 
+\bibitem[Grattafiori et~al.(2024)]{grattafiori2024llama3}
+Aaron Grattafiori et~al.
+\newblock The {Llama} 3 herd of models.
+\newblock \emph{arXiv preprint arXiv:2407.21783}, 2024.
+
 \bibitem[Gu \& Dao(2024)Gu and Dao]{gu2024mamba}
 Albert Gu and Tri Dao.
 \newblock Mamba: Linear-time sequence modeling with selective state spaces.
@@ -330,6 +342,12 @@ Tatsuki Kuribayashi, Yohei Oseki, Takumi Ito, Ryo Yoshida, Masayuki Asahara,
 \newblock Lower perplexity is not always human-like.
 \newblock In \emph{Proceedings of ACL-IJCNLP}, pp.\  5203--5217, 2021.
 
+\bibitem[Kuribayashi et~al.(2022)Kuribayashi, Oseki, Brassard, and
+  Inui]{kuribayashi2022context}
+Tatsuki Kuribayashi, Yohei Oseki, Ana Brassard, and Kentaro Inui.
+\newblock Context limitations make neural language models more human-like.
+\newblock In \emph{Proceedings of EMNLP}, pp.\  10421--10436, 2022.
+
 \bibitem[Levy(2008)]{levy2008expectation}
 Roger Levy.
 \newblock Expectation-based syntactic comprehension.
@@ -414,6 +432,13 @@ Jonas {Mayer Martins}, Ali~Hamza Bashir, Muhammad~Rehan Khalid, and Lisa
 \newblock In \emph{Proceedings of the First BabyLM Workshop}, pp.\  454--468,
   Suzhou, China, 2025. Association for Computational Linguistics.
 
+\bibitem[Merkx \& Frank(2021)Merkx and Frank]{merkx2021human}
+Danny Merkx and Stefan~L. Frank.
+\newblock Human sentence processing: Recurrence or attention?
+\newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
+  Computational Linguistics}, pp.\  12--22, 2021.
+\newblock \doi{10.18653/v1/2021.cmcl-1.2}.
+
 \bibitem[Oh \& Schuler(2023{\natexlab{a}})Oh and
   Schuler]{ohschuler2023twobillion}
 Byung-Doh Oh and William Schuler.
@@ -427,6 +452,16 @@ Byung-Doh Oh and William Schuler.
   provide a poorer fit to human reading times?
 \newblock \emph{Transactions of the Association for Computational Linguistics},
   11:\penalty0 336--350, 2023{\natexlab{b}}.
+
+\bibitem[Pasquiou et~al.(2022)Pasquiou, Lakretz, Hale, Thirion, and
+  Pallier]{pasquiou2022neural}
+Alexandre Pasquiou, Yair Lakretz, John~T. Hale, Bertrand Thirion, and
+  Christophe Pallier.
+\newblock Neural language models are not born equal to fit brain data, but
+  training helps.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  17499--17516, 2022.
 
 \bibitem[Peng et~al.(2023)Peng, Alcaide, Anthony, Albalak, Arcadinho,
   et~al.]{peng2023rwkv}
@@ -510,6 +545,11 @@ Noam Siegelman, Sascha Schroeder, Cengiz Acart{\"u}rk, Hee-Don Ahn, Svetlana
 Nathaniel~J. Smith and Roger Levy.
 \newblock The effect of word predictability on reading time is logarithmic.
 \newblock \emph{Cognition}, 128\penalty0 (3):\penalty0 302--319, 2013.
+
+\bibitem[Su et~al.(2024)Su, Ahmed, Lu, Pan, Bo, and Liu]{su2024roformer}
+Jianlin Su, Murtadha Ahmed, Yu~Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu.
+\newblock {RoFormer}: Enhanced transformer with rotary position embedding.
+\newblock \emph{Neurocomputing}, 568:\penalty0 127063, 2024.
 
 \bibitem[Szewczyk \& Federmeier(2022)Szewczyk and
   Federmeier]{szewczyk2022context}
