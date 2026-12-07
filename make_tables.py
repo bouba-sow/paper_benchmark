@@ -20,8 +20,9 @@ def get(d, term, **kw):
 # ---------------- pooled
 # benchmark with our models in place of the Lanni-ni releases
 # seeds of one configuration = one model (user 2026-12-07): fits.R on data/own_bench_seedmean.csv (seedmean.py)
-b = pd.read_csv(H / "data/own_bench_seedmean_coefficients_noppl.csv"); b = b[(b.fixed == "md") & (b.random == "indep")]
-T = ["memory", "data", "memory:data", "log_params", "ssm_rnn", "memory+data+memory:data"]
+# state-space / recurrent models counted as standard models, no separate indicator (user 2026-12-07): fits.R with SSM=standard
+b = pd.read_csv(H / "data/own_bench_seedmean_coefficients_noppl_nossm.csv"); b = b[(b.fixed == "md") & (b.random == "indep")]
+T = ["memory", "data", "memory:data", "log_params"]
 L = []
 for ax, lab in (("Behavior", "Behavior"), ("Brain", "Brain")):
     L.append(f"\\quad {lab} & " + " & ".join(cell(get(b, t, axis=ax)) for t in T) + r" \\")

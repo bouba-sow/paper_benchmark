@@ -112,7 +112,7 @@ import statsmodels.formula.api as smf
 def pooled(D, lab):
     for a in ("reading", "brain"):
         d = D[(D.axis == a) & (D.valid_constraint != False)].copy()
-        m = smf.ols("score_norm ~ memory * data + log_params + ssm_rnn + dataset", d).fit(cov_type="cluster", cov_kwds={"groups": d.model_id.astype("category").cat.codes})
+        m = smf.ols("score_norm ~ memory * data + log_params + dataset", d).fit(cov_type="cluster", cov_kwds={"groups": d.model_id.astype("category").cat.codes})
         print(f"{lab:28s} {a:8s} n_models {d.model_id.nunique():3d}  memory {m.params['memory']:+.3f} (p={m.pvalues['memory']:.3f})  data {m.params['data']:+.3f} (p={m.pvalues['data']:.3f})  log_params {m.params['log_params']:+.3f}")
 pooled(B, "as coded")
 pooled(B[~((B.family == "attnc") & (B.memory == 0))], "without our standard models")
@@ -214,7 +214,7 @@ axes[0].legend(handles=h1, title="Model group", fontsize=6.5, title_fontsize=6.5
 fig.tight_layout(); fig.savefig(H / "figures/fig_where.pdf"); fig.savefig(H / "figures/fig_where.png", dpi=100); plt.close(fig)
 
 def reg(d, y, lab, fe=None):
-    d = d[d.valid_constraint != False].dropna(subset=[y]); f = f"{y} ~ memory * data + log_params + ssm_rnn" + (f" + {fe}" if fe else "")
+    d = d[d.valid_constraint != False].dropna(subset=[y]); f = f"{y} ~ memory * data + log_params" + (f" + {fe}" if fe else "")
     kw = dict(cov_type="cluster", cov_kwds={"groups": d.model_id.astype("category").cat.codes}) if fe else dict(cov_type="HC3")
     m = smf.ols(f, d).fit(**kw)
     print(f"{lab:44s} n {d.model_id.nunique():3d}  memory {m.params['memory']:+.3f} (p={m.pvalues['memory']:.3f})  data {m.params['data']:+.3f} (p={m.pvalues['data']:.3f})  log_params {m.params['log_params']:+.3f} (p={m.pvalues['log_params']:.3f})")
