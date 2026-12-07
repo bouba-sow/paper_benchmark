@@ -177,7 +177,7 @@ A comparison across models that differ in so many ways cannot settle the questio
 \subsection{Constrained models do not beat their own standard versions}
 \label{sec:results-matched}
 
-Within a matched cell, the constrained and the standard model share size, corpus, tokenizer, recipe and seed, and differ only in the attention mechanism (Table~\ref{tab:matched}, top; Figure~\ref{fig:ownpareto}). Averaged over the three mechanisms, the constrained models differ from their standard counterparts by $+.008$ on reading behavior ($p=.10$) and by $+.019$ on brain data ($p=.48$). To give a sense of scale, in the same fit a tenfold increase in parameters changes behavioral similarity by $-.067$ and brain similarity by $+.411$. Taken one at a time, ALiBi shows the largest difference on reading behavior ($+.014$, $p=.025$ before correction for the three mechanisms tested, $p=.17$ after), the forgetting gate a smaller one ($+.009$) and stick-breaking attention none ($+.002$). None of the three differs from the standard model on brain data. Training on BabyLM instead of the Pile raises behavioral similarity slightly ($+.016$, $p=.07$), an estimate that depends heavily on a single measure, first-pass duration in OneStop.
+Within a matched cell, the constrained and the standard model share size, corpus, tokenizer, recipe and seed, and differ only in the attention mechanism (Table~\ref{tab:matched}, top). Averaged over the three mechanisms, the constrained models differ from their standard counterparts by $+.008$ on reading behavior ($p=.10$) and by $+.019$ on brain data ($p=.48$). To give a sense of scale, in the same fit a tenfold increase in parameters changes behavioral similarity by $-.067$ and brain similarity by $+.411$. Taken one at a time, ALiBi shows the largest difference on reading behavior ($+.014$, $p=.025$ before correction for the three mechanisms tested, $p=.17$ after), the forgetting gate a smaller one ($+.009$) and stick-breaking attention none ($+.002$). None of the three differs from the standard model on brain data. Training on BabyLM instead of the Pile raises behavioral similarity slightly ($+.016$, $p=.07$), an estimate that depends heavily on a single measure, first-pass duration in OneStop.
 
 \begin{table}[t]
 \centering
@@ -192,13 +192,6 @@ Within a matched cell, the constrained and the standard model share size, corpus
 \bottomrule
 \end{tabular}
 \end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.8\linewidth]{figures/fig_own_pareto.pdf}
-\caption{Brain similarity against behavioral similarity in the matched cells. Large markers are means over seeds of one configuration (attention type, size, corpus); small markers are individual models. Within a size and corpus, the constrained models fall next to their standard version.}
-\label{fig:ownpareto}
-\end{figure}
 
 \subsection{Where memory should matter: demanding words, rare words and the multiple-demand network}
 \label{sec:results-where}
