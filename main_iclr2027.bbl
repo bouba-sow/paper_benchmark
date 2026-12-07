@@ -1,4 +1,4 @@
-\begin{thebibliography}{87}
+\begin{thebibliography}{88}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -275,6 +275,14 @@ Michael~Y. Hu, Aaron Mueller, Candace Ross, Adina Williams, Tal Linzen, Chengxu
 \newblock In \emph{Proceedings of the 2nd BabyLM Challenge at CoNLL}, pp.\
   1--21, 2024.
 \newblock arXiv:2412.05149.
+
+\bibitem[Hubbard et~al.(2019)Hubbard, Rommers, Jacobs, and
+  Federmeier]{hubbard2019downstream}
+Ryan~J. Hubbard, Joost Rommers, Cassandra~L. Jacobs, and Kara~D. Federmeier.
+\newblock Downstream behavioral and electrophysiological consequences of word
+  prediction on recognition memory.
+\newblock \emph{Frontiers in Human Neuroscience}, 13:\penalty0 291, 2019.
+\newblock \doi{10.3389/fnhum.2019.00291}.
 
 \bibitem[Huebner et~al.(2021)Huebner, Sulem, Fischer, and
   Roth]{huebner2021babyberta}

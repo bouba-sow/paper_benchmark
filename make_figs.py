@@ -8,7 +8,9 @@ from scipy.stats import spearmanr, linregress
 import re
 H = Path(__file__).resolve().parent; ROOT = H.parent
 # benchmark = public models + our trained suite (own_bench.csv: bench.csv with every Lanni-ni model removed and our models added; user 2026-12-07)
-B = pd.read_csv(ROOT / "reports/suite/report/own_report/own_bench.csv")
+# seeds of one configuration = one model (user 2026-12-07): data/own_bench_seedmean.csv from seedmean.py (104 models)
+B = pd.read_csv(H / "data/own_bench_seedmean.csv")
+CFG = pd.read_csv(H / "data/model_to_config.csv").set_index("model_id").config   # trained network -> model (configuration)
 B["axis"] = B.modality.map({"behavioral": "reading", "neural": "brain"})
 # Ministral-3 on LPP excluded (user 2026-12-07: LPP embeddings extracted without the language-model weights); also in build_base.py for the next rebuild
 B = B[~((B.dataset == "lpp_fmri") & B.model_id.str.startswith("mistralai/Ministral-3"))]
@@ -121,9 +123,9 @@ PCOL = {"LLM": ("Standard LLM", "#1f77b4"), "Memory-Constrained": ("Memory-Const
         "Constrained-BabyLM": ("Constrained-BabyLM", "#9467bd"), "BabyLM": ("BabyLM", "#2ca02c")}
 def short(m):
     s = m.rstrip("/").split("/")[-1]
-    if "/attnc/" in m:                                                   # our models: type, size, corpus
-        t, z = re.match(r"(?:babylm_)?(.+?)_(125m|2l|4l)_s\d+$", s).groups()
-        return {"vanilla_rope": "Ours-Standard", "alibi": "Ours-ALiBi", "forget": "Ours-Forgetting", "stickbreaking": "Ours-StickBreaking"}.get(t, t) + "-" + {"2l": "27M", "4l": "46M", "125m": "125M"}[z] + ("-BabyLM" if "babylm" in m else "")
+    if re.fullmatch(r"[a-z0-9]+:[a-z]+:\d+M", m):                       # our models (configuration set:type:size)
+        st, t, z = m.split(":")
+        return {"vanilla": "Ours-Standard", "alibi": "Ours-ALiBi", "forget": "Ours-Forgetting", "stickbreaking": "Ours-StickBreaking"}[t] + "-" + z + ("-BabyLM" if st.startswith("b") else "")
     for a, b in (("babylm-baseline-", "BabyLM-"), ("-deduped", ""), ("-hf", ""), ("-pile", ""), ("gpt-bert", "GPTBERT"), ("rwkv-4-", "RWKV4-"), ("_", "-")):
         s = s.replace(a, b)
     return s
@@ -164,13 +166,15 @@ def read_bins(kind, pat="bins_s*.csv"):
     c = pd.concat(pd.read_csv(f) for f in glob.glob(str(RES / kind / "ceilings" / "*" / "dlt_ceilings.csv")))
     d = d.merge(c[["dataset", "measure", "bin", "dll_ceiling_refit"]], on=["dataset", "measure", "bin"])
     d["norm"] = d.delta_ll_refit_per_obs / d.dll_ceiling_refit                 # within-bin refit / the bin's own refit ceiling
-    return d[d.model_id.isin(M2.index)]
+    d["model_id"] = d.model_id.map(CFG)                                        # seeds -> model: mean over seeds
+    d = d[d.model_id.isin(M2.index)]
+    return d.groupby(["dataset", "measure", "bin", "model_id"], as_index=False).norm.mean()
 DL = read_bins("dlt"); FQ = read_bins("freq")
 def podcast_bins(kind):                                                      # PRE-RERUN scores (2026-11-26, no proximity confound): provisional
     p = pd.read_csv(RES / kind / "wholebrain/podcast/bins_wholebrain.csv"); c = pd.read_csv(RES / kind / "wholebrain/podcast/dlt_ceilings_wholebrain.csv").iloc[0]
     out = {}
     for b in ("easy-easy", "any-hard"):
-        q = p[p.bin == b].set_index("model_id").delta_ll_per_obs
+        q = p[p.bin == b].assign(model_id=lambda x: x.model_id.map(CFG)).dropna(subset=["model_id"]).groupby("model_id").delta_ll_per_obs.mean()
         if f"dll_ceiling__{b}" in c.index: ce = c[f"dll_ceiling__{b}"]
         else:                                                              # any-hard ceiling = pair-weighted mean of the two bins that contain a hard word
             w = np.array([c["n_test__easy-hard"], c["n_test__hard-hard"]]); ce = (w * np.array([c["dll_ceiling__easy-hard"], c["dll_ceiling__hard-hard"]])).sum() / w.sum()
@@ -180,9 +184,10 @@ PD, PF = podcast_bins("dlt"), podcast_bins("freq")
 # MD network: percentile rank of the raw score within dataset (LPP, NS-fMRI; current), language network alongside
 md_rows = []
 for ds, f in (("lpp", "rsa/lpp/scores_lag5_xrun_md0.1_merged.csv"), ("ns_fmri", "rsa/ns_fmri/scores_lag5_xstory.csv")):
-    s = pd.read_csv(RES / f); s = s[(s.representation == "wholenet_no0") & s.model_id.isin(M2.index)]
+    s = pd.read_csv(RES / f); s = s[s.representation == "wholenet_no0"].drop_duplicates(["network", "model_id"])
     if ds == "lpp": s = s[~s.model_id.str.startswith("mistralai/Ministral-3")]
-    s = s.drop_duplicates(["network", "model_id"])
+    s = s.assign(model_id=s.model_id.map(CFG)); s = s[s.model_id.isin(M2.index)]
+    s = s.groupby(["network", "model_id"], as_index=False).delta_ll_per_obs.mean()          # seeds -> model
     for net, g in s.groupby("network"):
         md_rows.append(pd.DataFrame(dict(dataset=ds, network=net, model_id=g.model_id.values, raw=g.delta_ll_per_obs.values, rank=g.delta_ll_per_obs.rank(pct=True).values)))
 MD = pd.concat(md_rows)

@@ -19,7 +19,8 @@ def get(d, term, **kw):
 
 # ---------------- pooled
 # benchmark with our models in place of the Lanni-ni releases
-b = pd.read_csv(S / "report/own_report/own_bench_coefficients_noppl.csv"); b = b[(b.fixed == "md") & (b.random == "indep")]
+# seeds of one configuration = one model (user 2026-12-07): fits.R on data/own_bench_seedmean.csv (seedmean.py)
+b = pd.read_csv(H / "data/own_bench_seedmean_coefficients_noppl.csv"); b = b[(b.fixed == "md") & (b.random == "indep")]
 T = ["memory", "data", "memory:data", "log_params", "ssm_rnn", "memory+data+memory:data"]
 L = []
 for ax, lab in (("Behavior", "Behavior"), ("Brain", "Brain")):
@@ -70,7 +71,7 @@ tex = lambda s: s.replace("_", r"\_")
 rows = []; miss = 0
 for g, title in (("LLM", "Standard LLMs"), ("Memory-Constrained", "Memory-Constrained"), ("BabyLM", "BabyLM"), ("Constrained-BabyLM", "Constrained-BabyLM")):
     q = B[B.group == g].copy(); q["fo"] = q.family.map(lambda f: list(FAM).index(f)); q = q.sort_values(["fo", "n_params", "model_id"])
-    rows.append(rf"\multicolumn{{6}}{{l}}{{\textbf{{{title}}} ({len(q)})}} \\" + "\n" + r"\midrule")
+    rows.append(rf"\multicolumn{{6}}{{l}}{{\textbf{{{title}}} ({q.config.nunique()})}} \\" + "\n" + r"\midrule")
     prev = None
     own = q[q.family == "attnc"]; q = q[q.family != "attnc"]
     if len(own):                                                             # our models: one row per configuration, HuggingFace id left empty for now
@@ -87,4 +88,4 @@ for g, title in (("LLM", "Standard LLMs"), ("Memory-Constrained", "Memory-Constr
     rows.append(r"\midrule")
 (H / "model_table_rows.tex").write_text("\n".join(rows[:-1]) + "\n")
 print("model table:", len(B), "models;", miss, "not in the old table:", [m for m in B.model_id if m not in OLD][:12])
-print(B.group.value_counts().to_dict())
+print(B.group.value_counts().to_dict(), "| models (configurations):", B.groupby("group").config.nunique().to_dict())
