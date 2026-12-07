@@ -1,0 +1,42 @@
+\section{Robustness Without the Noise Reference}
+\label{app:robust-z}
+
+\input{sections/summary_z_table}
+
+The split-half reference rescales each dataset unit by a constant. It sets the weight of a unit in the medians and the scale of the coefficients, but it is not an upper bound for multichannel datasets (Appendix~\ref{app:rsa-ceilings}). Table~\ref{tab:summary-z} repeats the all-datasets fits of Table~\ref{tab:summary} with an outcome that uses no reference: the robust $z$ score of the raw $\Delta\ell$ over models, computed within each dataset unit. Coefficients are then in standard deviations of model scores.
+
+The behavioral advantage of both constraints remains (memory $+.29$, data $+.48$, Constrained-BabyLM $+.29$, all $p<.05$, negative interaction), and so does the size dissociation. On the brain side, the memory constraint is associated with lower similarity ($-.47$, $p=.014$), the data constraint is not reliable ($-.43$, $p=.089$), and so is the Constrained-BabyLM contrast ($-.51$, $p=.016$). No constraint is associated with higher brain similarity under either outcome.
+
+\section{Natural Stories and Podcast Alone}
+\label{app:two-datasets}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.62\linewidth]{figures/rsa_ns_podcast_pareto.pdf}
+\caption{Brain similarity (Podcast ECoG, language network) against behavioral similarity (Natural Stories self-paced reading) for 118 models, each divided by the split-half reference of its dataset. Layout as in Figure~\ref{fig:method}B.}
+\label{fig:ns-podcast}
+\end{figure}
+
+\input{sections/rsa_two_table}
+
+Natural Stories and Podcast are the two naturalistic datasets with every word pair in the RDM (about 10,200 and 5,100 words), and the two used for the syntactic-load bins. On these two alone (Figure~\ref{fig:ns-podcast}), the front runs from Forgetting-Pile-4L, a four-layer forgetting-attention model, through Forgetting-BabyLM100M-4L and three GPT-BERT BabyLM models, to Standard LLMs (GPT-2-medium, RWKV-4, Pythia-1B, Qwen3-4B, Ministral-3-3B and 8B). At matched scale (Table~\ref{tab:rsa-two}), the data constraint is associated with higher behavioral similarity ($+.014$, $p<.001$), the memory constraint is positive but not reliable, and both constraints are associated with lower brain similarity (about $-.30$ each, $p<.001$).
+
+\section{Multiple-Demand Network}
+\label{app:md}
+
+\paragraph{Units.} \emph{Pereira}: voxels of the MD atlas released with the dataset \citep{pereira2018toward}, concatenated over the participants of each passage set, as for the language atlas. \emph{Podcast}: all electrodes were re-extracted; an electrode is assigned to the MD network if it is word-responsive, not in one of the five language regions, and within 10\,mm of a voxel with probability $\geq.1$ in the probabilistic MD atlas of the online supplement to \citet{lipkin2022probabilistic} \citep{lipkin2023mdtom}, built from a spatial working-memory localizer (harder $>$ easier) in 691 participants. \emph{LPP}: the voxels with probability $\geq.1$ in the same atlas, outside the language atlas, concatenated over all participants as for the language network. \emph{Natural Stories}: the participant-averaged profile over the 20 MD regions released with the dataset (both hemispheres; language: the six left-hemisphere language regions). \emph{Tuckute} (sensitivity analysis only): the mean response of the functionally localized MD regions of both hemispheres, against the mean of the left-hemisphere language regions; both are group-level item means. All other choices (model RDM, confounds, folds, pairs) are those of the main analysis.
+
+\paragraph{Why ranks.} MD split-half references are 3--15 times smaller than the language references (Pereira: $\Delta\ell$ $.00048$ and $.00053$ for the two passage sets, about a third of the language reference; LPP $.017$ against $.062$; Natural Stories $.0025$ against $.0132$), and in Pereira and Podcast they are noisy, so normalized MD scores reach 5 to 60 times the reference. The outcome of Table~\ref{tab:summary} is therefore the percentile rank of each model's raw $\Delta\ell$ within each dataset and network, which uses no reference and gives each dataset the same weight.
+
+\input{sections/md_dataset_table}
+
+\paragraph{Per dataset.} Table~\ref{tab:md-datasets} fits each dataset separately. In every dataset the constraint coefficients are nearly the same on the two networks (data constraint: Pereira $-.100$ and $-.098$, Podcast $-.163$ and $-.142$, LPP $-.256$ and $-.236$, Natural Stories $-.305$ and $-.250$, language and MD), and none is positive on the MD network. \paragraph{Tuckute.} An earlier version of this analysis used Tuckute instead of LPP and Natural Stories. In Tuckute no model predicts the MD response beyond length and frequency (31--42\% of models score above 0 in each group), and its noise-level ranks pull the MD coefficients towards zero: with Tuckute added to the four datasets, the MD coefficients shrink (memory $-.072$, $p=.073$; data $-.141$, $p=.008$; Constrained-BabyLM $-.072$, $p=.12$) and the network difference stays unreliable (Constrained-BabyLM $+.069$, $p=.11$).
+
+\section{Story-Listening fMRI: LPP and Natural Stories}
+\label{app:continuous}
+
+Both datasets record continuous listening, with one volume every 2\,s and no response per word. \emph{LPP} \citep{li2022lepetitprince}: 48 English-speaking participants heard the whole story in nine runs. An item is a sentence, represented by the volume 5\,s after its offset; the 11\% of sentences that end in the same volume as another sentence are merged with it, so that no two items share a volume (1,410 items). The pattern concatenates every participant's language-atlas voxels (1,570 per participant) or MD voxels (Appendix~\ref{app:md}). \emph{Natural Stories fMRI} \citep{shain2020fmri}: 78 participants each heard some of eight stories (7 to 60 per story); the release contains only the time courses of six left-hemisphere language and 20 MD regions. An item is a volume whose window (5 to 7\,s earlier) contains at least one word (1,301 items); because each story has its own listeners, the pattern is the participant-averaged profile over the regions, a feature space that all stories share. Confounds are the absolute differences in word count, mean word length, mean word frequency, sound power (Natural Stories) or duration (LPP) and time in the run.
+
+\paragraph{Why only pairs across runs or stories.} Within a run, two items close in time share slow signal drifts, and the cached in-context states of the models encode the position in the run. Both create RDM structure that has nothing to do with content: when same-run pairs at least 20\,s apart are kept, the model rankings on the MD network change with the lag and the gap (Spearman $\rho=.12$ to $.94$ with the cross-run rankings; Natural Stories within-story pairs: $\rho=-.05$ on the language network, $-.90$ on the MD network). With pairs across runs (LPP) or stories (Natural Stories) only, and folds over runs (three folds of three runs) or stories (four folds of two), the rankings no longer depend on these choices: $\rho\geq.99$ between lags of 4, 5 and 6\,s, with and without merging, and between MD thresholds of .1 and .2, on both networks. The split-half reference halves the participants within each run or story set.
+
+\paragraph{Inclusion.} The criteria were fixed before any matched-scale fit that included these datasets: a language-network reference clearly above zero across splits, model rankings stable across the analysis choices above ($\rho\geq.9$), and the design given here, with the MD threshold of Podcast. Both datasets meet them. Language-network references: LPP $\Delta\ell=.062$ (SD over splits $.001$), Natural Stories $.0132$ ($.0027$); MD references $.017$ and $.0025$ (SD $.0006$ and $.0005$). The median Standard LLM reaches .11 (LPP) and .08 (Natural Stories) of the language-network reference.

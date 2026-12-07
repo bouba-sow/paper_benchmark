@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Matched-scale regression with the training checkpoints of Pythia (ten sizes, steps 128--128{,}000) and of the BabyLM
+GPT-2 baseline (29 checkpoints, 1M--1B words) added to the original models. Behavior: surprisal RDM, 16 reading measures; brain:
+whole-network embedding RDM, the ten neural datasets. Perplexity is computed the same way for checkpoints and original models
+(Appendix~\ref{app:checkpoints}); the \emph{Original} columns equal the all-datasets rows of Table~\ref{tab:summary}. Random intercepts for the dataset unit, the model lineage and the
+model within its lineage (a training run's checkpoints share one model intercept); REML, Satterthwaite $t$-tests.
+Coefficient (SE); reference: Standard LLM. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$.}
+\label{tab:rsa-ckpt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Behavior} & \multicolumn{2}{c}{Brain} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Original & + checkpoints & Original & + checkpoints \\
+\midrule
+Memory constraint $\beta_M$ & $+.025^{*}$ (.011) & $+.024^{*}$ (.011) & $-.145$ (.076) & $+.003$ (.077) \\
+Data constraint $\beta_D$ & $+.032^{*}$ (.015) & $+.036^{*}$ (.016) & $-.192$ (.096) & $-.112$ (.090) \\
+Interaction $\beta_{MD}$ & $-.031$ (.016) & $-.037^{*}$ (.017) & $+.090$ (.113) & $+.099$ (.113) \\
+$\log_{10}$ parameters $\beta_S$ & $-.034^{***}$ (.004) & $-.020^{***}$ (.002) & $+.143^{**}$ (.045) & $+.023$ (.024) \\
+$\log_{10}$ perplexity $\beta_P$ & $-.031^{***}$ (.005) & $-.021^{***}$ (.002) & $-.173^{**}$ (.054) & $-.429^{***}$ (.028) \\
+\midrule
+Checkpoints added & 0 & 119 & 0 & 119 \\
+Rows (of which checkpoints) & 1,888 (0) & 3,792 (1,904) & 1,170 (0) & 2,360 (1,190) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -142,21 +142,6 @@ Andrea~Gregor de~Varda, Yevgeni Berzak, Evelina Fedorenko, and Roger Levy.
 \newblock bioRxiv preprint, posted August 25, 2026,
   \url{https://doi.org/10.64898/2026.08.21.746238}, 2026.
 
-\bibitem[Demberg \& Keller(2008)Demberg and Keller]{demberg2008data}
-Vera Demberg and Frank Keller.
-\newblock Data from eye-tracking corpora as evidence for theories of syntactic
-  processing complexity.
-\newblock \emph{Cognition}, 109\penalty0 (2):\penalty0 193--210, 2008.
-
-\bibitem[Diachek et~al.(2020)Diachek, Blank, Siegelman, Affourtit, and
-  Fedorenko]{diachek2020domain}
-Evgeniia Diachek, Idan Blank, Matthew Siegelman, Josef Affourtit, and Evelina
-  Fedorenko.
-\newblock The domain-general multiple demand ({MD}) network does not support
-  core aspects of language comprehension: a large-scale {fMRI} investigation.
-\newblock \emph{Journal of Neuroscience}, 40\penalty0 (23):\penalty0
-  4536--4550, 2020.
-
 \bibitem[Duncan(2010)]{duncan2010multiple}
 John Duncan.
 \newblock The multiple-demand ({MD}) system of the primate brain: mental
@@ -185,14 +170,6 @@ Evelina Fedorenko, John Duncan, and Nancy Kanwisher.
   cortex.
 \newblock \emph{Proceedings of the National Academy of Sciences}, 110\penalty0
   (41):\penalty0 16616--16621, 2013.
-
-\bibitem[Fedorenko et~al.(2016)Fedorenko, Scott, Brunner, Coon, Pritchett,
-  Schalk, and Kanwisher]{fedorenko2016neural}
-Evelina Fedorenko, Terri~L. Scott, Peter Brunner, William~G. Coon, Brianna
-  Pritchett, Gerwin Schalk, and Nancy Kanwisher.
-\newblock Neural correlate of the construction of sentence meaning.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 113\penalty0
-  (41):\penalty0 E6256--E6262, 2016.
 
 \bibitem[Frank et~al.(2013)Frank, Fernandez~Monsalve, Thompson, and
   Vigliocco]{frank2013reading}
@@ -315,6 +292,12 @@ Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
   Research}, pp.\  20617--20642, 2024.
 \newblock arXiv:2405.07987.
 
+\bibitem[Kennedy et~al.(2003)Kennedy, Hill, and Pynte]{kennedy2003dundee}
+Alan Kennedy, Robin Hill, and Jo{\"e}l Pynte.
+\newblock The dundee corpus.
+\newblock In \emph{Proceedings of the 12th European Conference on Eye
+  Movement}, 2003.
+
 \bibitem[Keshev et~al.(2025)Keshev, Cartner, Meltzer-Asscher, and
   Dillon]{keshev2025working}
 Maayan Keshev, Mandy Cartner, Aya Meltzer-Asscher, and Brian Dillon.
@@ -357,11 +340,35 @@ Jiaxin Li, Michael Hahn, and Vera Demberg.
   lossy-context surprisal.
 \newblock \emph{Journal of Memory and Language}, 152:\penalty0 104816, 2027.
 
-\bibitem[Lin et~al.(2025)Lin, Nikishin, He, and Courville]{lin2025forgetting}
+\bibitem[Li et~al.(2022)Li, Bhattasali, Zhang, Franzluebbers, Luh, Spreng,
+  Brennan, Yang, Pallier, and Hale]{li2022lepetitprince}
+Jixing Li, Shohini Bhattasali, Shulin Zhang, Berta Franzluebbers, Wen-Ming Luh,
+  R.~Nathan Spreng, Jonathan~R. Brennan, Yiming Yang, Christophe Pallier, and
+  John Hale.
+\newblock Le petit prince multilingual naturalistic {fMRI} corpus.
+\newblock \emph{Scientific Data}, 9:\penalty0 530, 2022.
+
+\bibitem[Lin \& Schuler(2026)Lin and Schuler]{linschuler2026surprisal}
+Yi-Chien Lin and William Schuler.
+\newblock Surprisal from larger transformer-based language models predicts
+  {fMRI} data more poorly.
+\newblock In \emph{Proceedings of the 19th Conference of the European Chapter
+  of the Association for Computational Linguistics (Volume 2: Short Papers)},
+  2026.
+\newblock arXiv:2506.11338.
+
+\bibitem[Lin et~al.(2025{\natexlab{a}})Lin, Zhu, and Schuler]{lin2025vectors}
+Yi-Chien Lin, Hongao Zhu, and William Schuler.
+\newblock Vectors from larger language models predict human reading time and
+  {fMRI} data more poorly when dimensionality expansion is controlled,
+  2025{\natexlab{a}}.
+
+\bibitem[Lin et~al.(2025{\natexlab{b}})Lin, Nikishin, He, and
+  Courville]{lin2025forgetting}
 Zhixuan Lin, Evgenii Nikishin, Xu~Owen He, and Aaron Courville.
 \newblock Forgetting transformer: Softmax attention with a forget gate.
 \newblock In \emph{The Thirteenth International Conference on Learning
-  Representations (ICLR)}, 2025.
+  Representations (ICLR)}, 2025{\natexlab{b}}.
 \newblock arXiv:2503.02130.
 
 \bibitem[Lipkin et~al.(2022)Lipkin, Tuckute, et~al.]{lipkin2022probabilistic}
@@ -398,16 +405,6 @@ Jonas {Mayer Martins}, Ali~Hamza Bashir, Muhammad~Rehan Khalid, and Lisa
   language models.
 \newblock In \emph{Proceedings of the First BabyLM Workshop}, pp.\  454--468,
   Suzhou, China, 2025. Association for Computational Linguistics.
-
-\bibitem[Nieuwland et~al.(2018)Nieuwland, Politzer-Ahles, Heyselaar, Segaert,
-  Darley, Kazanina, Von Grebmer Zu~Wolfsthurn, Bartolozzi,
-  et~al.]{nieuwland2018largescale}
-Mante~S. Nieuwland, Stephen Politzer-Ahles, Evelien Heyselaar, Katrien Segaert,
-  Emily Darley, Nina Kazanina, Sarah Von Grebmer Zu~Wolfsthurn, Federica
-  Bartolozzi, et~al.
-\newblock Large-scale replication study reveals a limit on probabilistic
-  prediction in language comprehension.
-\newblock \emph{eLife}, 7:\penalty0 e33468, 2018.
 
 \bibitem[Oh \& Schuler(2023{\natexlab{a}})Oh and
   Schuler]{ohschuler2023twobillion}
@@ -466,14 +463,14 @@ Heiko~H. Sch{\"u}tt, Alexander~D. Kipnis, J{\"o}rn Diedrichsen, and Nikolaus
 \newblock Statistical inference on representational geometries.
 \newblock \emph{eLife}, 12:\penalty0 e82566, 2023.
 
-\bibitem[Shain et~al.(2022)Shain, Blank, Fedorenko, Gibson, and
-  Schuler]{shain2022robust}
-Cory Shain, Idan~A. Blank, Evelina Fedorenko, Edward Gibson, and William
-  Schuler.
-\newblock Robust effects of working memory demand during naturalistic language
-  comprehension in language-selective cortex.
-\newblock \emph{Journal of Neuroscience}, 42\penalty0 (39):\penalty0
-  7412--7430, 2022.
+\bibitem[Shain et~al.(2020)Shain, Blank, van Schijndel, Schuler, and
+  Fedorenko]{shain2020fmri}
+Cory Shain, Idan~Asher Blank, Marten van Schijndel, William Schuler, and
+  Evelina Fedorenko.
+\newblock {fMRI} reveals language-specific predictive coding during
+  naturalistic sentence comprehension.
+\newblock \emph{Neuropsychologia}, 138:\penalty0 107307, 2020.
+\newblock \doi{10.1016/j.neuropsychologia.2019.107307}.
 
 \bibitem[Shain et~al.(2024)Shain, Meister, Pimentel, Cotterell, and
   Levy]{shain2024large}

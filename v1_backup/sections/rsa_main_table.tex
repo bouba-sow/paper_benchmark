@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Matched-scale regression of behavioral and brain similarity on the constraint factors, parameter count and
+perplexity (Equation~\ref{eq:group}). Two datasets: Natural Stories (118 models) and Podcast (116 models), OLS with
+family-clustered standard errors. All datasets: 16 behavioral measures and ten neural datasets, random intercepts for the
+dataset unit and the model lineage (REML, Satterthwaite $t$-tests). Coefficient (SE); reference: Standard LLM. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$.}
+\label{tab:rsa-main}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Two datasets} & \multicolumn{2}{c}{All datasets} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Behavior & Brain & Behavior & Brain \\
+\midrule
+Memory constraint $\beta_M$ & $+.006$ (.004) & $-.298^{***}$ (.058) & $+.025^{*}$ (.011) & $-.162^{*}$ (.074) \\
+Data constraint $\beta_D$ & $+.014^{***}$ (.002) & $-.323^{***}$ (.049) & $+.032^{*}$ (.015) & $-.184$ (.094) \\
+Interaction $\beta_{MD}$ & $-.010^{***}$ (.002) & $+.312^{***}$ (.063) & $-.031$ (.016) & $+.092$ (.111) \\
+$\log_{10}$ parameters $\beta_S$ & $-.013^{***}$ (.003) & $+.221^{**}$ (.081) & $-.034^{***}$ (.004) & $+.161^{***}$ (.042) \\
+$\log_{10}$ perplexity $\beta_P$ & $-.008^{**}$ (.002) & $-.228^{**}$ (.081) & $-.031^{***}$ (.005) & $-.152^{***}$ (.045) \\
+\bottomrule
+\end{tabular}
+\end{table}

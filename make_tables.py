@@ -1,0 +1,90 @@
+"""Regression tables of the draft in the style of the previous paper (coefficient with stars, SE in parentheses).
+  pooled_table.tex   released models, independence (reports/suite/report/lanni_report/bench_coefficients_noppl.csv, fixed=md, random=indep)
+  matched_table.tex  matched suite (60 models): all datasets (wrapup/coef_main.csv), word classes (wrapup/bins/{dlt,freq}/coef_bins.csv,
+                     outcome score, threshold 250), language vs MD network (data/md_rank_coef.csv = wrapup/fit_wrapup.R on the percentile
+                     rank of the LPP and NS-fMRI scores among the matched models; built 2026-12-07, see data/md_rank_input.csv)."""
+from pathlib import Path
+import pandas as pd
+H = Path(__file__).resolve().parent; S = H.parent / "reports/suite"
+def star(p): return "^{***}" if p < .001 else "^{**}" if p < .01 else "^{*}" if p < .05 else ""
+def num(v, d=3):
+    s = f"{v:+.{d}f}"; return s.replace("+0.", "+.").replace("-0.", "-.")
+def cell(r):
+    if r is None: return "--"
+    return f"${num(r.beta)}{star(r.p)}$ ({f'{r.se:.3f}'.replace('0.', '.', 1)})"
+def get(d, term, **kw):
+    q = d[d.term == term]
+    for k, v in kw.items(): q = q[q[k] == v]
+    assert len(q) <= 1, (term, kw, len(q)); return q.iloc[0] if len(q) else None
+
+# ---------------- pooled
+# benchmark with our models in place of the Lanni-ni releases
+b = pd.read_csv(S / "report/own_report/own_bench_coefficients_noppl.csv"); b = b[(b.fixed == "md") & (b.random == "indep")]
+T = ["memory", "data", "memory:data", "log_params", "ssm_rnn", "memory+data+memory:data"]
+L = []
+for ax, lab in (("Behavior", "Behavior"), ("Brain", "Brain")):
+    L.append(f"\\quad {lab} & " + " & ".join(cell(get(b, t, axis=ax)) for t in T) + r" \\")
+n = b.groupby("axis")[["n_models", "n_units"]].first()
+(H / "pooled_table.tex").write_text("\n".join(L) + "\n"); print(n.to_string()); print("\n".join(L))
+
+# ---------------- matched
+w = pd.read_csv(S / "wrapup/coef_main.csv"); w = w[w.level == "fx_cls"]
+TT = ["Memory", "Data", "Memory:Data", "log_size"]
+def row(lab, d, **kw): return f"\\quad {lab} & " + " & ".join(cell(get(d, t, **kw)) for t in TT) + r" \\"
+out = [rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{All datasets \quad ({int(get(w, 'Memory', axis='reading').n_measures)} reading measures; {int(get(w, 'Memory', axis='brain').n_measures)} neural datasets)}}}} \\",
+       row("Behavior", w, axis="reading"), row("Brain", w, axis="brain"), r"\addlinespace"]
+for k, ttl, easy, hard in (("dlt", "Syntactic memory load", "easy--easy", "any-hard"), ("freq", "Word frequency", "frequent--frequent", "any-rare")):
+    c = pd.read_csv(S / f"wrapup/bins/{k}/coef_bins.csv"); c = c[(c.outcome == "score") & (c.threshold == 250) & (c.level == "fx_cls")]
+    nm = int(get(c, "Memory", axis="any-hard").n_measures)
+    out += [rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{{ttl} \quad ({nm} reading measures)}}}} \\", row(f"Behavior, {easy}", c, axis="easy-easy"), row(f"Behavior, {hard}", c, axis="any-hard"), r"\addlinespace"]
+    print(k, "measures:", get(c, "Memory", axis="any-hard").measures)
+m = pd.read_csv(H / "data/md_rank_coef.csv"); m = m[m.level == "fx_cls"]
+out += [r"\multicolumn{5}{@{}l}{\textit{Language vs.\ multiple-demand network \quad (Le Petit Prince, Natural Stories fMRI)}} \\",
+        row("Brain, language", m, axis="lang"), row("Brain, MD", m, axis="md")]
+(H / "matched_table.tex").write_text("\n".join(out) + "\n"); print("\n".join(out))
+print(m[["axis", "term", "beta", "se", "p", "re", "n_models", "singular"]].round(4).to_string(index=False))
+
+# ---------------- appendix: full model table (112 benchmark models), layers and references taken from the previous paper's table where present
+import re
+B = pd.read_csv(S / "report/own_report/own_bench.csv").drop_duplicates("model_id")
+old = (H / "v1_backup/sections/model_table.tex").read_text()
+OLD = {}
+for line in old.split("\n"):
+    m = re.search(r"seqsplit\{([^}]*)\}\}\s*&\s*\\scriptsize\s*([^&]*)&\s*\\scriptsize\s*([^&]*)&\s*\\scriptsize\s*([^&]*)&\s*\\scriptsize\s*(.*?)\s*\\\\", line)
+    if m: OLD[m.group(1).replace(r"\_", "_")] = dict(layers=m.group(3).strip(), ref=m.group(5).strip())
+FAM = {"gpt2": ("GPT-2", r"\citep{radford2019gpt2}"), "gptneo": ("GPT-Neo/J/NeoX", r"\citep{black2021gptneo}"), "opt": ("OPT", r"\citep{zhang2022opt}"),
+       "pythia": ("Pythia", r"\citep{biderman2023pythia}"), "llama32": ("Llama 3.2", ""), "mistral": ("Ministral 3", ""), "olmo2": ("OLMo 2", r"\citep{olmo20252olmo2furious}"),
+       "qwen3": ("Qwen3", r"\citep{qwen3}"), "mamba": ("Mamba", r"\citep{gu2024mamba}"), "mamba2": ("Mamba-2", r"\citep{daogu2024transformers}"),
+       "rwkv4": ("RWKV-4", r"\citep{peng2023rwkv}"), "fox": ("Forgetting Tr.", r"\citep{lin2025forgetting}"), "bloom": ("BLOOM", r"\citep{workshop2022bloom}"),
+       "molm": ("MoLM", r"\citep{shen2023moduleformer}"), "alibi": ("ALiBi", r"\citep{bu2026staticlinearattentionconstraints}"),
+       "forgetting": ("Forgetting gate", r"\citep{bu2026staticlinearattentionconstraints}"), "stickbreaking": ("Stick-breaking", r"\citep{bu2026staticlinearattentionconstraints}"),
+       "vanilla_transformer": ("Transformer", r"\citep{bu2026staticlinearattentionconstraints}"), "babylm": ("BabyLM", r"\citep{charpentier2025findings}"), "attnc": ("Ours", "this work")}
+def fmt_n(v):
+    if pd.isna(v): return ""
+    return f"{v / 1e9:.1f}B".replace(".0B", "B") if v >= 1e9 else f"{v / 1e6:.0f}M"
+def fmt_tok(r):
+    if pd.isna(r.train_tokens): return ""
+    v = r.train_tokens; s = f"{v / 1e12:.1f}T" if v >= 1e12 else f"{v / 1e9:.0f}B" if v >= 1e9 else f"{v / 1e6:.0f}M"
+    return s + ("$^{\\dagger}$" if str(r.train_tokens_estimated).lower() == "true" else "")
+tex = lambda s: s.replace("_", r"\_")
+rows = []; miss = 0
+for g, title in (("LLM", "Standard LLMs"), ("Memory-Constrained", "Memory-Constrained"), ("BabyLM", "BabyLM"), ("Constrained-BabyLM", "Constrained-BabyLM")):
+    q = B[B.group == g].copy(); q["fo"] = q.family.map(lambda f: list(FAM).index(f)); q = q.sort_values(["fo", "n_params", "model_id"])
+    rows.append(rf"\multicolumn{{6}}{{l}}{{\textbf{{{title}}} ({len(q)})}} \\" + "\n" + r"\midrule")
+    prev = None
+    own = q[q.family == "attnc"]; q = q[q.family != "attnc"]
+    if len(own):                                                             # our models: one row per configuration, HuggingFace id left empty for now
+        nm = {"none": "Standard (RoPE)", "ALiBi": "ALiBi", "Forgetting": "Forgetting gate", "Stick-breaking": "Stick-breaking"}
+        for (ct, cfg), g in own.groupby(["ctype", "config"], sort=False):
+            sd = sorted(int(re.search(r"_s(\d+)$", m).group(1)) for m in g.model_id); lay = {"27M": 3, "46M": 5, "125M": 13}[cfg.split(":")[-1]]
+            rows.append(rf"\scriptsize Ours, {nm[ct]} & \scriptsize (to be released; seeds {sd[0]}--{sd[-1]}) & \scriptsize {fmt_n(g.n_params.iloc[0])} & \scriptsize {lay} & \scriptsize {fmt_tok(g.iloc[0])} & \scriptsize this work " + "\\\\")
+        rows.append(r"\midrule")
+    for r in q.itertuples():
+        if prev is not None and prev != r.family: rows.append(r"\midrule")
+        prev = r.family; o = OLD.get(r.model_id, {}); miss += r.model_id not in OLD
+        ref = o.get("ref") or FAM[r.family][1]
+        rows.append(rf"\scriptsize {FAM[r.family][0]} & \textcolor{{blue}}{{\ttfamily\fontsize{{7.0}}{{8.4}}\selectfont\seqsplit{{{tex(r.model_id)}}}}} & \scriptsize {fmt_n(r.n_params)} & \scriptsize {o.get('layers', '')} & \scriptsize {fmt_tok(r)} & \scriptsize {ref} \\")
+    rows.append(r"\midrule")
+(H / "model_table_rows.tex").write_text("\n".join(rows[:-1]) + "\n")
+print("model table:", len(B), "models;", miss, "not in the old table:", [m for m in B.model_id if m not in OLD][:12])
+print(B.group.value_counts().to_dict())
