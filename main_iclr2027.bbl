@@ -1,4 +1,4 @@
-\begin{thebibliography}{94}
+\begin{thebibliography}{95}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -245,6 +245,14 @@ Laura Gwilliams, Jean-Remi King, Alec Marantz, and David Poeppel.
   for content and order.
 \newblock \emph{Nature Communications}, 13\penalty0 (1), 2022.
 \newblock MEG-MASC dataset, OpenNeuro ds \url{https://osf.io/rguwj/}.
+
+\bibitem[Hadidi et~al.(2026)Hadidi, Feghhi, Song, Blank, and
+  Kao]{hadidi2026spurious}
+Nima Hadidi, Ebrahim Feghhi, Bryan~H. Song, Idan~A. Blank, and Jonathan~C. Kao.
+\newblock Spurious alignment between large language models and brains can
+  emerge from non-robust methods and overlooked confounds.
+\newblock \emph{Nature Communications}, 17:\penalty0 5769, 2026.
+\newblock \doi{10.1038/s41467-026-72253-7}.
 
 \bibitem[Hahn et~al.(2022)Hahn, Futrell, Levy, and
   Gibson]{hahn2022resourcerational}

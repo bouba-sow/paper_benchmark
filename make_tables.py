@@ -4,7 +4,7 @@
                      outcome score, threshold 250), language vs MD network (data/md_rank_coef.csv = wrapup/fit_wrapup.R on the percentile
                      rank of the LPP and NS-fMRI scores among the matched models; built 2026-12-07, see data/md_rank_input.csv)."""
 from pathlib import Path
-import pandas as pd
+import numpy as np, pandas as pd
 H = Path(__file__).resolve().parent; S = H.parent / "reports/suite"
 def star(p): return "^{***}" if p < .001 else "^{**}" if p < .01 else "^{*}" if p < .05 else ""
 def num(v, d=3):
@@ -58,6 +58,38 @@ for corpus, cname in (("pile", "Pile"), ("babylm", "BabyLM")):
             CX.append(f"{cname + ', ' + size if first else ''} & {tn} & {len(q)} & {m.s_full:.2f} & {m.k90:.0f} & {round(m.long, 3) + 0.0:.3f} \\\\"); first = False
         CX.append(r"\addlinespace")
 (H / "context_table.tex").write_text("\n".join(CX[:-1]) + "\n")
+
+# ---------------- appendix: untrained (step0) vs trained Pythia-deduped, 9 brain datasets (untrained_pythia.py -> data/untrained_pythia.csv)
+from scipy.stats import spearmanr
+up = pd.read_csv(H / "data/untrained_pythia.csv")
+UN = {"podcast_ieeg": "Podcast, ECoG", "megmasc": "MEG-MASC, MEG", "broderick": "Broderick, EEG", "pereira_fmri": "Pereira, fMRI",
+      "tuckute_fmri": "Tuckute, fMRI", "lpp_fmri": "Le Petit Prince, fMRI", "ns_fmri": "Natural Stories, fMRI",
+      "szewczyk_f2007": "Federmeier et al. (2007), N400", "szewczyk_h2019": "Hubbard et al. (2019), N400"}
+UT = []
+for ds, nm in UN.items():
+    w = up[up.dataset == ds].pivot_table(index="n_params", columns="revision", values="score_norm"); x = np.log10(w.index.values)
+    rho = lambda y: spearmanr(x, y).statistic
+    UT.append(f"{nm} & {w['main'].median():.3f} & {w['step0'].median():.3f} & ${rho(w['main']):+.2f}$ & ${rho(w['step0']):+.2f}$ & ${rho(w['main'] - w['step0']):+.2f}$ \\\\")
+(H / "untrained_table.tex").write_text("\n".join(UT) + "\n")
+
+# ---------------- appendix: Pereira, sentence vector x context x score (experiments/lin2025_pereira/export_paper.py -> data/lin2025_pereira.csv)
+lp = pd.read_csv(H / "data/lin2025_pereira.csv")
+LT = []
+for r in lp.itertuples():
+    lab = {("final word", "passage"): "Final word, passage context (Lin et al.)", ("sentence mean", "passage"): "Sentence mean, passage context",
+           ("final word", "alone"): "Final word, sentence alone", ("sentence mean", "alone"): "Sentence mean, sentence alone (benchmark)"}[(r.vec, r.ctx)]
+    LT.append(f"{lab} & {r.rsa_share:.2f} & ${r.rsa_rho:+.2f}$ & {r.rsa_pc_share:.2f} & ${r.rsa_pc_rho:+.2f}$ & "
+              f"${r.ridge_gain_trained:+.3f}$ / ${r.ridge_gain_untrained:+.3f}$ & ${r.ridge_rho:+.2f}$ \\\\")
+(H / "lin_table.tex").write_text("\n".join(LT) + "\n")
+
+# ---------------- appendix: Pereira ridge, folds of passages vs single sentences (experiments/lin2025_pereira/sfold_compare.py -> data/lin2025_folds.csv)
+lf = pd.read_csv(H / "data/lin2025_folds.csv"); lf = lf[lf.cond == "best"]
+LF = []
+for (vec, ctx), lab in ((("final word", "passage"), "Final word, passage context (Lin et al.)"), (("sentence mean", "passage"), "Sentence mean, passage context"),
+                        (("final word", "alone"), "Final word, sentence alone"), (("sentence mean", "alone"), "Sentence mean, sentence alone (benchmark)")):
+    c = [lf[(lf.vec == vec) & (lf.ctx == ctx) & (lf.folds == f)].iloc[0] for f in ("passage", "sentence")]
+    LF.append(f"{lab} & " + " & ".join(f"${q.gain_trained:+.3f}$ / ${q.gain_untrained:+.3f}$ & ${q.rho:+.2f}$" for q in c) + r" \\")
+(H / "linfolds_table.tex").write_text("\n".join(LF) + "\n")
 
 # ---------------- matched
 w = pd.read_csv(S / "wrapup/coef_main.csv"); w = w[w.level == "fx_cls"]
