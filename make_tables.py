@@ -41,6 +41,24 @@ for s, lab in LAB.items():
     R.append(f"{lab} & {nm} & " + " & ".join(cells) + r" \\")
 (H / "robust_table.tex").write_text("\n".join(R) + "\n"); print("\n".join(R))
 
+# ---------------- appendix: context use of our models (reports/suite/ns_own/context: ctx_curve.py + analyze.py, Natural Stories text,
+# context truncated to the last k words; mean over seeds). s_full: mean word surprisal with full context (nats); k90: words of context
+# that give 90% of the full-context benefit; long: surprisal reduction from words more than 32 back. Window-3: hard 3-word window (control).
+cs = pd.read_csv(S / "ns_own/context/summary.csv"); cs = cs[cs.cls == "all"]
+TYN = {"vanilla_rope": "Standard (RoPE)", "alibi": "ALiBi", "forget": "Forgetting gate", "stickbreaking": "Stick-breaking", "window3": "Window of 3 words (control)"}
+CX = []
+for corpus, cname in (("pile", "Pile"), ("babylm", "BabyLM")):
+    for size in ("27M", "46M", "125M"):
+        g = cs[(cs.corpus == corpus) & (cs["size"] == size)]
+        first = True
+        for t, tn in TYN.items():
+            q = g[g.type == t]
+            if not len(q): continue
+            m = q[["s_full", "k90", "long"]].mean()
+            CX.append(f"{cname + ', ' + size if first else ''} & {tn} & {len(q)} & {m.s_full:.2f} & {m.k90:.0f} & {round(m.long, 3) + 0.0:.3f} \\\\"); first = False
+        CX.append(r"\addlinespace")
+(H / "context_table.tex").write_text("\n".join(CX[:-1]) + "\n")
+
 # ---------------- matched
 w = pd.read_csv(S / "wrapup/coef_main.csv"); w = w[w.level == "fx_cls"]
 TT = ["Memory", "Data", "Memory:Data", "log_size"]

@@ -173,7 +173,7 @@ def read_bins(kind, pat="bins_s*.csv"):
     d = d[d.model_id.isin(M2.index)]
     return d.groupby(["dataset", "measure", "bin", "model_id"], as_index=False).norm.mean()
 DL = read_bins("dlt"); FQ = read_bins("freq")
-def podcast_bins(kind):                                                      # PRE-RERUN scores (2026-11-26, no proximity confound): provisional
+def podcast_bins(kind):                                                      # language electrodes, proximity confounds, all 161 networks (rerun 2026-12-07)
     p = pd.read_csv(RES / kind / "wholebrain/podcast/bins_wholebrain.csv"); c = pd.read_csv(RES / kind / "wholebrain/podcast/dlt_ceilings_wholebrain.csv").iloc[0]
     out = {}
     for b in ("easy-easy", "any-hard"):
