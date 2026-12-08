@@ -132,6 +132,25 @@ def short(m):
     for a, b in (("babylm-baseline-", "BabyLM-"), ("-deduped", ""), ("-hf", ""), ("-pile", ""), ("gpt-bert", "GPTBERT"), ("rwkv-4-", "RWKV4-"), ("_", "-")):
         s = s.replace(a, b)
     return s
+def place_labels(axes_points, fs):
+    """Label the Pareto-front points without overlaps: each label takes the first of several offsets whose box clears the
+    labels already placed, the legends and the axes border (call after tight_layout, so display coordinates are final)."""
+    fig = axes_points[0][0].figure; fig.canvas.draw(); rend = fig.canvas.get_renderer()
+    C = [(6, 5, "left"), (6, -10, "left"), (-6, 5, "right"), (-6, -10, "right"), (6, 13, "left"), (6, -18, "left"),
+         (-6, 13, "right"), (-6, -18, "right"), (10, 22, "left"), (10, -26, "left"), (-10, 22, "right"), (-10, -26, "right")]
+    for ax, F in axes_points:
+        taken = [l.get_window_extent(rend) for l in ax.get_children() if isinstance(l, matplotlib.legend.Legend)]
+        box = ax.get_window_extent(rend)
+        for mid, r in F.iterrows():
+            for dx, dy, ha in C:
+                t = ax.annotate(short(mid), (r.x, r.y), xytext=(dx, dy), textcoords="offset points", fontsize=fs, ha=ha, va="center")
+                bb = t.get_window_extent(rend).expanded(1.03, 1.15)
+                if box.contains(bb.x0, bb.y0) and box.contains(bb.x1, bb.y1) and not any(bb.overlaps(o) for o in taken):
+                    taken.append(bb); break
+                t.remove()
+            else:
+                t = ax.annotate(short(mid), (r.x, r.y), xytext=C[0][:2], textcoords="offset points", fontsize=fs, ha="left", va="center")
+                taken.append(t.get_window_extent(rend))
 def front(x, y):
     o = np.argsort(-x.to_numpy()); best = -np.inf; keep = []
     for k in o:
@@ -141,24 +160,22 @@ P1 = C.dropna(subset=["reading", "brain"]).rename(columns={"brain": "x", "readin
 W = B[B.dataset.isin(["podcast_ieeg", "naturalstories_spr"])].pivot_table(index="model_id", columns="dataset", values="score_norm")
 P2 = W.dropna().rename(columns={"podcast_ieeg": "x", "naturalstories_spr": "y"}).join(meta)
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 9})
-fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.3))
+fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.6)); LAB = []
 for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "ECoG & SPR"), "AB"):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
     k = front(P.x, P.y); F = P.iloc[k].sort_values("x")
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
-    for n, (mid, r) in enumerate(F.iterrows()):
-        ax.annotate(short(mid), (r.x, r.y), xytext=(6, 6 if n % 2 == 0 else -9), textcoords="offset points", fontsize=6)
+    LAB.append((ax, F))
     ax.set_xlabel("Brain similarity", fontsize=11); ax.set_ylabel("Behavioral similarity", fontsize=11)
     ax.set_title(ttl, fontsize=13, fontweight="bold"); ax.text(-.16, 1.07, let, transform=ax.transAxes, fontsize=17, fontweight="bold")
-    ax.set_ylim(top=P.y.max() * 1.32); ax.set_xlim(right=P.x.max() * 1.12)
-    h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=5) for n, c in PCOL.values()]
-    l1 = ax.legend(handles=h1, title="Model group", fontsize=6.5, title_fontsize=6.5, loc="upper right", frameon=True); ax.add_artist(l1)
-    h2 = [plt.scatter([], [], s=12 + 26 * (e - 7), color="#aaaaaa", label=l) for e, l in ((8, "100M"), (9, "1B"), (10, "10B"))]
-    ax.legend(handles=h2, title="model size", fontsize=6.5, title_fontsize=6.5, loc="upper left", ncol=3, frameon=True, columnspacing=.8, handletextpad=.2)
+    ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=P.x.max() * 1.22)
     print("front", ttl, [short(m) for m in F.index]); print("  n", len(P), "rho", round(spearmanr(P.x, P.y).statistic, 3))
-fig.tight_layout(); fig.savefig(H / "figures/fig_pareto_ab.pdf"); fig.savefig(H / "figures/fig_pareto_ab.png", dpi=110); plt.close(fig)
+h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=6) for n, c in PCOL.values()]
+h2 = [plt.scatter([], [], s=12 + 26 * (e - 7), color="#aaaaaa", label=l) for e, l in ((8, "100M"), (9, "1B"), (10, "10B"))]
+fig.legend(handles=h1 + h2, fontsize=8, loc="upper center", ncol=7, frameon=False, columnspacing=1.2, handletextpad=.2)
+fig.tight_layout(rect=(0, 0, 1, .93)); place_labels(LAB, 6); fig.savefig(H / "figures/fig_pareto_ab.pdf"); fig.savefig(H / "figures/fig_pareto_ab.png", dpi=110); plt.close(fig)
 
 # ---- Figure 3 (page 3 of the figures PDF): where could the constraints help? (A) DLT-hard pairs, (B) rare-word pairs, (C) MD network
 import glob, os, re
@@ -199,22 +216,21 @@ PA = pd.DataFrame({"y": DL[(DL.dataset == "naturalstories") & (DL.bin == "any-ha
 PB = pd.DataFrame({"y": FQ[FQ.bin == "any-hard"].groupby("model_id").norm.median(), "x": PF["any-hard"]}).dropna().join(M2)
 mdx = MD[MD.network == "md"].groupby("model_id")["rank"].agg(["mean", "size"]); mdx = mdx[mdx["size"] == 2]["mean"]
 PC = pd.DataFrame({"y": C.reading, "x": mdx}).dropna().join(M2)
-fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.1))
-for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("High WM load", "High LTM load (rare words)", "MD network"),
+fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.4)); LAB = []
+for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("Syntactic memory load", "Rare words", "Multiple-demand network"),
                                ("Brain similarity", "Brain similarity", "Brain similarity, MD network\n(mean percentile rank, 2 datasets)")):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
     k = front(P.x, P.y); F = P.iloc[k].sort_values("x")
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
-    for n, (mid, r) in enumerate(F.iterrows()):
-        ax.annotate(short(mid), (r.x, r.y), xytext=(6, 6 if n % 2 == 0 else -9), textcoords="offset points", fontsize=5.5)
+    LAB.append((ax, F))
     ax.set_xlabel(xl, fontsize=10); ax.set_ylabel("Behavioral similarity", fontsize=10); ax.set_title(ttl, fontsize=12, fontweight="bold")
-    ax.text(-.17, 1.07, let, transform=ax.transAxes, fontsize=17, fontweight="bold"); ax.set_ylim(top=P.y.max() * 1.3); ax.set_xlim(right=P.x.max() * 1.1)
+    ax.text(-.17, 1.07, let, transform=ax.transAxes, fontsize=17, fontweight="bold"); ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=P.x.max() * 1.25)
     print("panel", let, "n", len(P), "rho", round(spearmanr(P.x, P.y).statistic, 3), "front", [short(m) for m in F.index])
 h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=5) for n, c in PCOL.values()]
-axes[0].legend(handles=h1, title="Model group", fontsize=6.5, title_fontsize=6.5, loc="upper right", frameon=True)
-fig.tight_layout(); fig.savefig(H / "figures/fig_where.pdf"); fig.savefig(H / "figures/fig_where.png", dpi=100); plt.close(fig)
+fig.legend(handles=h1, fontsize=8.5, loc="upper center", ncol=4, frameon=False, handletextpad=.2)
+fig.tight_layout(rect=(0, 0, 1, .93)); place_labels(LAB, 5.5); fig.savefig(H / "figures/fig_where.pdf"); fig.savefig(H / "figures/fig_where.png", dpi=100); plt.close(fig)
 
 def reg(d, y, lab, fe=None):
     d = d[d.valid_constraint != False].dropna(subset=[y]); f = f"{y} ~ memory * data + log_params" + (f" + {fe}" if fe else "")
