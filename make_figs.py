@@ -1,5 +1,5 @@
 """Figures and descriptive numbers of the first draft (paperwriting, 2026-12-07). Reads reports/suite/report/lanni_report/bench.csv
-(112 benchmark models x 20 reading + 9 brain units, ceiling-normalised scores). Writes figures/fig_scaling.pdf, figures/fig_pareto.pdf,
+(112 benchmark models x 20 reading + 9 brain units, ceiling-normalised scores). Writes figures/fig_scaling.pdf, figures/fig_scaling_{reading,brain}.pdf (per dataset, appendix), figures/fig_pareto.pdf,
 units.csv (per-unit ceiling, median score, Spearman with size) and prints the numbers quoted in the text."""
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -34,7 +34,7 @@ for ax, a, lab in zip(axes, ("reading", "brain"), ("Reading times (20 measures)"
     rho = spearmanr(q.lp, q[a]); std = q[q.group == "LLM"]; rs = spearmanr(std.lp, std[a]); ls = linregress(std.lp, std[a])
     out.append(dict(axis=a, n=len(q), slope_per_decade=r.slope, r=r.rvalue, spearman=rho.statistic, p=rho.pvalue,
                     n_std=len(std), slope_std=ls.slope, spearman_std=rs.statistic, p_std=rs.pvalue))
-    ax.set_xscale("log"); ax.set_xlabel("Parameters"); ax.set_ylabel("Median normalized score"); ax.set_title(lab, fontsize=9)
+    ax.set_xscale("log"); ax.set_xlabel("Parameters"); ax.set_ylabel({"reading": "Behavioral similarity", "brain": "Brain similarity"}[a]); ax.set_title(lab, fontsize=9)
     ax.text(.03, .04 if a == "brain" else .04, f"Spearman $\\rho$ = {rho.statistic:+.2f}", transform=ax.transAxes, fontsize=8)
 axes[1].legend(frameon=False, fontsize=7, loc="upper left", handletextpad=.2)
 fig.tight_layout(); fig.savefig(H / "figures/fig_scaling.pdf"); plt.close(fig)
@@ -85,6 +85,26 @@ for a, title in (("reading", "Reading times"), ("brain", "Brain recordings")):
         L.append(f"{NAME[r.unit]} & {1000 * r.ceiling:.2f} & {r.median:.2f} & {r.max:.2f} & ${r.rho_size:+.2f}{star(r.p)}$ & ${r.rho_size_std:+.2f}{star(r.p_std)}$\\\\")
     L.append(r"\addlinespace")
 (H / "units_table.tex").write_text("\n".join(L[:-1]) + "\n")
+
+# ---- appendix: scaling per dataset (one panel per reading measure / neural dataset); U holds the Holm-corrected p values here
+for a, ncol, fn in (("reading", 5, "fig_scaling_reading.pdf"), ("brain", 5, "fig_scaling_brain.pdf")):
+    units = [u for u in NAME if u in set(U[U.axis == a].unit)]; nrow = int(np.ceil((len(units) + (a == "brain")) / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(7.4, 1.55 * nrow + .35), squeeze=False)
+    for ax in axes.ravel()[len(units):]: ax.axis("off")
+    for ax, u in zip(axes.ravel(), units):
+        g = B[(B.axis == a) & (B.dataset == u)]; lp = np.log10(g.n_params); u_ = U[(U.axis == a) & (U.unit == u)].iloc[0]
+        for gr, (name, col, mk) in GROUPS.items():
+            q = g[g.group == gr]; ax.scatter(q.n_params, q.score_norm, s=5, color=col, marker=mk, alpha=.8, lw=0, label=name)
+        r = linregress(lp, g.score_norm); xs = np.array([lp.min(), lp.max()]); ax.plot(10 ** xs, r.intercept + r.slope * xs, color="k", lw=.8)
+        ax.set_xscale("log"); ax.set_xticks([1e8, 1e10]); ax.tick_params(labelsize=6, length=2, pad=1.5)
+        ax.set_title(NAME[u].replace("Federmeier et al. (2007)", "Federmeier 2007").replace("Hubbard et al. (2019)", "Hubbard 2019"), fontsize=6.5, pad=2)
+        ax.text(.04, .97 if a == "brain" else .04, f"$\\rho$ = {u_.rho_size:+.2f}" + ("*" if u_.p < .05 else ""), transform=ax.transAxes, fontsize=6,
+                va="top" if a == "brain" else "bottom")
+    fig.supxlabel("Parameters", fontsize=8, y=.005); fig.supylabel("Normalized score", fontsize=8, x=.005)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    if a == "brain": axes.ravel()[len(units)].legend(h, l, frameon=False, fontsize=6.5, loc="center", handletextpad=.2, markerscale=2)
+    else: fig.legend(h, l, frameon=False, fontsize=6.5, loc="upper center", ncol=4, handletextpad=.2, markerscale=2)
+    fig.tight_layout(rect=(.01, .01, 1, .97 if a == "reading" else 1), h_pad=.6, w_pad=.4); fig.savefig(H / "figures" / fn); fig.savefig(H / "figures" / fn.replace(".pdf", ".png"), dpi=110); plt.close(fig)
 
 # ---- own matched suite: reading vs brain composite (ceiling-normalised scores), one marker per configuration (mean over seeds)
 O = pd.read_csv(ROOT / "reports/suite/report/own_report/own_fit_input.csv")
