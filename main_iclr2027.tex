@@ -1,15 +1,16 @@
-\documentclass{article}
-\usepackage{iclr2027_conference,times}
-\usepackage[T1]{fontenc}
-\usepackage{hyperref}
+\documentclass[11pt,a4paper]{article}
+\usepackage{times,latexsym}
 \usepackage{url}
+\usepackage[T1]{fontenc}
+% TACL style (tacl2021v1.sty from transacl.org). Submission (anonymous, line numbers) is the default;
+% \usepackage[acceptedWithA]{tacl2021v1} gives the final version. The ICLR version is in v1_backup/iclr_template_20261210/.
+\usepackage[]{tacl2021v1}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{seqsplit}
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{amsmath,amssymb}
-\usepackage{xcolor}
 
 \title{Larger Language Models Fit the Brain Better and Reading Times Worse: A Benchmark of Scale, Training Data and Memory Constraints}
 
@@ -25,12 +26,12 @@ Language models predict both reading times and neural responses to language, and
 \section{Introduction}
 \label{sec:intro}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[page=1,trim=10 318 10 45,clip,width=\textwidth]{figures/figures_llm_human_benchmark.pdf}
 \caption{Overview. (A) In Marr's framework, humans and LLMs may share algorithmic-level representations even though they differ at the computational and implementational levels. (B) Human-aligned models add a memory constraint (bounded attention), a developmental data constraint (BabyLM-scale training), or both, to the standard LLM recipe; crossing the two gives four model groups. (C) Human processing is probed with behavioral (self-paced reading, eye-tracking) and neural (fMRI, EEG/MEG, ECoG) measures. (D) Each model is scored against each human dataset by representational similarity: the dissimilarity matrix of the human responses is regressed on that of the model, beyond the dissimilarities in word length and frequency. Scores are normalized by the reliability of the human data and summarized as brain similarity and behavioral similarity.}
 \label{fig:overview}
-\end{figure}
+\end{figure*}
 
 Large language models (LLMs) predict human brain responses to language \citep{schrimpf2021neural,caucheteux2022brains} and word-by-word reading times \citep{goodkind2018predictive,wilcox2020predictive}. They do so, however, with a computational recipe that differs markedly from human language processing (Figure~\ref{fig:overview}A; \citealp{marr1982vision}): global attention over thousands of tokens and training on trillions of words, several orders of magnitude more than a child hears \citep{gilkerson2017mapping,warstadt2023cfp}. Two lines of work have sought to reduce this gap. Psycholinguists build memory limits into the architecture, motivated by capacity-limited accounts of sentence processing \citep{lewisvasishth2005activation,futrell2020lossy}: attention biased toward recent words \citep{press2021train,devarda2024locally,clark2025linear}, forget gates \citep{lin2025forgetting}, bounded recurrent states \citep{timkey2023limited}, truncated contexts \citep{kuribayashi2022context} or hard context windows \citep{bu2026staticlinearattentionconstraints}. The BabyLM Challenge restricts training to 10--100 million words, a developmentally plausible budget \citep{warstadt2023findings,hu2024secondbabylm}. Both are often motivated by the same hypothesis: a model that operates under human constraints processes language more like humans.
 
@@ -67,7 +68,7 @@ Table~\ref{tab:data} lists the datasets (details in Appendix~\ref{app:datasets})
 
 The brain side has nine datasets. Three are continuous recordings of people listening to stories: electrocorticography \citep{zada2025podcast}, MEG \citep{gwilliams2022neural} and EEG \citep{broderick2018electrophysiological}. Four are fMRI datasets: responses to isolated sentences \citep{pereira2018toward,tuckute2024driving} and to audiobooks \citep{li2022lepetitprince,shain2020fmri}, restricted to the language network (Appendix~\ref{app:continuous} for the two audiobook datasets). Two are N400 datasets, with amplitudes on sentence-final words \citep{federmeier2007multiple,hubbard2019downstream}, as made available by \citet{szewczyk2022context}.
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Human data in the benchmark. ``Units'' are the items between which dissimilarities are computed. Reading corpora contribute one measure per column entry (SPR: self-paced reading; FP: first pass; GP: go-past; TT: total time).}
 \label{tab:data}
 \centering\small
@@ -98,7 +99,7 @@ Federmeier et al.\ (2007) & N400 & 32 & 564 sentences \\
 Hubbard et al.\ (2019) & N400 & 32 & 192 sentences \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \subsection{Models}
 \label{sec:models}
@@ -134,12 +135,12 @@ The model contributes exactly one coefficient, $\beta_m$, so a model with a 5{,}
 
 Figure~\ref{fig:pareto}A plots the two composites. The Pareto front runs from the BabyLM models and our 125M Transformers at the behavioral end, through small state-space models, to the large RWKV-4 models at the neural end. Across the 101 models that have both composites, behavioral and brain similarity are negatively correlated (Spearman $\rho=-0.63$). The four groups occupy different regions: memory- and data-constrained models have high behavioral and low brain similarity, and standard LLMs are distributed along the front. The negative correlation is not specific to the composites: over the 180 pairs of a reading measure and a neural dataset, the median correlation is $\rho=-0.63$, and 90\% of the pairs have a negative one. Figure~\ref{fig:pareto}B shows one pair, the intracranial recordings of the Podcast dataset and self-paced reading times on Natural Stories ($\rho=-0.81$), with BabyLM models at one end of the front and large standard LLMs at the other.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_pareto_ab.pdf}
+\includegraphics[width=\textwidth]{figures/fig_pareto_ab.pdf}
 \caption{Brain similarity against behavioral similarity. (A) All datasets: each axis is the median over datasets of the score divided by the split-half ceiling. (B) One dataset on each side: Podcast ECoG and Natural Stories self-paced reading. Circled models form the Pareto front; marker size shows the number of parameters.}
 \label{fig:pareto}
-\end{figure}
+\end{figure*}
 
 Position along this front is strongly associated with model size (Figure~\ref{fig:scaling}). Behavioral similarity decreases with the number of parameters ($\rho=-0.82$ across the 104 models; $\rho=-0.89$ among the 62 standard models), by about 0.05 per tenfold increase (slope of the least-squares line in Figure~\ref{fig:scaling}). The association is not limited to a few corpora: the correlation with size is negative on 18 of the 20 measures (Holm-corrected $p<.05$; Appendix~\ref{app:units}). The two exceptions are total reading times in ZuCo: the correlation is not significant in the relation-extraction task and positive in the sentiment task.
 
@@ -149,19 +150,19 @@ The association is also not a property of the architecture alone. Taking the rel
 
 Two additional analyses indicate that these associations do not depend on particular models or datasets (Appendix~\ref{app:consistency}). First, datasets of one kind rank the models similarly (median Spearman $\rho=+0.77$ between reading measures and $+0.70$ between neural datasets), and a clustering of the datasets by their model rankings separates reading measures from neural datasets, with the ZuCo sentiment task as the only exception. Second, the differences between models are large relative to the variability across training seeds.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_scaling.pdf}
+\includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
 \caption{Behavioral similarity (left) and brain similarity (right) of each model against its number of parameters. The line is a least-squares fit over all models.}
 \label{fig:scaling}
-\end{figure}
+\end{figure*}
 
 \subsection{Across models, the advantage of memory-constrained models is small and not robust}
 \label{sec:results-pooled}
 
 Because size is strongly associated with both scores, we compare the model groups conditional on size (Table~\ref{tab:pooled}). On reading behavior, memory-constrained models score higher than standard models of the same size ($+.029$, 95\% CI $[.011, .047]$, $p=.002$), and so do data-constrained models ($+.071$ $[.049, .093]$, $p<.001$). The negative interaction ($-.056$ $[-.089, -.024]$) means that among models trained on BabyLM a memory constraint is not associated with higher behavioral similarity. On the neural datasets, the memory effect is not significant ($-.047$ $[-.151, .057]$, $p=.38$) and data-constrained models score lower ($-.195$ $[-.324, -.066]$, $p=.003$).
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Regressions across the 104 benchmark models. Outcome: score divided by the split-half ceiling, over 20 reading measures and 9 neural datasets; for our models, the mean over seeds. Random intercepts for dataset and model (REML, Satterthwaite $t$-tests). Coefficient (SE); reference: Standard LLM of the same size. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$.}
 \label{tab:pooled}
@@ -173,7 +174,7 @@ Because size is strongly associated with both scores, we compare the model group
 \csname @@input\endcsname pooled_table.tex
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 The memory estimate is small: it equals the change in behavioral similarity associated with a factor of about 2.3 in parameter count, whereas the benchmark spans more than three orders of magnitude. It is also not robust. With a random intercept for model family it falls to $+.022$ ($p=.14$), whereas the data effect on reading behavior remains significant in every variant of the regression (Appendix~\ref{app:robust}). Moreover, constrained and standard models in the benchmark differ in corpus, tokenizer and training recipe, so an across-model estimate cannot be attributed to the constraint itself. The matched comparison addresses this.
 
@@ -186,7 +187,7 @@ Two quantities provide a reference for the magnitude of these estimates. The siz
 
 These constraints are soft. Distant tokens receive less attention weight, through a fixed penalty on distance (ALiBi) or a learned decay (forgetting gate, stick-breaking attention), but they stay in the context. The matched result therefore concerns soft constraints of this kind, and does not bear on constraints that remove distant context.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Regressions in the matched cells (20 models, 60 trained networks). Each row is one fit. Outcomes: score divided by the split-half ceiling (all datasets); score on a class of word pairs, refitted within the class and divided by the ceiling of the same pairs (word classes; measures in which the class has at least 250 words and a stable ceiling); percentile rank of the raw score among the 60 networks within each dataset and network (language vs.\ MD, whose ceilings are too small to divide by). Random intercepts for dataset, dataset by attention type, configuration, model, and dataset by matched cell, dropped when estimated at zero (REML, Satterthwaite $t$-tests). Coefficient (SE); reference: standard Transformer trained on the Pile, same size. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$.}
 \label{tab:matched}
@@ -198,7 +199,7 @@ These constraints are soft. Distant tokens receive less attention weight, throug
 \csname @@input\endcsname matched_table.tex
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \subsection{Soft memory constraints have no detectable effect where memory load is high}
 \label{sec:results-where}
@@ -213,12 +214,12 @@ An effect of a memory constraint could be restricted to conditions of high memor
 
 In none of the three conditions does a soft memory constraint detectably increase similarity to human data relative to the matched standard model. For the two behavioral conditions, the 95\% confidence intervals of the memory effect exclude effects larger than $.041$ of the split-half ceiling.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_where.pdf}
+\includegraphics[width=\textwidth]{figures/fig_where.pdf}
 \caption{Similarity in conditions of high memory load, for all benchmark models. (A) Syntactic memory load: pairs with at least one DLT-hard word, shown for one dataset on each axis (Natural Stories self-paced reading; Podcast ECoG). (B) Rare words: pairs with at least one rare word (Zipf $\leq 3$); behavioral axis: median over the 20 reading measures; brain axis: Podcast ECoG. In A and B each axis is divided by the split-half ceiling of the same pairs. The regressions of Table~\ref{tab:matched} use every reading measure in which the class is large enough and its ceiling stable (12 for syntactic load, 10 for rare words; Appendix~\ref{app:wordclass}). (C) Multiple-demand network: behavioral similarity as in Figure~\ref{fig:pareto}A; brain similarity is the mean percentile rank of the score on the MD network of Le Petit Prince and Natural Stories fMRI. Layout as in Figure~\ref{fig:pareto}.}
 \label{fig:where}
-\end{figure}
+\end{figure*}
 
 \section{Discussion}
 \label{sec:discussion}
@@ -237,8 +238,9 @@ These results do not show that memory limits are irrelevant to human-like proces
 The scoring code, the per-model and per-dataset scores, the scripts that produce every table and figure from them, and the 81 networks we trained will be released with the paper at \url{https://anonymous.4open.science/r/HumanWMBenchmark-84D7/}. Section~\ref{sec:benchmark} and Appendices~\ref{app:implementation}--\ref{app:wordclass} describe every preprocessing and scoring choice; all choices are identical across models.
 
 \bibliography{iclr2027_conference,extra}
-\bibliographystyle{iclr2027_conference}
+\bibliographystyle{acl_natbib}
 
+\onecolumn
 \appendix
 
 \section{Full List of Evaluated Models}

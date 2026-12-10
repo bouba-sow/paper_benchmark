@@ -1,619 +1,589 @@
 \begin{thebibliography}{98}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
-\bibitem[Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
-  Zuidema]{abnar2019blackbox}
-Samira Abnar, Lisa Beinborn, Rochelle Choenni, and Willem Zuidema.
-\newblock Blackbox meets blackbox: Representational similarity \& stability
-  analysis of neural language models and brains.
+\bibitem[{Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
+  Zuidema}]{abnar2019blackbox}
+Samira Abnar, Lisa Beinborn, Rochelle Choenni, and Willem Zuidema. 2019.
+\newblock \href {https://doi.org/10.18653/v1/W19-4820} {Blackbox meets
+  blackbox: Representational similarity \& stability analysis of neural
+  language models and brains}.
 \newblock In \emph{Proceedings of the 2019 ACL Workshop BlackboxNLP: Analyzing
-  and Interpreting Neural Networks for NLP}, pp.\  191--203, Florence, Italy,
-  2019.
-\newblock \doi{10.18653/v1/W19-4820}.
+  and Interpreting Neural Networks for NLP}, pages 191--203, Florence, Italy.
 
-\bibitem[AlKhamissi et~al.(2025)AlKhamissi, Tuckute, Tang, Binhuraib, Bosselut,
-  and Schrimpf]{alkhamissi-etal-2025-language}
+\bibitem[{AlKhamissi et~al.(2025)AlKhamissi, Tuckute, Tang, Binhuraib,
+  Bosselut, and Schrimpf}]{alkhamissi-etal-2025-language}
 Badr AlKhamissi, Greta Tuckute, Yingtian Tang, Taha Osama~A Binhuraib, Antoine
-  Bosselut, and Martin Schrimpf.
-\newblock From language to cognition: How {LLM}s outgrow the human language
-  network.
-\newblock In Christos Christodoulopoulos, Tanmoy Chakraborty, Carolyn Rose, and
-  Violet Peng (eds.), \emph{Proceedings of the 2025 Conference on Empirical
-  Methods in Natural Language Processing}, pp.\  24321--24339, Suzhou, China,
-  November 2025. Association for Computational Linguistics.
-\newblock ISBN 979-8-89176-332-6.
-\newblock \doi{10.18653/v1/2025.emnlp-main.1237}.
-\newblock URL \url{https://aclanthology.org/2025.emnlp-main.1237/}.
+  Bosselut, and Martin Schrimpf. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.emnlp-main.1237} {From
+  language to cognition: How {LLM}s outgrow the human language network}.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
+  Natural Language Processing}, pages 24321--24339, Suzhou, China. Association
+  for Computational Linguistics.
 
-\bibitem[Antonello et~al.(2023)Antonello, Vaidya, and
-  Huth]{antonello2023scaling}
-Richard Antonello, Aditya Vaidya, and Alexander Huth.
+\bibitem[{Antonello et~al.(2023)Antonello, Vaidya, and
+  Huth}]{antonello2023scaling}
+Richard Antonello, Aditya Vaidya, and Alexander Huth. 2023.
 \newblock Scaling laws for language encoding models in {fMRI}.
 \newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~36, 2023.
+  volume~36.
 
-\bibitem[Berzak et~al.(2025)Berzak, Malmaud, Shubi, Meiri, Lion, and
-  Levy]{berzak2025onestop}
+\bibitem[{Berzak et~al.(2025)Berzak, Malmaud, Shubi, Meiri, Lion, and
+  Levy}]{berzak2025onestop}
 Yevgeni Berzak, Jonathan Malmaud, Omer Shubi, Yoav Meiri, Ella Lion, and Roger
-  Levy.
+  Levy. 2025.
 \newblock {OneStop}: A 360-participant english eye tracking dataset with
   different reading regimes.
-\newblock PsyArXiv preprint, 2025.
+\newblock PsyArXiv preprint.
 
-\bibitem[Biderman et~al.(2023)Biderman, Schoelkopf, Anthony, Bradley, O'Brien,
-  Hallahan, Khan, Purohit, Prashanth, Raff, et~al.]{biderman2023pythia}
+\bibitem[{Biderman et~al.(2023)Biderman, Schoelkopf, Anthony, Bradley, O'Brien,
+  Hallahan, Khan, Purohit, Prashanth, Raff et~al.}]{biderman2023pythia}
 Stella Biderman, Hailey Schoelkopf, Quentin~Gregory Anthony, Herbie Bradley,
   Kyle O'Brien, Eric Hallahan, Mohammad~Aflah Khan, Shivanshu Purohit,
-  USVSN~Sai Prashanth, Edward Raff, et~al.
+  USVSN~Sai Prashanth, Edward Raff, et~al. 2023.
 \newblock Pythia: A suite for analyzing large language models across training
   and scaling.
-\newblock In \emph{Proceedings of ICML}, pp.\  2397--2430, 2023.
+\newblock In \emph{Proceedings of ICML}, pages 2397--2430.
 
-\bibitem[{BigScience Workshop}(2022)]{workshop2022bloom}
-{BigScience Workshop}.
+\bibitem[{{BigScience Workshop}(2022)}]{workshop2022bloom}
+{BigScience Workshop}. 2022.
 \newblock {BLOOM}: A 176{B}-parameter open-access multilingual language model.
-\newblock \emph{arXiv preprint arXiv:2211.05100}, 2022.
+\newblock \emph{arXiv preprint arXiv:2211.05100}.
 
-\bibitem[Black et~al.(2021)Black, Gao, Wang, Leahy, and
-  Biderman]{black2021gptneo}
-Sid Black, Leo Gao, Phil Wang, Connor Leahy, and Stella Biderman.
-\newblock {GPT-Neo}: Large scale autoregressive language modeling with
-  mesh-tensorflow.
-\newblock \url{https://doi.org/10.5281/zenodo.5297715}, 2021.
-
-\bibitem[Black et~al.(2022)Black, Biderman, Hallahan, Anthony, Gao, Golding,
+\bibitem[{Black et~al.(2022)Black, Biderman, Hallahan, Anthony, Gao, Golding,
   He, Leahy, McDonell, Phang, Pieler, Prashanth, Purohit, Reynolds, Tow, Wang,
-  and Weinbach]{black2022gptneox}
+  and Weinbach}]{black2022gptneox}
 Sid Black, Stella Biderman, Eric Hallahan, Quentin Anthony, Leo Gao, Laurence
   Golding, Horace He, Connor Leahy, Kyle McDonell, Jason Phang, Michael Pieler,
   USVSN~Sai Prashanth, Shivanshu Purohit, Laria Reynolds, Jonathan Tow, Ben
-  Wang, and Samuel Weinbach.
+  Wang, and Samuel Weinbach. 2022.
 \newblock {GPT-NeoX-20B}: An open-source autoregressive language model.
 \newblock \emph{Proceedings of BigScience Episode \#5 -- Workshop on Challenges
-  \& Perspectives in Creating Large Language Models}, 2022.
+  \& Perspectives in Creating Large Language Models}.
 
-\bibitem[Broderick et~al.(2018)Broderick, Anderson, Di~Liberto, Crosse, and
-  Lalor]{broderick2018electrophysiological}
+\bibitem[{Black et~al.(2021)Black, Gao, Wang, Leahy, and
+  Biderman}]{black2021gptneo}
+Sid Black, Leo Gao, Phil Wang, Connor Leahy, and Stella Biderman. 2021.
+\newblock {GPT-Neo}: Large scale autoregressive language modeling with
+  mesh-tensorflow.
+\newblock \url{https://doi.org/10.5281/zenodo.5297715}.
+
+\bibitem[{Broderick et~al.(2018)Broderick, Anderson, Di~Liberto, Crosse, and
+  Lalor}]{broderick2018electrophysiological}
 Michael~P. Broderick, Andrew~J. Anderson, Giovanni~M. Di~Liberto, Michael~J.
-  Crosse, and Edmund~C. Lalor.
+  Crosse, and Edmund~C. Lalor. 2018.
 \newblock Electrophysiological correlates of semantic dissimilarity reflect the
   comprehension of natural, narrative speech.
-\newblock \emph{Current Biology}, 28\penalty0 (5):\penalty0 803--809, 2018.
+\newblock \emph{Current Biology}, 28(5):803--809.
 
-\bibitem[Bu et~al.(2026)Bu, Yang, Clark, Warstadt, and
-  Wilcox]{bu2026staticlinearattentionconstraints}
+\bibitem[{Bu et~al.(2026)Bu, Yang, Clark, Warstadt, and
+  Wilcox}]{bu2026staticlinearattentionconstraints}
 Lanni Bu, Xiulin Yang, Christian Clark, Alex Warstadt, and Ethan~Gotlieb
-  Wilcox.
-\newblock Beyond static and linear: What attention constraints best fit human
-  reading times?, 2026.
-\newblock URL \url{https://arxiv.org/abs/2608.23818}.
+  Wilcox. 2026.
+\newblock \href {http://arxiv.org/abs/2608.23818} {Beyond static and linear:
+  What attention constraints best fit human reading times?}
 
-\bibitem[Capone et~al.(2025)Capone, Bondielli, and Lenci]{capone2025classit}
-Luca Capone, Alessandro Bondielli, and Alessandro Lenci.
+\bibitem[{Capone et~al.(2025)Capone, Bondielli, and Lenci}]{capone2025classit}
+Luca Capone, Alessandro Bondielli, and Alessandro Lenci. 2025.
 \newblock {CLASS-IT}: Conversational and lecture-aligned small-scale
   instruction tuning for {B}aby{LM}s.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pp.\  436--444,
-  Suzhou, China, 2025. Association for Computational Linguistics.
+\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 436--444,
+  Suzhou, China. Association for Computational Linguistics.
 
-\bibitem[Caucheteux \& King(2022)Caucheteux and King]{caucheteux2022brains}
-Charlotte Caucheteux and Jean-R{\'e}mi King.
-\newblock Brains and algorithms partially converge in natural language
-  processing.
-\newblock \emph{Communications Biology}, 5\penalty0 (1), 2022.
-
-\bibitem[Caucheteux et~al.(2023)Caucheteux, Gramfort, and
-  King]{caucheteux2023evidence}
-Charlotte Caucheteux, Alexandre Gramfort, and Jean-R{\'e}mi King.
+\bibitem[{Caucheteux et~al.(2023)Caucheteux, Gramfort, and
+  King}]{caucheteux2023evidence}
+Charlotte Caucheteux, Alexandre Gramfort, and Jean-R{\'e}mi King. 2023.
 \newblock Evidence of a predictive coding hierarchy in the human brain
   listening to speech.
-\newblock \emph{Nature Human Behaviour}, 7\penalty0 (3):\penalty0 430--441,
-  2023.
+\newblock \emph{Nature Human Behaviour}, 7(3):430--441.
 
-\bibitem[Charpentier et~al.(2025)Charpentier, Choshen, Cotterell, Gul, Hu, Liu,
-  Jumelet, Linzen, Mueller, Ross, Shah, Warstadt, Wilcox, and
-  Williams]{charpentier2025findings}
+\bibitem[{Caucheteux and King(2022)}]{caucheteux2022brains}
+Charlotte Caucheteux and Jean-R{\'e}mi King. 2022.
+\newblock Brains and algorithms partially converge in natural language
+  processing.
+\newblock \emph{Communications Biology}, 5(1).
+
+\bibitem[{Charpentier et~al.(2025)Charpentier, Choshen, Cotterell, Gul, Hu,
+  Liu, Jumelet, Linzen, Mueller, Ross, Shah, Warstadt, Wilcox, and
+  Williams}]{charpentier2025findings}
 Lucas Charpentier, Leshem Choshen, Ryan Cotterell, Mustafa~Omer Gul, Michael~Y.
   Hu, Jing Liu, Jaap Jumelet, Tal Linzen, Aaron Mueller, Candace Ross,
   Raj~Sanjay Shah, Alex Warstadt, Ethan~Gotlieb Wilcox, and Adina Williams.
+  2025.
 \newblock Findings of the third {BabyLM} challenge: Accelerating language
   modeling research with cognitively plausible data.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pp.\  399--420,
-  Suzhou, China, 2025. Association for Computational Linguistics.
+\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 399--420,
+  Suzhou, China. Association for Computational Linguistics.
 
-\bibitem[Clark et~al.(2025)Clark, Oh, and Schuler]{clark2025linear}
-Christian Clark, Byung-Doh Oh, and William Schuler.
+\bibitem[{Clark et~al.(2025)Clark, Oh, and Schuler}]{clark2025linear}
+Christian Clark, Byung-Doh Oh, and William Schuler. 2025.
 \newblock Linear recency bias during training improves transformers' fit to
   reading times.
 \newblock In \emph{Proceedings of the 31st International Conference on
-  Computational Linguistics (COLING)}, pp.\  7735--7747, Abu Dhabi, UAE, 2025.
-\newblock arXiv:2409.11250.
+  Computational Linguistics (COLING)}, pages 7735--7747, Abu Dhabi, UAE.
+\newblock ArXiv:2409.11250.
 
-\bibitem[Cop et~al.(2017)Cop, Dirix, Drieghe, and Duyck]{cop2017geco}
-Uschi Cop, Nicolas Dirix, Denis Drieghe, and Wouter Duyck.
+\bibitem[{Cop et~al.(2017)Cop, Dirix, Drieghe, and Duyck}]{cop2017geco}
+Uschi Cop, Nicolas Dirix, Denis Drieghe, and Wouter Duyck. 2017.
 \newblock Presenting {GECO}: An eyetracking corpus of monolingual and bilingual
   sentence reading.
-\newblock \emph{Behavior Research Methods}, 49\penalty0 (2):\penalty0 602--615,
-  2017.
+\newblock \emph{Behavior Research Methods}, 49(2):602--615.
 
-\bibitem[Dao \& Gu(2024)Dao and Gu]{daogu2024transformers}
-Tri Dao and Albert Gu.
+\bibitem[{Dao and Gu(2024)}]{daogu2024transformers}
+Tri Dao and Albert Gu. 2024.
 \newblock Transformers are {SSM}s: Generalized models and efficient algorithms
   through structured state space duality.
-\newblock \emph{arXiv preprint arXiv:2405.21060}, 2024.
+\newblock \emph{arXiv preprint arXiv:2405.21060}.
 
-\bibitem[de~Varda \& Marelli(2023)de~Varda and Marelli]{devarda2023scaling}
-Andrea~Gregor de~Varda and Marco Marelli.
-\newblock Scaling in cognitive modelling: a multilingual approach to human
-  reading times.
-\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
-  for Computational Linguistics (Volume 2: Short Papers)}, pp.\  139--149,
-  Toronto, Canada, 2023.
-\newblock \doi{10.18653/v1/2023.acl-short.14}.
-
-\bibitem[de~Varda \& Marelli(2024)de~Varda and Marelli]{devarda2024locally}
-Andrea~Gregor de~Varda and Marco Marelli.
-\newblock Locally biased transformers better align with human reading times.
-\newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
-  Computational Linguistics (CMCL)}, 2024.
-
-\bibitem[de~Varda et~al.(2026)de~Varda, Berzak, Fedorenko, and
-  Levy]{devarda2026behavioral}
-Andrea~Gregor de~Varda, Yevgeni Berzak, Evelina Fedorenko, and Roger Levy.
-\newblock Behavioral and brain responses to language reflect different levels
-  of linguistic representation.
-\newblock bioRxiv preprint, posted August 25, 2026,
-  \url{https://doi.org/10.64898/2026.08.21.746238}, 2026.
-
-\bibitem[Duncan(2010)]{duncan2010multiple}
-John Duncan.
+\bibitem[{Duncan(2010)}]{duncan2010multiple}
+John Duncan. 2010.
 \newblock The multiple-demand ({MD}) system of the primate brain: mental
   programs for intelligent behaviour.
-\newblock \emph{Trends in Cognitive Sciences}, 14\penalty0 (4):\penalty0
-  172--179, 2010.
+\newblock \emph{Trends in Cognitive Sciences}, 14(4):172--179.
 
-\bibitem[Edman \& Fraser(2025)Edman and Fraser]{edman2025mask}
-Lukas Edman and Alexander Fraser.
+\bibitem[{Edman and Fraser(2025)}]{edman2025mask}
+Lukas Edman and Alexander Fraser. 2025.
 \newblock Mask and you shall receive: Optimizing masked language modeling for
   pretraining {B}aby{LM}s.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pp.\  445--453,
-  Suzhou, China, 2025. Association for Computational Linguistics.
+\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 445--453,
+  Suzhou, China. Association for Computational Linguistics.
 
-\bibitem[Federmeier et~al.(2007)Federmeier, Wlotko, De~Ochoa-Dewald, and
-  Kutas]{federmeier2007multiple}
+\bibitem[{Federmeier et~al.(2007)Federmeier, Wlotko, De~Ochoa-Dewald, and
+  Kutas}]{federmeier2007multiple}
 Kara~D. Federmeier, Edward~W. Wlotko, Esmeralda De~Ochoa-Dewald, and Marta
-  Kutas.
+  Kutas. 2007.
 \newblock Multiple effects of sentential constraint on word processing.
-\newblock \emph{Brain Research}, 1146:\penalty0 75--84, 2007.
+\newblock \emph{Brain Research}, 1146:75--84.
 
-\bibitem[Fedorenko et~al.(2013)Fedorenko, Duncan, and
-  Kanwisher]{fedorenko2013broad}
-Evelina Fedorenko, John Duncan, and Nancy Kanwisher.
+\bibitem[{Fedorenko et~al.(2013)Fedorenko, Duncan, and
+  Kanwisher}]{fedorenko2013broad}
+Evelina Fedorenko, John Duncan, and Nancy Kanwisher. 2013.
 \newblock Broad domain generality in focal regions of frontal and parietal
   cortex.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 110\penalty0
-  (41):\penalty0 16616--16621, 2013.
+\newblock \emph{Proceedings of the National Academy of Sciences},
+  110(41):16616--16621.
 
-\bibitem[Frank et~al.(2013)Frank, Fernandez~Monsalve, Thompson, and
-  Vigliocco]{frank2013reading}
+\bibitem[{Frank et~al.(2013)Frank, Fernandez~Monsalve, Thompson, and
+  Vigliocco}]{frank2013reading}
 Stefan~L. Frank, Irene Fernandez~Monsalve, Robin~L. Thompson, and Gabriella
-  Vigliocco.
+  Vigliocco. 2013.
 \newblock Reading time data for evaluating broad-coverage models of english
   sentence processing.
-\newblock \emph{Behavior Research Methods}, 45:\penalty0 1182--1190, 2013.
+\newblock \emph{Behavior Research Methods}, 45:1182--1190.
 
-\bibitem[Futrell et~al.(2020)Futrell, Gibson, and Levy]{futrell2020lossy}
-Richard Futrell, Edward Gibson, and Roger~P. Levy.
+\bibitem[{Futrell et~al.(2020)Futrell, Gibson, and Levy}]{futrell2020lossy}
+Richard Futrell, Edward Gibson, and Roger~P. Levy. 2020.
 \newblock Lossy-context surprisal: An information-theoretic model of memory
   effects in sentence processing.
-\newblock \emph{Journal of Cognitive Science}, 2020.
+\newblock \emph{Journal of Cognitive Science}.
 
-\bibitem[Futrell et~al.(2021)Futrell, Gibson, Tily, Blank, Vishnevetsky,
-  Piantadosi, and Fedorenko]{futrell2021natural}
+\bibitem[{Futrell et~al.(2021)Futrell, Gibson, Tily, Blank, Vishnevetsky,
+  Piantadosi, and Fedorenko}]{futrell2021natural}
 Richard Futrell, Edward Gibson, Harry~J. Tily, Idan Blank, Anastasia
-  Vishnevetsky, Steven~T. Piantadosi, and Evelina Fedorenko.
+  Vishnevetsky, Steven~T. Piantadosi, and Evelina Fedorenko. 2021.
 \newblock The natural stories corpus: A reading-time corpus of english texts
   containing rare syntactic constructions.
-\newblock \emph{Language Resources and Evaluation}, 55\penalty0 (1):\penalty0
-  63--77, 2021.
+\newblock \emph{Language Resources and Evaluation}, 55(1):63--77.
 
-\bibitem[Gibson(2000)]{gibson2000dlt}
-Edward Gibson.
+\bibitem[{Gibson(2000)}]{gibson2000dlt}
+Edward Gibson. 2000.
 \newblock The dependency locality theory: A distance-based theory of linguistic
   complexity.
-\newblock In Alec Marantz, Yasushi Miyashita, and Wayne O'Neil (eds.),
+\newblock In Alec Marantz, Yasushi Miyashita, and Wayne O'Neil, editors,
   \emph{Image, Language, Brain: Papers from the First Mind Articulation Project
-  Symposium}, pp.\  95--126. MIT Press, Cambridge, MA, 2000.
+  Symposium}, pages 95--126. MIT Press, Cambridge, MA.
 
-\bibitem[Gilkerson et~al.(2017)Gilkerson, Richards, Warren, Montgomery,
-  Greenwood, Oller, Hansen, and Paul]{gilkerson2017mapping}
+\bibitem[{Gilkerson et~al.(2017)Gilkerson, Richards, Warren, Montgomery,
+  Greenwood, Oller, Hansen, and Paul}]{gilkerson2017mapping}
 Jill Gilkerson, Jeffrey~A. Richards, Steven~F. Warren, Judith~K. Montgomery,
   Charles~R. Greenwood, D.~Kimbrough Oller, John H.~L. Hansen, and Terrance~D.
-  Paul.
-\newblock Mapping the early language environment using all-day recordings and
-  automated analysis.
-\newblock \emph{American Journal of Speech-Language Pathology}, 26\penalty0
-  (2):\penalty0 248--265, 2017.
-\newblock \doi{10.1044/2016_AJSLP-15-0169}.
+  Paul. 2017.
+\newblock \href {https://doi.org/10.1044/2016_AJSLP-15-0169} {Mapping the early
+  language environment using all-day recordings and automated analysis}.
+\newblock \emph{American Journal of Speech-Language Pathology}, 26(2):248--265.
 
-\bibitem[Goodkind \& Bicknell(2018)Goodkind and
-  Bicknell]{goodkind2018predictive}
-Adam Goodkind and Klinton Bicknell.
+\bibitem[{Goodkind and Bicknell(2018)}]{goodkind2018predictive}
+Adam Goodkind and Klinton Bicknell. 2018.
 \newblock Predictive power of word surprisal for reading times is a linear
   function of language model quality.
 \newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
-  Computational Linguistics (CMCL)}, pp.\  10--18, 2018.
+  Computational Linguistics (CMCL)}, pages 10--18.
 
-\bibitem[Grattafiori et~al.(2024)]{grattafiori2024llama3}
-Aaron Grattafiori et~al.
+\bibitem[{Grattafiori et~al.(2024)}]{grattafiori2024llama3}
+Aaron Grattafiori et~al. 2024.
 \newblock The {Llama} 3 herd of models.
-\newblock \emph{arXiv preprint arXiv:2407.21783}, 2024.
+\newblock \emph{arXiv preprint arXiv:2407.21783}.
 
-\bibitem[Gu \& Dao(2024)Gu and Dao]{gu2024mamba}
-Albert Gu and Tri Dao.
+\bibitem[{Gu and Dao(2024)}]{gu2024mamba}
+Albert Gu and Tri Dao. 2024.
 \newblock Mamba: Linear-time sequence modeling with selective state spaces.
-\newblock In \emph{Conference on Language Modeling (COLM)}, 2024.
+\newblock In \emph{Conference on Language Modeling (COLM)}.
 
-\bibitem[Gwilliams et~al.(2022)Gwilliams, King, Marantz, and
-  Poeppel]{gwilliams2022neural}
-Laura Gwilliams, Jean-Remi King, Alec Marantz, and David Poeppel.
+\bibitem[{Gwilliams et~al.(2022)Gwilliams, King, Marantz, and
+  Poeppel}]{gwilliams2022neural}
+Laura Gwilliams, Jean-Remi King, Alec Marantz, and David Poeppel. 2022.
 \newblock Neural dynamics of phoneme sequences reveal position-invariant code
   for content and order.
-\newblock \emph{Nature Communications}, 13\penalty0 (1), 2022.
+\newblock \emph{Nature Communications}, 13(1).
 \newblock MEG-MASC dataset, OpenNeuro ds \url{https://osf.io/rguwj/}.
 
-\bibitem[Hadidi et~al.(2026)Hadidi, Feghhi, Song, Blank, and
-  Kao]{hadidi2026spurious}
+\bibitem[{Hadidi et~al.(2026)Hadidi, Feghhi, Song, Blank, and
+  Kao}]{hadidi2026spurious}
 Nima Hadidi, Ebrahim Feghhi, Bryan~H. Song, Idan~A. Blank, and Jonathan~C. Kao.
-\newblock Spurious alignment between large language models and brains can
-  emerge from non-robust methods and overlooked confounds.
-\newblock \emph{Nature Communications}, 17:\penalty0 5769, 2026.
-\newblock \doi{10.1038/s41467-026-72253-7}.
+  2026.
+\newblock \href {https://doi.org/10.1038/s41467-026-72253-7} {Spurious
+  alignment between large language models and brains can emerge from non-robust
+  methods and overlooked confounds}.
+\newblock \emph{Nature Communications}, 17:5769.
 
-\bibitem[Hahn et~al.(2022)Hahn, Futrell, Levy, and
-  Gibson]{hahn2022resourcerational}
-Michael Hahn, Richard Futrell, Roger Levy, and Edward Gibson.
+\bibitem[{Hahn et~al.(2022)Hahn, Futrell, Levy, and
+  Gibson}]{hahn2022resourcerational}
+Michael Hahn, Richard Futrell, Roger Levy, and Edward Gibson. 2022.
 \newblock A resource-rational model of human processing of recursive linguistic
   structure.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 119\penalty0
-  (43):\penalty0 e2122602119, 2022.
+\newblock \emph{Proceedings of the National Academy of Sciences},
+  119(43):e2122602119.
 
-\bibitem[Hale(2001)]{hale2001probabilistic}
-John Hale.
+\bibitem[{Hale(2001)}]{hale2001probabilistic}
+John Hale. 2001.
 \newblock A probabilistic {E}arley parser as a psycholinguistic model.
-\newblock In \emph{Proceedings of NAACL}, pp.\  159--166, 2001.
+\newblock In \emph{Proceedings of NAACL}, pages 159--166.
 
-\bibitem[Hollenstein et~al.(2018)Hollenstein, Rotsztejn, Troendle, Pedroni,
-  Zhang, and Langer]{hollenstein2018zuco}
+\bibitem[{van Heuven et~al.(2014)van Heuven, Mandera, Keuleers, and
+  Brysbaert}]{vanheuven2014subtlex}
+Walter J.~B. van Heuven, Pawel Mandera, Emmanuel Keuleers, and Marc Brysbaert.
+  2014.
+\newblock \href {https://doi.org/10.1080/17470218.2013.850521} {{SUBTLEX-UK}: A
+  new and improved word frequency database for {British} {English}}.
+\newblock \emph{Quarterly Journal of Experimental Psychology},
+  67(6):1176--1190.
+
+\bibitem[{Hollenstein et~al.(2018)Hollenstein, Rotsztejn, Troendle, Pedroni,
+  Zhang, and Langer}]{hollenstein2018zuco}
 Nora Hollenstein, Jonathan Rotsztejn, Marius Troendle, Andreas Pedroni,
-  Ce~Zhang, and Nicolas Langer.
+  Ce~Zhang, and Nicolas Langer. 2018.
 \newblock {ZuCo}, a simultaneous {EEG} and eye-tracking resource for natural
   sentence reading.
-\newblock \emph{Scientific Data}, 5:\penalty0 180291, 2018.
+\newblock \emph{Scientific Data}, 5:180291.
 
-\bibitem[Hosseini et~al.(2024)Hosseini, Schrimpf, Zhang, Bowman, Zaslavsky, and
-  Fedorenko]{hosseini2024artificial}
+\bibitem[{Hosseini et~al.(2024)Hosseini, Schrimpf, Zhang, Bowman, Zaslavsky,
+  and Fedorenko}]{hosseini2024artificial}
 Eghbal~A. Hosseini, Martin Schrimpf, Yian Zhang, Samuel Bowman, Noga Zaslavsky,
-  and Evelina Fedorenko.
+  and Evelina Fedorenko. 2024.
 \newblock Artificial neural network language models predict human brain
   responses to language even after a developmentally realistic amount of
   training.
-\newblock \emph{Neurobiology of Language}, 5\penalty0 (1):\penalty0 43--63,
-  2024.
+\newblock \emph{Neurobiology of Language}, 5(1):43--63.
 
-\bibitem[Hu et~al.(2024)Hu, Mueller, Ross, Williams, Linzen, Zhuang, Cotterell,
-  Choshen, Warstadt, and Wilcox]{hu2024secondbabylm}
+\bibitem[{Hu et~al.(2024)Hu, Mueller, Ross, Williams, Linzen, Zhuang,
+  Cotterell, Choshen, Warstadt, and Wilcox}]{hu2024secondbabylm}
 Michael~Y. Hu, Aaron Mueller, Candace Ross, Adina Williams, Tal Linzen, Chengxu
   Zhuang, Ryan Cotterell, Leshem Choshen, Alex Warstadt, and Ethan~Gotlieb
-  Wilcox.
+  Wilcox. 2024.
 \newblock Findings of the second {BabyLM} challenge: Sample-efficient
   pretraining on developmentally plausible corpora.
-\newblock In \emph{Proceedings of the 2nd BabyLM Challenge at CoNLL}, pp.\
-  1--21, 2024.
-\newblock arXiv:2412.05149.
+\newblock In \emph{Proceedings of the 2nd BabyLM Challenge at CoNLL}, pages
+  1--21.
+\newblock ArXiv:2412.05149.
 
-\bibitem[Hubbard et~al.(2019)Hubbard, Rommers, Jacobs, and
-  Federmeier]{hubbard2019downstream}
+\bibitem[{Hubbard et~al.(2019)Hubbard, Rommers, Jacobs, and
+  Federmeier}]{hubbard2019downstream}
 Ryan~J. Hubbard, Joost Rommers, Cassandra~L. Jacobs, and Kara~D. Federmeier.
-\newblock Downstream behavioral and electrophysiological consequences of word
-  prediction on recognition memory.
-\newblock \emph{Frontiers in Human Neuroscience}, 13:\penalty0 291, 2019.
-\newblock \doi{10.3389/fnhum.2019.00291}.
+  2019.
+\newblock \href {https://doi.org/10.3389/fnhum.2019.00291} {Downstream
+  behavioral and electrophysiological consequences of word prediction on
+  recognition memory}.
+\newblock \emph{Frontiers in Human Neuroscience}, 13:291.
 
-\bibitem[Huebner et~al.(2021)Huebner, Sulem, Fischer, and
-  Roth]{huebner2021babyberta}
-Philip~A. Huebner, Elior Sulem, Cynthia Fischer, and Dan Roth.
+\bibitem[{Huebner et~al.(2021)Huebner, Sulem, Fischer, and
+  Roth}]{huebner2021babyberta}
+Philip~A. Huebner, Elior Sulem, Cynthia Fischer, and Dan Roth. 2021.
 \newblock {BabyBERTa}: Learning more grammar with small-scale child-directed
   language.
 \newblock In \emph{Proceedings of the 25th Conference on Computational Natural
-  Language Learning (CoNLL)}, pp.\  624--646, 2021.
+  Language Learning (CoNLL)}, pages 624--646.
 
-\bibitem[Huh et~al.(2024)Huh, Cheung, Wang, and Isola]{huh2024platonic}
-Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola.
+\bibitem[{Huh et~al.(2024)Huh, Cheung, Wang, and Isola}]{huh2024platonic}
+Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola. 2024.
 \newblock Position: The platonic representation hypothesis.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning (ICML)}, volume 235 of \emph{Proceedings of Machine Learning
-  Research}, pp.\  20617--20642, 2024.
-\newblock arXiv:2405.07987.
+  Research}, pages 20617--20642.
+\newblock ArXiv:2405.07987.
 
-\bibitem[Kennedy et~al.(2003)Kennedy, Hill, and Pynte]{kennedy2003dundee}
-Alan Kennedy, Robin Hill, and Jo{\"e}l Pynte.
+\bibitem[{Kennedy et~al.(2003)Kennedy, Hill, and Pynte}]{kennedy2003dundee}
+Alan Kennedy, Robin Hill, and Jo{\"e}l Pynte. 2003.
 \newblock The dundee corpus.
 \newblock In \emph{Proceedings of the 12th European Conference on Eye
-  Movement}, 2003.
+  Movement}.
 
-\bibitem[Keshev et~al.(2025)Keshev, Cartner, Meltzer-Asscher, and
-  Dillon]{keshev2025working}
-Maayan Keshev, Mandy Cartner, Aya Meltzer-Asscher, and Brian Dillon.
+\bibitem[{Keshev et~al.(2025)Keshev, Cartner, Meltzer-Asscher, and
+  Dillon}]{keshev2025working}
+Maayan Keshev, Mandy Cartner, Aya Meltzer-Asscher, and Brian Dillon. 2025.
 \newblock A working memory model of sentence processing as binding morphemes to
   syntactic positions.
-\newblock \emph{Topics in Cognitive Science}, 17\penalty0 (1):\penalty0
-  88--105, 2025.
+\newblock \emph{Topics in Cognitive Science}, 17(1):88--105.
 \newblock Part of the topic ``Best of Papers from the 2024 Cognitive Science
   Society Conference''.
 
-\bibitem[Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
-  Bandettini]{kriegeskorte2008rsa}
-Nikolaus Kriegeskorte, Marieke Mur, and Peter Bandettini.
+\bibitem[{Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
+  Bandettini}]{kriegeskorte2008rsa}
+Nikolaus Kriegeskorte, Marieke Mur, and Peter Bandettini. 2008.
 \newblock Representational similarity analysis -- connecting the branches of
   systems neuroscience.
-\newblock \emph{Frontiers in Systems Neuroscience}, 2:\penalty0 4, 2008.
+\newblock \emph{Frontiers in Systems Neuroscience}, 2:4.
 
-\bibitem[Kuribayashi et~al.(2021)Kuribayashi, Oseki, Ito, Yoshida, Asahara, and
-  Inui]{kuribayashi2021lower}
-Tatsuki Kuribayashi, Yohei Oseki, Takumi Ito, Ryo Yoshida, Masayuki Asahara,
-  and Kentaro Inui.
-\newblock Lower perplexity is not always human-like.
-\newblock In \emph{Proceedings of ACL-IJCNLP}, pp.\  5203--5217, 2021.
-
-\bibitem[Kuribayashi et~al.(2022)Kuribayashi, Oseki, Brassard, and
-  Inui]{kuribayashi2022context}
-Tatsuki Kuribayashi, Yohei Oseki, Ana Brassard, and Kentaro Inui.
-\newblock Context limitations make neural language models more human-like.
-\newblock In \emph{Proceedings of EMNLP}, pp.\  10421--10436, 2022.
-
-\bibitem[Kuribayashi et~al.(2025)Kuribayashi, Oseki, Ben~Taieb, Inui, and
-  Baldwin]{kuribayashi2025humanlike}
+\bibitem[{Kuribayashi et~al.(2025)Kuribayashi, Oseki, Ben~Taieb, Inui, and
+  Baldwin}]{kuribayashi2025humanlike}
 Tatsuki Kuribayashi, Yohei Oseki, Souhaib Ben~Taieb, Kentaro Inui, and Timothy
-  Baldwin.
+  Baldwin. 2025.
 \newblock Large language models are human-like internally.
 \newblock \emph{Transactions of the Association for Computational Linguistics},
-  13, 2025.
-\newblock arXiv:2502.01615.
+  13.
+\newblock ArXiv:2502.01615.
 
-\bibitem[Levy(2008)]{levy2008expectation}
-Roger Levy.
+\bibitem[{Kuribayashi et~al.(2022)Kuribayashi, Oseki, Brassard, and
+  Inui}]{kuribayashi2022context}
+Tatsuki Kuribayashi, Yohei Oseki, Ana Brassard, and Kentaro Inui. 2022.
+\newblock Context limitations make neural language models more human-like.
+\newblock In \emph{Proceedings of EMNLP}, pages 10421--10436.
+
+\bibitem[{Kuribayashi et~al.(2021)Kuribayashi, Oseki, Ito, Yoshida, Asahara,
+  and Inui}]{kuribayashi2021lower}
+Tatsuki Kuribayashi, Yohei Oseki, Takumi Ito, Ryo Yoshida, Masayuki Asahara,
+  and Kentaro Inui. 2021.
+\newblock Lower perplexity is not always human-like.
+\newblock In \emph{Proceedings of ACL-IJCNLP}, pages 5203--5217.
+
+\bibitem[{Levy(2008)}]{levy2008expectation}
+Roger Levy. 2008.
 \newblock Expectation-based syntactic comprehension.
-\newblock \emph{Cognition}, 106\penalty0 (3):\penalty0 1126--1177, 2008.
+\newblock \emph{Cognition}, 106(3):1126--1177.
 
-\bibitem[Lewis \& Vasishth(2005)Lewis and
-  Vasishth]{lewisvasishth2005activation}
-Richard~L. Lewis and Shravan Vasishth.
+\bibitem[{Lewis and Vasishth(2005)}]{lewisvasishth2005activation}
+Richard~L. Lewis and Shravan Vasishth. 2005.
 \newblock An activation-based model of sentence processing as skilled memory
   retrieval.
-\newblock \emph{Cognitive Science}, 29\penalty0 (3):\penalty0 375--419, 2005.
+\newblock \emph{Cognitive Science}, 29(3):375--419.
 
-\bibitem[Li et~al.(2027)Li, Hahn, and Demberg]{li2027modeling}
-Jiaxin Li, Michael Hahn, and Vera Demberg.
+\bibitem[{Li et~al.(2027)Li, Hahn, and Demberg}]{li2027modeling}
+Jiaxin Li, Michael Hahn, and Vera Demberg. 2027.
 \newblock Modeling working memory capacity in sentence processing with
   lossy-context surprisal.
-\newblock \emph{Journal of Memory and Language}, 152:\penalty0 104816, 2027.
+\newblock \emph{Journal of Memory and Language}, 152:104816.
 
-\bibitem[Li et~al.(2022)Li, Bhattasali, Zhang, Franzluebbers, Luh, Spreng,
-  Brennan, Yang, Pallier, and Hale]{li2022lepetitprince}
+\bibitem[{Li et~al.(2022)Li, Bhattasali, Zhang, Franzluebbers, Luh, Spreng,
+  Brennan, Yang, Pallier, and Hale}]{li2022lepetitprince}
 Jixing Li, Shohini Bhattasali, Shulin Zhang, Berta Franzluebbers, Wen-Ming Luh,
   R.~Nathan Spreng, Jonathan~R. Brennan, Yiming Yang, Christophe Pallier, and
-  John Hale.
+  John Hale. 2022.
 \newblock Le petit prince multilingual naturalistic {fMRI} corpus.
-\newblock \emph{Scientific Data}, 9:\penalty0 530, 2022.
+\newblock \emph{Scientific Data}, 9:530.
 
-\bibitem[Lin \& Schuler(2026)Lin and Schuler]{linschuler2026surprisal}
-Yi-Chien Lin and William Schuler.
+\bibitem[{Lin and Schuler(2026)}]{linschuler2026surprisal}
+Yi-Chien Lin and William Schuler. 2026.
 \newblock Surprisal from larger transformer-based language models predicts
   {fMRI} data more poorly.
 \newblock In \emph{Proceedings of the 19th Conference of the European Chapter
-  of the Association for Computational Linguistics (Volume 2: Short Papers)},
-  2026.
-\newblock arXiv:2506.11338.
+  of the Association for Computational Linguistics (Volume 2: Short Papers)}.
+\newblock ArXiv:2506.11338.
 
-\bibitem[Lin et~al.(2025{\natexlab{a}})Lin, Zhu, and Schuler]{lin2025vectors}
-Yi-Chien Lin, Hongao Zhu, and William Schuler.
-\newblock Vectors from larger language models predict human reading time and
-  {fMRI} data more poorly when dimensionality expansion is controlled,
-  2025{\natexlab{a}}.
+\bibitem[{Lin et~al.(2025{\natexlab{a}})Lin, Zhu, and Schuler}]{lin2025vectors}
+Yi-Chien Lin, Hongao Zhu, and William Schuler. 2025{\natexlab{a}}.
+\newblock \href {http://arxiv.org/abs/2505.12196} {Vectors from larger language
+  models predict human reading time and {fMRI} data more poorly when
+  dimensionality expansion is controlled}.
 
-\bibitem[Lin et~al.(2025{\natexlab{b}})Lin, Nikishin, He, and
-  Courville]{lin2025forgetting}
+\bibitem[{Lin et~al.(2025{\natexlab{b}})Lin, Nikishin, He, and
+  Courville}]{lin2025forgetting}
 Zhixuan Lin, Evgenii Nikishin, Xu~Owen He, and Aaron Courville.
+  2025{\natexlab{b}}.
 \newblock Forgetting transformer: Softmax attention with a forget gate.
 \newblock In \emph{The Thirteenth International Conference on Learning
-  Representations (ICLR)}, 2025{\natexlab{b}}.
-\newblock arXiv:2503.02130.
+  Representations (ICLR)}.
+\newblock ArXiv:2503.02130.
 
-\bibitem[Lipkin et~al.(2022)Lipkin, Tuckute, et~al.]{lipkin2022probabilistic}
-Benjamin Lipkin, Greta Tuckute, et~al.
-\newblock Probabilistic atlas for the language network based on precision
-  {fMRI} data from >800 individuals.
-\newblock \emph{Scientific Data}, 9:\penalty0 529, 2022.
-
-\bibitem[Lipkin et~al.(2023)Lipkin, Blank, and Fedorenko]{lipkin2023mdtom}
-Benjamin Lipkin, Idan Blank, and Evelina Fedorenko.
+\bibitem[{Lipkin et~al.(2023)Lipkin, Blank, and Fedorenko}]{lipkin2023mdtom}
+Benjamin Lipkin, Idan Blank, and Evelina Fedorenko. 2023.
 \newblock Lipkin et al. (2022) online supplement: Probabilistic atlases for the
   multiple demand ({MD}) and theory of mind ({ToM}) networks based on
   large-scale precision localizers.
-\newblock figshare, \url{https://doi.org/10.6084/m9.figshare.22306348.v2},
-  2023.
+\newblock figshare, \url{https://doi.org/10.6084/m9.figshare.22306348.v2}.
 
-\bibitem[Luke \& Christianson(2018)Luke and Christianson]{luke2018provo}
-Steven~G. Luke and Kiel Christianson.
+\bibitem[{Lipkin et~al.(2022)Lipkin, Tuckute et~al.}]{lipkin2022probabilistic}
+Benjamin Lipkin, Greta Tuckute, et~al. 2022.
+\newblock Probabilistic atlas for the language network based on precision
+  {fMRI} data from >800 individuals.
+\newblock \emph{Scientific Data}, 9:529.
+
+\bibitem[{Luke and Christianson(2018)}]{luke2018provo}
+Steven~G. Luke and Kiel Christianson. 2018.
 \newblock The {P}rovo corpus: A large eye-tracking corpus with predictability
   norms.
-\newblock \emph{Behavior Research Methods}, 50, 2018.
+\newblock \emph{Behavior Research Methods}, 50.
 
-\bibitem[Marr(1982)]{marr1982vision}
-David Marr.
+\bibitem[{Marr(1982)}]{marr1982vision}
+David Marr. 1982.
 \newblock \emph{Vision: A Computational Investigation into the Human
   Representation and Processing of Visual Information}.
-\newblock Henry Holt and Co., Inc., USA, 1982.
+\newblock Henry Holt and Co., Inc., USA.
 
-\bibitem[{Mayer Martins} et~al.(2025){Mayer Martins}, Bashir, Khalid, and
-  Beinborn]{martins2025upon}
+\bibitem[{{Mayer Martins} et~al.(2025){Mayer Martins}, Bashir, Khalid, and
+  Beinborn}]{martins2025upon}
 Jonas {Mayer Martins}, Ali~Hamza Bashir, Muhammad~Rehan Khalid, and Lisa
-  Beinborn.
+  Beinborn. 2025.
 \newblock Once upon a time: Interactive learning for storytelling with small
   language models.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pp.\  454--468,
-  Suzhou, China, 2025. Association for Computational Linguistics.
+\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 454--468,
+  Suzhou, China. Association for Computational Linguistics.
 
-\bibitem[Merkx \& Frank(2021)Merkx and Frank]{merkx2021human}
-Danny Merkx and Stefan~L. Frank.
-\newblock Human sentence processing: Recurrence or attention?
+\bibitem[{Merkx and Frank(2021)}]{merkx2021human}
+Danny Merkx and Stefan~L. Frank. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.cmcl-1.2} {Human sentence
+  processing: Recurrence or attention?}
 \newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
-  Computational Linguistics}, pp.\  12--22, 2021.
-\newblock \doi{10.18653/v1/2021.cmcl-1.2}.
+  Computational Linguistics}, pages 12--22.
 
-\bibitem[Oh \& Schuler(2023{\natexlab{a}})Oh and
-  Schuler]{ohschuler2023twobillion}
-Byung-Doh Oh and William Schuler.
+\bibitem[{Oh and Schuler(2023{\natexlab{a}})}]{ohschuler2023twobillion}
+Byung-Doh Oh and William Schuler. 2023{\natexlab{a}}.
 \newblock Transformer-based language model surprisal predicts human reading
   times best with about two billion training tokens.
-\newblock In \emph{Findings of EMNLP}, pp.\  1915--1921, 2023{\natexlab{a}}.
+\newblock In \emph{Findings of EMNLP}, pages 1915--1921.
 
-\bibitem[Oh \& Schuler(2023{\natexlab{b}})Oh and Schuler]{ohschuler2023why}
-Byung-Doh Oh and William Schuler.
+\bibitem[{Oh and Schuler(2023{\natexlab{b}})}]{ohschuler2023why}
+Byung-Doh Oh and William Schuler. 2023{\natexlab{b}}.
 \newblock Why does surprisal from larger transformer-based language models
   provide a poorer fit to human reading times?
 \newblock \emph{Transactions of the Association for Computational Linguistics},
-  11:\penalty0 336--350, 2023{\natexlab{b}}.
+  11:336--350.
 
-\bibitem[Pasquiou et~al.(2022)Pasquiou, Lakretz, Hale, Thirion, and
-  Pallier]{pasquiou2022neural}
+\bibitem[{Pasquiou et~al.(2022)Pasquiou, Lakretz, Hale, Thirion, and
+  Pallier}]{pasquiou2022neural}
 Alexandre Pasquiou, Yair Lakretz, John~T. Hale, Bertrand Thirion, and
-  Christophe Pallier.
+  Christophe Pallier. 2022.
 \newblock Neural language models are not born equal to fit brain data, but
   training helps.
 \newblock In \emph{Proceedings of the 39th International Conference on Machine
   Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
-  pp.\  17499--17516, 2022.
+  pages 17499--17516.
 
-\bibitem[Peng et~al.(2023)Peng, Alcaide, Anthony, Albalak, Arcadinho,
-  et~al.]{peng2023rwkv}
+\bibitem[{Peng et~al.(2023)Peng, Alcaide, Anthony, Albalak, Arcadinho
+  et~al.}]{peng2023rwkv}
 Bo~Peng, Eric Alcaide, Quentin Anthony, Alon Albalak, Samuel Arcadinho, et~al.
+  2023.
 \newblock {RWKV}: Reinventing {RNN}s for the transformer era.
-\newblock \emph{arXiv preprint arXiv:2305.13048}, 2023.
+\newblock \emph{arXiv preprint arXiv:2305.13048}.
 
-\bibitem[Pereira et~al.(2018)Pereira, Lou, Pritchett, Ritter, Gershman,
-  Kanwisher, Botvinick, and Fedorenko]{pereira2018toward}
+\bibitem[{Pereira et~al.(2018)Pereira, Lou, Pritchett, Ritter, Gershman,
+  Kanwisher, Botvinick, and Fedorenko}]{pereira2018toward}
 Francisco Pereira, Bin Lou, Brianna Pritchett, Samuel Ritter, Samuel~J.
-  Gershman, Nancy Kanwisher, Matthew Botvinick, and Evelina Fedorenko.
+  Gershman, Nancy Kanwisher, Matthew Botvinick, and Evelina Fedorenko. 2018.
 \newblock Toward a universal decoder of linguistic meaning from brain
   activation.
-\newblock \emph{Nature Communications}, 9:\penalty0 963, 2018.
+\newblock \emph{Nature Communications}, 9:963.
 
-\bibitem[Press et~al.(2021)Press, Smith, and Lewis]{press2021train}
-Ofir Press, Noah~A. Smith, and Mike Lewis.
+\bibitem[{Press et~al.(2021)Press, Smith, and Lewis}]{press2021train}
+Ofir Press, Noah~A. Smith, and Mike Lewis. 2021.
 \newblock Train short, test long: Attention with linear biases enables input
   length extrapolation.
-\newblock \emph{arXiv preprint arXiv:2108.12409}, 2021.
+\newblock \emph{arXiv preprint arXiv:2108.12409}.
 
-\bibitem[Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
-  Sutskever]{radford2019gpt2}
+\bibitem[{Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
+  Sutskever}]{radford2019gpt2}
 Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya
-  Sutskever.
+  Sutskever. 2019.
 \newblock Language models are unsupervised multitask learners.
-\newblock OpenAI blog, 2019.
+\newblock OpenAI blog.
 
-\bibitem[Schrimpf et~al.(2021)Schrimpf, Blank, Tuckute, Kauf, Hosseini,
-  Kanwisher, Tenenbaum, and Fedorenko]{schrimpf2021neural}
+\bibitem[{Schrimpf et~al.(2021)Schrimpf, Blank, Tuckute, Kauf, Hosseini,
+  Kanwisher, Tenenbaum, and Fedorenko}]{schrimpf2021neural}
 Martin Schrimpf, Idan~Asher Blank, Greta Tuckute, Carina Kauf, Eghbal~A.
-  Hosseini, Nancy Kanwisher, Joshua~B. Tenenbaum, and Evelina Fedorenko.
+  Hosseini, Nancy Kanwisher, Joshua~B. Tenenbaum, and Evelina Fedorenko. 2021.
 \newblock The neural architecture of language: Integrative modeling converges
   on predictive processing.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 118\penalty0
-  (45):\penalty0 e2105646118, 2021.
+\newblock \emph{Proceedings of the National Academy of Sciences},
+  118(45):e2105646118.
 
-\bibitem[Sch{\"u}tt et~al.(2023)Sch{\"u}tt, Kipnis, Diedrichsen, and
-  Kriegeskorte]{schutt2023statistical}
+\bibitem[{Sch{\"u}tt et~al.(2023)Sch{\"u}tt, Kipnis, Diedrichsen, and
+  Kriegeskorte}]{schutt2023statistical}
 Heiko~H. Sch{\"u}tt, Alexander~D. Kipnis, J{\"o}rn Diedrichsen, and Nikolaus
-  Kriegeskorte.
+  Kriegeskorte. 2023.
 \newblock Statistical inference on representational geometries.
-\newblock \emph{eLife}, 12:\penalty0 e82566, 2023.
+\newblock \emph{eLife}, 12:e82566.
 
-\bibitem[Shain et~al.(2020)Shain, Blank, van Schijndel, Schuler, and
-  Fedorenko]{shain2020fmri}
+\bibitem[{Shain et~al.(2020)Shain, Blank, van Schijndel, Schuler, and
+  Fedorenko}]{shain2020fmri}
 Cory Shain, Idan~Asher Blank, Marten van Schijndel, William Schuler, and
-  Evelina Fedorenko.
-\newblock {fMRI} reveals language-specific predictive coding during
-  naturalistic sentence comprehension.
-\newblock \emph{Neuropsychologia}, 138:\penalty0 107307, 2020.
-\newblock \doi{10.1016/j.neuropsychologia.2019.107307}.
+  Evelina Fedorenko. 2020.
+\newblock \href {https://doi.org/10.1016/j.neuropsychologia.2019.107307}
+  {{fMRI} reveals language-specific predictive coding during naturalistic
+  sentence comprehension}.
+\newblock \emph{Neuropsychologia}, 138:107307.
 
-\bibitem[Shain et~al.(2024)Shain, Meister, Pimentel, Cotterell, and
-  Levy]{shain2024large}
+\bibitem[{Shain et~al.(2024)Shain, Meister, Pimentel, Cotterell, and
+  Levy}]{shain2024large}
 Cory Shain, Clara Meister, Tiago Pimentel, Ryan Cotterell, and Roger Levy.
+  2024.
 \newblock Large-scale evidence for logarithmic effects of word predictability
   on reading time.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 121\penalty0
-  (10):\penalty0 e2307876121, 2024.
+\newblock \emph{Proceedings of the National Academy of Sciences},
+  121(10):e2307876121.
 
-\bibitem[Shen et~al.(2023)Shen, Zhang, Cao, Tan, Chen, and
-  Gan]{shen2023moduleformer}
+\bibitem[{Shen et~al.(2023)Shen, Zhang, Cao, Tan, Chen, and
+  Gan}]{shen2023moduleformer}
 Yikang Shen, Zheyu Zhang, Tianyou Cao, Shawn Tan, Zhenfang Chen, and Chuang
-  Gan.
+  Gan. 2023.
 \newblock {ModuleFormer}: Modularity emerges from mixture-of-experts.
-\newblock \emph{arXiv preprint arXiv:2306.04640}, 2023.
+\newblock \emph{arXiv preprint arXiv:2306.04640}.
 
-\bibitem[Siegelman et~al.(2022)Siegelman, Schroeder, Acart{\"u}rk, Ahn,
-  Alexeeva, Amenta, Bertram, Bonandrini, Brysbaert, Chernova,
-  et~al.]{siegelman2022meco}
+\bibitem[{Siegelman et~al.(2022)Siegelman, Schroeder, Acart{\"u}rk, Ahn,
+  Alexeeva, Amenta, Bertram, Bonandrini, Brysbaert, Chernova
+  et~al.}]{siegelman2022meco}
 Noam Siegelman, Sascha Schroeder, Cengiz Acart{\"u}rk, Hee-Don Ahn, Svetlana
   Alexeeva, Simona Amenta, Raymond Bertram, Rolando Bonandrini, Marc Brysbaert,
-  Daria Chernova, et~al.
+  Daria Chernova, et~al. 2022.
 \newblock Expanding horizons of cross-linguistic research on reading: The
   multilingual eye-movement corpus ({MECO}).
-\newblock \emph{Behavior Research Methods}, 54\penalty0 (6):\penalty0
-  2843--2863, 2022.
+\newblock \emph{Behavior Research Methods}, 54(6):2843--2863.
 
-\bibitem[Smith \& Levy(2013)Smith and Levy]{smithlevy2013effect}
-Nathaniel~J. Smith and Roger Levy.
+\bibitem[{Smith and Levy(2013)}]{smithlevy2013effect}
+Nathaniel~J. Smith and Roger Levy. 2013.
 \newblock The effect of word predictability on reading time is logarithmic.
-\newblock \emph{Cognition}, 128\penalty0 (3):\penalty0 302--319, 2013.
+\newblock \emph{Cognition}, 128(3):302--319.
 
-\bibitem[Su et~al.(2024)Su, Ahmed, Lu, Pan, Bo, and Liu]{su2024roformer}
+\bibitem[{Su et~al.(2024)Su, Ahmed, Lu, Pan, Bo, and Liu}]{su2024roformer}
 Jianlin Su, Murtadha Ahmed, Yu~Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu.
+  2024.
 \newblock {RoFormer}: Enhanced transformer with rotary position embedding.
-\newblock \emph{Neurocomputing}, 568:\penalty0 127063, 2024.
+\newblock \emph{Neurocomputing}, 568:127063.
 
-\bibitem[Szewczyk \& Federmeier(2022)Szewczyk and
-  Federmeier]{szewczyk2022context}
-James~M. Szewczyk and Kara~D. Federmeier.
+\bibitem[{Szewczyk and Federmeier(2022)}]{szewczyk2022context}
+James~M. Szewczyk and Kara~D. Federmeier. 2022.
 \newblock Context-based facilitation of semantic access follows both
   logarithmic and linear functions of stimulus probability.
-\newblock \emph{Journal of Memory and Language}, 123:\penalty0 104311, 2022.
+\newblock \emph{Journal of Memory and Language}, 123:104311.
 
-\bibitem[Tan et~al.(2025)Tan, Yang, Courville, Panda, and Shen]{tan2025scaling}
+\bibitem[{Tan et~al.(2025)Tan, Yang, Courville, Panda, and
+  Shen}]{tan2025scaling}
 Shawn Tan, Songlin Yang, Aaron Courville, Rameswar Panda, and Yikang Shen.
+  2025.
 \newblock Scaling stick-breaking attention: An efficient implementation and
   in-depth study.
 \newblock In \emph{The Thirteenth International Conference on Learning
-  Representations (ICLR)}, 2025.
-\newblock arXiv:2410.17980.
+  Representations (ICLR)}.
+\newblock ArXiv:2410.17980.
 
-\bibitem[Tapaninaho(2025)]{tapaninaho2025moep}
-Joonas Tapaninaho.
+\bibitem[{Tapaninaho(2025)}]{tapaninaho2025moep}
+Joonas Tapaninaho. 2025.
 \newblock {MoEP}: Modular expert paths for sample-efficient language modeling.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pp.\  540--547,
-  Suzhou, China, 2025. Association for Computational Linguistics.
+\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 540--547,
+  Suzhou, China. Association for Computational Linguistics.
 
-\bibitem[{Team OLMo} et~al.(2025){Team OLMo}, Walsh, Soldaini, Groeneveld, Lo,
+\bibitem[{{Team OLMo} et~al.(2025){Team OLMo}, Walsh, Soldaini, Groeneveld, Lo,
   Arora, Bhagia, Gu, Huang, Jordan, Lambert, Schwenk, Tafjord, Anderson,
   Atkinson, Brahman, Clark, Dasigi, Dziri, Guerquin, Ivison, Koh, Liu, Malik,
   Merrill, Miranda, Morrison, Murray, Nam, Pyatkin, Rangapur, Schmitz,
   Skjonsberg, Wadden, Wilhelm, Wilson, Zettlemoyer, Farhadi, Smith, and
-  Hajishirzi]{olmo20252olmo2furious}
+  Hajishirzi}]{olmo20252olmo2furious}
 {Team OLMo}, Pete Walsh, Luca Soldaini, Dirk Groeneveld, Kyle Lo, Shane Arora,
   Akshita Bhagia, Yuling Gu, Shengyi Huang, Matt Jordan, Nathan Lambert, Dustin
   Schwenk, Oyvind Tafjord, Taira Anderson, David Atkinson, Faeze Brahman,
@@ -622,132 +592,143 @@ Joonas Tapaninaho.
   James~V. Miranda, Jacob Morrison, Tyler Murray, Crystal Nam, Valentina
   Pyatkin, Aman Rangapur, Michael Schmitz, Sam Skjonsberg, David Wadden,
   Christopher Wilhelm, Michael Wilson, Luke Zettlemoyer, Ali Farhadi, Noah~A.
-  Smith, and Hannaneh Hajishirzi.
+  Smith, and Hannaneh Hajishirzi. 2025.
 \newblock 2 {OLMo} 2 furious.
-\newblock \emph{arXiv preprint arXiv:2501.00656}, 2025.
+\newblock \emph{arXiv preprint arXiv:2501.00656}.
 
-\bibitem[Thamma \& Heilbron(2025)Thamma and Heilbron]{thamma2025humanlike}
-Abishek Thamma and Micha Heilbron.
+\bibitem[{Thamma and Heilbron(2025)}]{thamma2025humanlike}
+Abishek Thamma and Micha Heilbron. 2025.
 \newblock Human-like fleeting memory improves language learning but impairs
   reading time prediction in transformer language models.
-\newblock \emph{arXiv preprint arXiv:2508.05803}, 2025.
+\newblock \emph{arXiv preprint arXiv:2508.05803}.
 
-\bibitem[Timkey \& Linzen(2023)Timkey and Linzen]{timkey2023limited}
-William Timkey and Tal Linzen.
+\bibitem[{Timkey et~al.(2026)Timkey, Huang, Oh, Prasad, Arehalli, Linzen, and
+  Dillon}]{timkey2026dissociation}
+William Timkey, Kuan-Jung Huang, Byung-Doh Oh, Grusha Prasad, Suhas Arehalli,
+  Tal Linzen, and Brian Dillon. 2026.
+\newblock Eye movements reveal a dissociation between prediction and structural
+  processing difficulty in language comprehension.
+\newblock \emph{Proceedings of the National Academy of Sciences},
+  123(32):e2532230123.
+
+\bibitem[{Timkey and Linzen(2023)}]{timkey2023limited}
+William Timkey and Tal Linzen. 2023.
 \newblock A language model with limited memory capacity captures interference
   in human sentence processing.
-\newblock In \emph{Findings of EMNLP}, 2023.
+\newblock In \emph{Findings of EMNLP}.
 
-\bibitem[Timkey \& van Schijndel(2021)Timkey and van
-  Schijndel]{timkey2021allbark}
-William Timkey and Marten van Schijndel.
+\bibitem[{Timkey and van Schijndel(2021)}]{timkey2021allbark}
+William Timkey and Marten van Schijndel. 2021.
 \newblock All bark and no bite: Rogue dimensions in transformer language models
   obscure representational quality.
 \newblock In \emph{Proceedings of the 2021 Conference on Empirical Methods in
-  Natural Language Processing}, 2021.
+  Natural Language Processing}.
 
-\bibitem[Timkey et~al.(2026)Timkey, Huang, Oh, Prasad, Arehalli, Linzen, and
-  Dillon]{timkey2026dissociation}
-William Timkey, Kuan-Jung Huang, Byung-Doh Oh, Grusha Prasad, Suhas Arehalli,
-  Tal Linzen, and Brian Dillon.
-\newblock Eye movements reveal a dissociation between prediction and structural
-  processing difficulty in language comprehension.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 123\penalty0
-  (32):\penalty0 e2532230123, 2026.
-
-\bibitem[Toneva \& Wehbe(2019)Toneva and Wehbe]{toneva2019interpreting}
-Mariya Toneva and Leila Wehbe.
+\bibitem[{Toneva and Wehbe(2019)}]{toneva2019interpreting}
+Mariya Toneva and Leila Wehbe. 2019.
 \newblock Interpreting and improving natural-language processing (in machines)
   with natural language-processing (in the brain).
 \newblock In \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, pp.\  14928--14938, 2019.
+  (NeurIPS)}, pages 14928--14938.
 
-\bibitem[Tuckute et~al.(2024)Tuckute, Sathe, Srikant, Taliaferro, Wang,
-  Schrimpf, Kay, and Fedorenko]{tuckute2024driving}
+\bibitem[{Tuckute et~al.(2024)Tuckute, Sathe, Srikant, Taliaferro, Wang,
+  Schrimpf, Kay, and Fedorenko}]{tuckute2024driving}
 Greta Tuckute, Aalok Sathe, Shashank Srikant, Maya Taliaferro, Mingye Wang,
-  Martin Schrimpf, Kendrick Kay, and Evelina Fedorenko.
+  Martin Schrimpf, Kendrick Kay, and Evelina Fedorenko. 2024.
 \newblock Driving and suppressing the human language network using large
   language models.
-\newblock \emph{Nature Human Behaviour}, 8\penalty0 (3):\penalty0 544--561,
-  2024.
+\newblock \emph{Nature Human Behaviour}, 8(3):544--561.
 
-\bibitem[van Heuven et~al.(2014)van Heuven, Mandera, Keuleers, and
-  Brysbaert]{vanheuven2014subtlex}
-Walter J.~B. van Heuven, Pawel Mandera, Emmanuel Keuleers, and Marc Brysbaert.
-\newblock {SUBTLEX-UK}: A new and improved word frequency database for
-  {British} {English}.
-\newblock \emph{Quarterly Journal of Experimental Psychology}, 67\penalty0
-  (6):\penalty0 1176--1190, 2014.
-\newblock \doi{10.1080/17470218.2013.850521}.
+\bibitem[{de~Varda et~al.(2026)de~Varda, Berzak, Fedorenko, and
+  Levy}]{devarda2026behavioral}
+Andrea~Gregor de~Varda, Yevgeni Berzak, Evelina Fedorenko, and Roger Levy.
+  2026.
+\newblock Behavioral and brain responses to language reflect different levels
+  of linguistic representation.
+\newblock bioRxiv preprint, posted August 25, 2026,
+  \url{https://doi.org/10.64898/2026.08.21.746238}.
 
-\bibitem[Wang \& Komatsuzaki(2021)Wang and Komatsuzaki]{wang2021gptj}
-Ben Wang and Aran Komatsuzaki.
-\newblock {GPT-J-6B}: A 6 billion parameter autoregressive language model,
-  2021.
+\bibitem[{de~Varda and Marelli(2023)}]{devarda2023scaling}
+Andrea~Gregor de~Varda and Marco Marelli. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.acl-short.14} {Scaling in
+  cognitive modelling: a multilingual approach to human reading times}.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics (Volume 2: Short Papers)}, pages 139--149,
+  Toronto, Canada.
 
-\bibitem[Warstadt et~al.(2023{\natexlab{a}})Warstadt, Choshen, Mueller,
-  Williams, Wilcox, and Zhuang]{warstadt2023cfp}
+\bibitem[{de~Varda and Marelli(2024)}]{devarda2024locally}
+Andrea~Gregor de~Varda and Marco Marelli. 2024.
+\newblock Locally biased transformers better align with human reading times.
+\newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
+  Computational Linguistics (CMCL)}.
+
+\bibitem[{Wang and Komatsuzaki(2021)}]{wang2021gptj}
+Ben Wang and Aran Komatsuzaki. 2021.
+\newblock {GPT-J-6B}: A 6 billion parameter autoregressive language model.
+
+\bibitem[{Warstadt et~al.(2023{\natexlab{a}})Warstadt, Choshen, Mueller,
+  Williams, Wilcox, and Zhuang}]{warstadt2023cfp}
 Alex Warstadt, Leshem Choshen, Aaron Mueller, Adina Williams, Ethan Wilcox, and
-  Chengxu Zhuang.
+  Chengxu Zhuang. 2023{\natexlab{a}}.
 \newblock Call for papers -- the {BabyLM} challenge: Sample-efficient
   pretraining on a developmentally plausible corpus.
-\newblock \emph{arXiv preprint arXiv:2301.11796}, 2023{\natexlab{a}}.
+\newblock \emph{arXiv preprint arXiv:2301.11796}.
 
-\bibitem[Warstadt et~al.(2023{\natexlab{b}})Warstadt, Mueller, Choshen, Wilcox,
-  Zhuang, Ciro, Mosquera, Paranjabe, Williams, Linzen, and
-  Cotterell]{warstadt2023findings}
+\bibitem[{Warstadt et~al.(2023{\natexlab{b}})Warstadt, Mueller, Choshen,
+  Wilcox, Zhuang, Ciro, Mosquera, Paranjabe, Williams, Linzen, and
+  Cotterell}]{warstadt2023findings}
 Alex Warstadt, Aaron Mueller, Leshem Choshen, Ethan Wilcox, Chengxu Zhuang,
   Juan Ciro, Rafael Mosquera, Bhargavi Paranjabe, Adina Williams, Tal Linzen,
-  and Ryan Cotterell.
+  and Ryan Cotterell. 2023{\natexlab{b}}.
 \newblock Findings of the {BabyLM} challenge: Sample-efficient pretraining on
   developmentally plausible corpora.
-\newblock In \emph{Proceedings of the BabyLM Challenge at CoNLL}, pp.\  1--34,
-  2023{\natexlab{b}}.
+\newblock In \emph{Proceedings of the BabyLM Challenge at CoNLL}, pages 1--34.
 
-\bibitem[Wilcox et~al.(2023)Wilcox, Pimentel, Meister, Cotterell, and
-  Levy]{wilcox2023testing}
+\bibitem[{Wilcox et~al.(2023)Wilcox, Pimentel, Meister, Cotterell, and
+  Levy}]{wilcox2023testing}
 Ethan~G. Wilcox, Tiago Pimentel, Clara Meister, Ryan Cotterell, and Roger~P.
-  Levy.
+  Levy. 2023.
 \newblock Testing the predictions of surprisal theory in 11 languages.
 \newblock In \emph{Transactions of the Association for Computational
-  Linguistics}, volume~11, 2023.
+  Linguistics}, volume~11.
 
-\bibitem[Wilcox et~al.(2020)Wilcox, Gauthier, Hu, Qian, and
-  Levy]{wilcox2020predictive}
+\bibitem[{Wilcox et~al.(2020)Wilcox, Gauthier, Hu, Qian, and
+  Levy}]{wilcox2020predictive}
 Ethan~Gotlieb Wilcox, Jon Gauthier, Jennifer Hu, Peng Qian, and Roger Levy.
+  2020.
 \newblock On the predictive power of neural language models for human real-time
   comprehension behavior.
-\newblock In \emph{Proceedings of the Cognitive Science Society (CogSci)}, pp.\
-   1707--1713, 2020.
+\newblock In \emph{Proceedings of the Cognitive Science Society (CogSci)},
+  pages 1707--1713.
 
-\bibitem[Wilcox et~al.(2024)Wilcox, Hu, Mueller, Linzen, Warstadt, Choshen,
-  Zhuang, Cotterell, and Williams]{wilcox2024bigger}
+\bibitem[{Wilcox et~al.(2024)Wilcox, Hu, Mueller, Linzen, Warstadt, Choshen,
+  Zhuang, Cotterell, and Williams}]{wilcox2024bigger}
 Ethan~Gotlieb Wilcox, Michael Hu, Aaron Mueller, Tal Linzen, Alex Warstadt,
-  Leshem Choshen, Chengxu Zhuang, Ryan Cotterell, and Adina Williams.
+  Leshem Choshen, Chengxu Zhuang, Ryan Cotterell, and Adina Williams. 2024.
 \newblock Bigger is not always better: The importance of human-scale language
   modeling for psycholinguistics.
-\newblock \emph{PsyArXiv}, 2024.
+\newblock \emph{PsyArXiv}.
 
-\bibitem[Xu \& Futrell(2026)Xu and Futrell]{xufutrell2026strategic}
-Weijie Xu and Richard Futrell.
-\newblock Strategic resource allocation in memory encoding: An efficiency
-  principle shaping language processing.
-\newblock \emph{Journal of Memory and Language}, 146:\penalty0 104706, 2026.
-
-\bibitem[Xu et~al.(2026)Xu, Dillon, and Futrell]{xu2026memory}
-Weijie Xu, Brian Dillon, and Richard Futrell.
+\bibitem[{Xu et~al.(2026)Xu, Dillon, and Futrell}]{xu2026memory}
+Weijie Xu, Brian Dillon, and Richard Futrell. 2026.
 \newblock Memory efficiency and resource-rational encoding in sentence
   processing.
 \newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
-  for Computational Linguistics (Volume 1: Long Papers)}, pp.\  33603--33618,
-  San Diego, California, USA, 2026.
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 33603--33618,
+  San Diego, California, USA.
 \newblock Best Paper Award, ACL 2026.
 
-\bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
+\bibitem[{Xu and Futrell(2026)}]{xufutrell2026strategic}
+Weijie Xu and Richard Futrell. 2026.
+\newblock Strategic resource allocation in memory encoding: An efficiency
+  principle shaping language processing.
+\newblock \emph{Journal of Memory and Language}, 146:104706.
+
+\bibitem[{Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
   Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang,
   Yang, Zhou, Zhou, Lin, Dang, Bao, Yang, Yu, Deng, Li, Xue, Li, Zhang, Wang,
   Zhu, Men, Gao, Liu, Luo, Li, Tang, Yin, Ren, Wang, Zhang, Ren, Fan, Su,
-  Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu]{qwen3}
+  Zhang, Zhang, Wan, Liu, Wang, Cui, Zhang, Zhou, and Qiu}]{qwen3}
 An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
   Yu, Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan
   Zhou, Fei Huang, Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian
@@ -757,24 +738,24 @@ An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
   Men, Ruize Gao, Shixuan Liu, Shuang Luo, Tianhao Li, Tianyi Tang, Wenbiao
   Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang
   Su, Yichang Zhang, Yinger Zhang, Yu~Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui,
-  Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu.
+  Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu. 2025.
 \newblock Qwen3 technical report.
-\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+\newblock \emph{arXiv preprint arXiv:2505.09388}.
 
-\bibitem[Zada et~al.(2025)Zada, Nastase, Aubrey, Jalon, Michelmann, Wang,
-  Hasenfratz, Doyle, Friedman, Dugan, et~al.]{zada2025podcast}
+\bibitem[{Zada et~al.(2025)Zada, Nastase, Aubrey, Jalon, Michelmann, Wang,
+  Hasenfratz, Doyle, Friedman, Dugan et~al.}]{zada2025podcast}
 Zaid Zada, Samuel~A. Nastase, Bobbi Aubrey, Itamar Jalon, Sebastian Michelmann,
   Haocheng Wang, Liat Hasenfratz, Werner Doyle, Daniel Friedman, Patricia
-  Dugan, et~al.
+  Dugan, et~al. 2025.
 \newblock The ``{P}odcast'' {ECoG} dataset for modeling neural activity during
   natural language comprehension.
-\newblock \emph{Scientific Data}, 2025.
+\newblock \emph{Scientific Data}.
 
-\bibitem[Zhang et~al.(2022)Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan,
-  Diab, Li, Lin, et~al.]{zhang2022opt}
+\bibitem[{Zhang et~al.(2022)Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan,
+  Diab, Li, Lin et~al.}]{zhang2022opt}
 Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui
-  Chen, Christopher Dewan, Mona Diab, Xian Li, Xi~Victoria Lin, et~al.
+  Chen, Christopher Dewan, Mona Diab, Xian Li, Xi~Victoria Lin, et~al. 2022.
 \newblock {OPT}: Open pre-trained transformer language models.
-\newblock \emph{arXiv preprint arXiv:2205.01068}, 2022.
+\newblock \emph{arXiv preprint arXiv:2205.01068}.
 
 \end{thebibliography}
