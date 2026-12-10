@@ -143,7 +143,7 @@ Because size is strongly associated with both scores, we compare the model group
 \end{tabular}
 \end{table*}
 
-The memory estimate is small: it equals the change in behavioral similarity associated with a factor of about 2.3 in parameter count, whereas the benchmark spans more than three orders of magnitude. It is also not robust. With a random intercept for model family it falls to $+.022$ ($p=.14$), whereas the data effect on reading behavior remains significant in every variant of the regression (Appendix~\ref{app:robust}). Moreover, constrained and standard models in the benchmark differ in corpus, tokenizer and training recipe, so an across-model estimate cannot be attributed to the constraint itself. The matched comparison addresses this.
+The memory estimate is small: it is about the difference in behavioral similarity between two standard models whose sizes differ by a factor of 2.3, whereas the benchmark spans a factor of more than 1{,}000 in size. It is also not robust. With a random intercept for model family it falls to $+.022$ ($p=.14$), whereas the data effect on reading behavior remains significant in every variant of the regression (Appendix~\ref{app:robust}). Moreover, constrained and standard models in the benchmark differ in corpus, tokenizer and training recipe, so an across-model estimate cannot be attributed to the constraint itself. The matched comparison addresses this.
 
 \subsection{In matched comparisons, soft memory constraints have no detectable effect}
 \label{sec:results-matched}
