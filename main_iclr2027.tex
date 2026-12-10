@@ -64,42 +64,9 @@ Encoding models measure what a learned mapping can recover from a representation
 
 \subsection{Human data}
 
-Table~\ref{tab:data} lists the datasets (details in Appendix~\ref{app:datasets}). The reading side has nine English corpora: self-paced reading times from Natural Stories \citep{futrell2021natural}, the Brown corpus \citep{smithlevy2013effect} and the UCL corpus \citep{frank2013reading}, and eye movements from Dundee \citep{kennedy2003dundee}, GECO \citep{cop2017geco}, Provo \citep{luke2018provo}, MECO \citep{siegelman2022meco}, OneStop \citep{berzak2025onestop} and ZuCo \citep{hollenstein2018zuco}. For eye-tracking corpora we score first-pass duration, go-past time and total reading time separately where the corpus provides them, which gives 20 measures in all. A word enters the analysis if at least five readers contributed a valid reading time, and the first word of every text is excluded because the models have no context for it.
+Table~\ref{tab:datasets} in Appendix~\ref{app:datasets} lists the datasets with their number of participants and items. The reading side has nine English corpora: self-paced reading times from Natural Stories \citep{futrell2021natural}, the Brown corpus \citep{smithlevy2013effect} and the UCL corpus \citep{frank2013reading}, and eye movements from Dundee \citep{kennedy2003dundee}, GECO \citep{cop2017geco}, Provo \citep{luke2018provo}, MECO \citep{siegelman2022meco}, OneStop \citep{berzak2025onestop} and ZuCo \citep{hollenstein2018zuco}. For eye-tracking corpora we score first-pass duration, go-past time and total reading time separately where the corpus provides them, which gives 20 measures in all. A word enters the analysis if at least five readers contributed a valid reading time, and the first word of every text is excluded because the models have no context for it.
 
 The brain side has nine datasets. Three are continuous recordings of people listening to stories: electrocorticography \citep{zada2025podcast}, MEG \citep{gwilliams2022neural} and EEG \citep{broderick2018electrophysiological}. Four are fMRI datasets: responses to isolated sentences \citep{pereira2018toward,tuckute2024driving} and to audiobooks \citep{li2022lepetitprince,shain2020fmri}, restricted to the language network (Appendix~\ref{app:continuous} for the two audiobook datasets). Two are N400 datasets, with amplitudes on sentence-final words \citep{federmeier2007multiple,hubbard2019downstream}, as made available by \citet{szewczyk2022context}.
-
-\begin{table*}[t]
-\caption{Human data in the benchmark. ``Units'' are the items between which dissimilarities are computed. Reading corpora contribute one measure per column entry (SPR: self-paced reading; FP: first pass; GP: go-past; TT: total time).}
-\label{tab:data}
-\centering\small
-\begin{tabular}{@{}llrl@{}}
-\toprule
-Dataset & Measures & Participants & Units \\
-\midrule
-\multicolumn{4}{@{}l}{\textit{Reading times}}\\
-Natural Stories & SPR & 180 & 9{,}266 words \\
-Brown & SPR & 35 & 6{,}297 words \\
-UCL & SPR & 117 & 4{,}235 words \\
-Dundee & FP, GP, TT & 10 & 21{,}696--27{,}036 words \\
-GECO & FP, GP & 14 & 24{,}452--24{,}512 words \\
-OneStop & FP, GP, TT & 120 & 20{,}613--26{,}467 words \\
-Provo & FP, GP, TT & 84 & 2{,}139 words \\
-MECO (English) & FP, GP, TT & 46 & 1{,}562--1{,}694 words \\
-ZuCo & TT in three tasks & 12 & 3{,}999--4{,}659 words \\
-\addlinespace
-\multicolumn{4}{@{}l}{\textit{Brain recordings}}\\
-Podcast & ECoG, language electrodes & 9 & 5{,}134 words \\
-MEG-MASC & MEG & 11 & 7{,}678 words \\
-Broderick & EEG & 18 & 11{,}379 words \\
-Pereira & fMRI & 6 and 9 & 627 sentences \\
-Tuckute & fMRI & 10 & 988 sentences \\
-Le Petit Prince & fMRI & 48 & 1{,}410 sentences \\
-Natural Stories & fMRI & 78 & 1{,}301 scans \\
-Federmeier et al.\ (2007) & N400 & 32 & 564 sentences \\
-Hubbard et al.\ (2019) & N400 & 32 & 192 sentences \\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \subsection{Models}
 \label{sec:models}
