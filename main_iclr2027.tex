@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-Language models predict both reading times and neural responses to language, and recent work seeks to make them more human-like by imposing human limits: attention that favors recent context, and training on a corpus of developmentally plausible size. We present a benchmark that compares 104 language models with 20 reading-time measures and nine neural datasets, using a single representational-similarity procedure. Two results emerge. First, model size has opposite associations with the two kinds of data: larger models are less similar to human reading times and more similar to neural responses, a pattern that holds on nearly all datasets and within most model families. Second, soft memory constraints, which reduce attention to distant context without removing it, do not make models detectably more human-like. Across models, the advantage of memory-constrained models at equal size is small and fragile. To isolate the constraint, we trained Transformers with and without recency-biased attention (ALiBi, forgetting gate, stick-breaking attention) that are otherwise identical in size, training corpus, recipe and seed. In these matched comparisons, the constrained models are not detectably more similar to reading behavior or to neural responses than their standard counterparts, including in conditions of high memory demand: words with high syntactic memory load, rare words, and the multiple-demand network. These results suggest that soft recency constraints of this kind are not sufficient to bring language models closer to human language processing.
+Language models predict both reading times and neural responses to language, and recent work seeks to make them more human-like by imposing human limits: attention that favors recent context, and training on a corpus of developmentally plausible size. We present a benchmark that compares 104 language models with 20 reading-time measures and nine neural datasets, using a single representational-similarity procedure. Two results emerge. First, model size has opposite associations with the two kinds of data: larger models are less similar to human reading times and more similar to neural responses, a pattern that holds on nearly all datasets. Second, soft memory constraints, which reduce attention to distant context without removing it, do not make models detectably more human-like. Across models, the advantage of memory-constrained models at equal size is small and fragile. To isolate the constraint, we trained Transformers with and without recency-biased attention (ALiBi, forgetting gate, stick-breaking attention) that are otherwise identical in size, training corpus, recipe and seed. In these matched comparisons, the constrained models are not detectably more similar to reading behavior or to neural responses than their standard counterparts, including in conditions of high memory demand: words with high syntactic memory load, rare words, and the multiple-demand network. These results suggest that soft recency constraints of this kind are not sufficient to bring language models closer to human language processing.
 \end{abstract}
 
 \section{Introduction}
@@ -147,7 +147,7 @@ On the neural datasets the sign is reversed. Brain similarity increases with siz
 
 The association is also not a property of the architecture alone. Taking the released initial checkpoint of each Pythia model as its untrained network, the median untrained score is less than 10\% of the trained one on every neural dataset, and the difference between trained and untrained scores increases with size (Appendix~\ref{app:untrained}).
 
-Three additional analyses indicate that these associations do not depend on particular models or datasets (Appendix~\ref{app:consistency}). First, they hold within series of models that differ in size: in the 12 public families and eight series of our own models with at least three sizes, the mean slope of the score on size is negative on the reading measures in all 20 series, and positive on the neural datasets in 15. Pooled over series, the score changes by $-0.59$ standard deviations per tenfold increase in parameters on reading measures (95\% CI $[-0.62, -0.56]$) and by $+0.42$ on neural datasets ($[+0.27, +0.58]$), against $-0.73$ and $+0.69$ across all models. The neural association is thus weaker within families than across them, and is absent in some families, such as OPT. Second, datasets of one kind rank the models similarly (median Spearman $\rho=+0.77$ between reading measures and $+0.70$ between neural datasets), and a clustering of the datasets by their model rankings separates reading measures from neural datasets, with the ZuCo sentiment task as the only exception. Third, the differences between models are large relative to the variability across training seeds.
+Two additional analyses indicate that these associations do not depend on particular models or datasets (Appendix~\ref{app:consistency}). First, datasets of one kind rank the models similarly (median Spearman $\rho=+0.77$ between reading measures and $+0.70$ between neural datasets), and a clustering of the datasets by their model rankings separates reading measures from neural datasets, with the ZuCo sentiment task as the only exception. Second, the differences between models are large relative to the variability across training seeds.
 
 \begin{figure}[t]
 \centering
@@ -439,24 +439,6 @@ Figures~\ref{fig:scaling-reading} and \ref{fig:scaling-brain} show the relation 
 \section{Robustness and Reliability Analyses}
 \label{app:consistency}
 
-\paragraph{Scaling within families.} An association with size across all models could reflect differences between model families that also differ in size. Table~\ref{tab:family} therefore estimates it within series of models that share a family and differ in size: every public family with at least three sizes, and, for our models, each attention type on each corpus. Scores are standardized across the 104 models within each dataset, so slopes are in standard deviations per tenfold increase in parameters. On the reading measures, the mean slope is negative in all 20 series, and 328 of the 400 slopes of a series on a measure are negative. On the neural datasets, the mean slope is positive in 15 of the 20 series (7 of the 12 public families and all eight of our series), and 129 of 179 slopes are positive. OPT shows no association over eight sizes, and GPT-2, Llama, OLMo~2 and Ministral~3 have slightly negative mean slopes over three or four sizes. A regression of the standardized score on $\log_{10}$ parameter count, both centered within series and dataset (standard errors clustered by model, 86 models), gives $-0.59$ (95\% CI $[-0.62, -0.56]$) for reading measures and $+0.42$ ($[+0.27, +0.58]$) for neural datasets; the corresponding slopes across all models are $-0.73$ and $+0.69$.
-
-\begin{table}[h]
-\centering
-\caption{Association of the score with size within series of models. Slope: mean over datasets of the least-squares slope of the standardized score on $\log_{10}$ parameter count (standard deviations per tenfold increase). Neg.\ and Pos.: number of datasets on which the slope is negative (reading) or positive (brain). Ministral~3 has eight neural datasets (Section~\ref{sec:benchmark}).}
-\label{tab:family}
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
- & & & \multicolumn{2}{c}{Reading} & \multicolumn{2}{c}{Brain} \\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Series & Models & Parameters & Neg. & Slope & Pos. & Slope \\
-\midrule
-\csname @@input\endcsname family_table.tex
-\bottomrule
-\end{tabular}
-\end{table}
-
 \paragraph{Agreement between datasets.} Figure~\ref{fig:agreement} shows, for every pair of datasets, the Spearman correlation between their rankings of the models. The median correlation is $+0.77$ between two reading measures (190 pairs), $+0.70$ between two neural datasets (36 pairs) and $-0.63$ between a reading measure and a neural dataset (180 pairs). Average-linkage clustering of the datasets into two groups recovers the division into reading measures and neural datasets, except for the ZuCo sentiment task, which joins the neural datasets. The other measures that agree least with the rest of their group are the ZuCo relation task and total reading time in MECO on the reading side, and Tuckute on the neural side. Part of this agreement is due to size. With $\log_{10}$ parameter count partialled out of the rankings, the median correlation is $+0.31$ between reading measures, $+0.32$ between neural datasets and $-0.13$ between the two kinds: datasets of one kind still agree on which models score higher at a given size.
 
 \begin{figure}[h]
@@ -465,22 +447,6 @@ Series & Models & Parameters & Neg. & Slope & Pos. & Slope \\
 \caption{Spearman correlation between the model rankings of every pair of datasets (104 models). The lines separate the 20 reading measures from the nine neural datasets; within each group, datasets are ordered by hierarchical clustering.}
 \label{fig:agreement}
 \end{figure}
-
-\paragraph{Types of measure.} Table~\ref{tab:type} groups the per-dataset correlations with size by type of measure. On the neural side they are similar across recording methods. On the reading side, the negative association is strongest for first-pass duration and go-past time and weaker for total reading time: within a corpus, the correlation is $-0.80$ for first-pass duration against $-0.23$ for total time in MECO, $-0.91$ against $-0.73$ in OneStop and $-0.90$ against $-0.78$ in Provo, and $-0.95$ for both in Dundee.
-
-\begin{table}[h]
-\centering
-\caption{Association of the score with size by type of measure. $\rho$: Spearman correlation between score and $\log_{10}$ parameter count, mean and range over the datasets of the type. Slope: mean least-squares slope of the standardized score (standard deviations per tenfold increase in parameters).}
-\label{tab:type}
-\small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Type & Datasets & Mean $\rho$ & Range of $\rho$ & Slope \\
-\midrule
-\csname @@input\endcsname type_table.tex
-\bottomrule
-\end{tabular}
-\end{table}
 
 \paragraph{Reliability.} The seeds of our models give the variability of a score that is due to training alone. Across the seeds of one configuration, the standard deviation of the composite is .0095 for behavioral similarity and .0023 for brain similarity (median over the 24 configurations). Two trained networks must therefore differ by about .026 and .006 for the difference to exceed seed variability at the 95\% level, which 74\% and 96\% of the pairs of benchmark models do. On single datasets, the seed standard deviation is 4 to 12\% of the standard deviation across models for the neural datasets and 7 to 66\% for the reading measures (median 23\%; the highest values are for UCL, the ZuCo relation task and go-past time in MECO). The composites depend little on any single dataset: when one dataset is excluded, the Spearman correlation between the new and the original composite is at least $0.82$ for behavioral and $0.85$ for brain similarity. The median is determined mostly by the datasets whose normalized scores are of intermediate magnitude, since the scale of the normalized score differs between datasets. We therefore also computed a composite that weights datasets equally, the mean over datasets of the score standardized across models. It correlates at $\rho=0.92$ with the median on both sides, and its correlations with size are $-0.93$ for behavioral and $+0.85$ for brain similarity, against $-0.82$ and $+0.75$ for the median.
 
