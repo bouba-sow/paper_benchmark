@@ -221,24 +221,48 @@ def podcast_bins(kind):                                                      # l
         out[b] = q / ce
     return pd.DataFrame(out)
 PD, PF = podcast_bins("dlt"), podcast_bins("freq")
-# MD network: percentile rank of the raw score within dataset (LPP, NS-fMRI; current), language network alongside
+# MD network: percentile rank of the raw score within dataset, language network alongside. LPP, NS-fMRI (current since 2026-12-07);
+# Pereira (MD atlas) and Podcast (MD electrodes, p >= .1) rescored with the current code on 2026-12-11 ($SCRATCH/pipeline_state/md_rescore)
+def _wb(net_files, by=()):                       # whole-brain score tables -> one row per (network, model_id); Pereira: mean over the two passage sets
+    out = []
+    for net, pat in net_files:
+        d = pd.concat(pd.read_csv(f) for f in sorted(glob.glob(str(RES / pat))))
+        d = d[d.representation == "wholenet_no0"].drop_duplicates(["model_id", *by])
+        out.append(d.groupby("model_id", as_index=False).delta_ll_per_obs.mean().assign(network=net))
+    return pd.concat(out)
+MD_SRC = {"pereira": _wb((("lang", "rsa/wholenet/wholebrain/pereira/scores_lang.csv"), ("md", "rsa/wholenet/wholebrain_md/pereira/scores_md_s*of40.csv")), by=("passage_set",)),
+          "podcast": _wb((("lang", "rsa/wholenet/wholebrain/podcast/scores_lang.csv"), ("md", "rsa/wholenet/wholebrain/podcast/scores_md_p10.csv")))}
 md_rows = []
-for ds, f in (("lpp", "rsa/lpp/scores_lag5_xrun_md0.1_merged.csv"), ("ns_fmri", "rsa/ns_fmri/scores_lag5_xstory.csv")):
-    s = pd.read_csv(RES / f); s = s[s.representation == "wholenet_no0"].drop_duplicates(["network", "model_id"])
+for ds, f in (("lpp", "rsa/lpp/scores_lag5_xrun_md0.1_merged.csv"), ("ns_fmri", "rsa/ns_fmri/scores_lag5_xstory.csv"), ("pereira", None), ("podcast", None)):
+    if f is None: s = MD_SRC[ds]
+    else: s = pd.read_csv(RES / f); s = s[s.representation == "wholenet_no0"].drop_duplicates(["network", "model_id"])
     if ds == "lpp": s = s[~s.model_id.str.startswith("mistralai/Ministral-3")]
     s = s.assign(model_id=s.model_id.map(CFG)); s = s[s.model_id.isin(M2.index)]
     s = s.groupby(["network", "model_id"], as_index=False).delta_ll_per_obs.mean()          # seeds -> model
     for net, g in s.groupby("network"):
         md_rows.append(pd.DataFrame(dict(dataset=ds, network=net, model_id=g.model_id.values, raw=g.delta_ll_per_obs.values, rank=g.delta_ll_per_obs.rank(pct=True).values)))
 MD = pd.concat(md_rows)
+# Appendix table (md_table.tex): split-half ceilings of the two networks and the agreement of the model rankings on them, per dataset
+def _sig(v): return f"{v:.2g}".replace("0.", ".", 1)
+_ce = {"lpp": pd.read_csv(RES / "rsa/lpp/ceiling_lag5_xrun_md0.1_merged.csv").set_index("network").dll_ceiling,
+       "ns_fmri": pd.read_csv(RES / "rsa/ns_fmri/ceiling_lag5_xstory.csv").set_index("network").dll_ceiling}
+_pl, _pm = (pd.read_csv(RES / f).set_index("passage_set").dll_ceiling for f in ("rsa/wholenet/wholebrain/pereira/ceiling_lang.csv", "rsa/wholenet/wholebrain_md/pereira/ceiling_md.csv"))
+_ceil = {k: (_sig(v["lang"]), _sig(v["md"])) for k, v in _ce.items()}
+_ceil["pereira"] = tuple(" / ".join(_sig(c[ps]) for ps in ("243sentences", "384sentences")) for c in (_pl, _pm))
+_ceil["podcast"] = tuple(_sig(pd.read_csv(RES / f"rsa/wholenet/wholebrain/podcast/ceiling_{t}.csv").dll_ceiling.iloc[0]) for t in ("lang", "md_p10"))
+_rows = []
+for ds, lab in (("pereira", "Pereira, fMRI$^{a}$"), ("lpp", "Le Petit Prince, fMRI"), ("ns_fmri", "Natural Stories, fMRI"), ("podcast", "Podcast, ECoG")):
+    q = MD[MD.dataset == ds].pivot(index="model_id", columns="network", values="raw").dropna()
+    _rows.append(f"{lab} & {MD[MD.dataset == ds].model_id.nunique()} & ${_ceil[ds][0]}$ & ${_ceil[ds][1]}$ & ${q.corr(method='spearman').loc['lang', 'md']:.2f}$ \\\\")
+(H / "md_table.tex").write_text("\n".join(_rows) + "\n"); print("md_table.tex:", *_rows, sep="\n")
 print("MD models per dataset/network:", MD.groupby(["dataset", "network"]).model_id.nunique().to_dict())
 PA = pd.DataFrame({"y": DL[(DL.dataset == "naturalstories") & (DL.bin == "any-hard")].set_index("model_id").norm, "x": PD["any-hard"]}).dropna().join(M2)
 PB = pd.DataFrame({"y": FQ[FQ.bin == "any-hard"].groupby("model_id").norm.median(), "x": PF["any-hard"]}).dropna().join(M2)
-mdx = MD[MD.network == "md"].groupby("model_id")["rank"].agg(["mean", "size"]); mdx = mdx[mdx["size"] == 2]["mean"]
+mdx = MD[MD.network == "md"].groupby("model_id")["rank"].agg(["mean", "size"]); mdx = mdx[mdx["size"] == 4]["mean"]
 PC = pd.DataFrame({"y": C.reading, "x": mdx}).dropna().join(M2)
 fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.4)); LAB = []
 for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("Syntactic memory load", "Rare words", "Multiple-demand network"),
-                               ("Brain similarity", "Brain similarity", "Brain similarity, MD network\n(mean percentile rank, 2 datasets)")):
+                               ("Brain similarity", "Brain similarity", "Brain similarity, MD network\n(mean percentile rank, 4 datasets)")):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
@@ -263,7 +287,7 @@ for b in ("any-hard", "easy-easy"): reg(J(ns[ns.bin == b]), "norm", f"reading, N
 for b in ("any-hard", "easy-easy"): reg(J(FQ[FQ.bin == b].assign(u=lambda d: d.dataset + "_" + d.measure)), "norm", f"reading, rare {b} (20 measures)", fe="u")
 for b in ("any-hard", "easy-easy"): reg(PD[[b]].rename(columns={b: "v"}).join(M2).reset_index(), "v", f"[pre-rerun] Podcast DLT {b}")
 for b in ("any-hard", "easy-easy"): reg(PF[[b]].rename(columns={b: "v"}).join(M2).reset_index(), "v", f"[pre-rerun] Podcast rare {b}")
-for net in ("md", "lang"): reg(J(MD[MD.network == net].rename(columns={"rank": "rk"})), "rk", f"brain, {net} network rank (LPP, NS-fMRI)", fe="dataset")
+for net in ("md", "lang"): reg(J(MD[MD.network == net].rename(columns={"rank": "rk"})), "rk", f"brain, {net} network rank (LPP, NS-fMRI, Pereira, Podcast)", fe="dataset")
 print("NS DLT medians:", ns.groupby("bin").norm.median().round(3).to_dict()); print("rare medians:", FQ.groupby("bin").norm.median().round(3).to_dict())
 print("lang vs md rank rho:", {ds: round(spearmanr(*[g.set_index('model_id')['raw'] for _, g in q.groupby('network')][:2]).statistic if False else q.pivot(index='model_id', columns='network', values='raw').corr(method='spearman').iloc[0, 1], 3) for ds, q in MD.groupby("dataset")})
 print("MD raw medians:", MD.groupby(["dataset", "network"]).raw.median().round(5).to_dict(), "| share > 0:", MD[MD.network == "md"].groupby("dataset").raw.apply(lambda s: (s > 0).mean()).round(3).to_dict())

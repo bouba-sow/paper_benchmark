@@ -2,7 +2,9 @@
   pooled_table.tex   released models, independence (reports/suite/report/lanni_report/bench_coefficients_noppl.csv, fixed=md, random=indep)
   matched_table.tex  matched suite (60 models): all datasets (wrapup/coef_main.csv), word classes (wrapup/bins/{dlt,freq}/coef_bins.csv,
                      outcome score, threshold 250), language vs MD network (data/md_rank_coef.csv = wrapup/fit_wrapup.R on the percentile
-                     rank of the LPP and NS-fMRI scores among the matched models; built 2026-12-07, see data/md_rank_input.csv)."""
+                     rank of the LPP, NS-fMRI, Pereira and Podcast scores among the matched models; data/md_rank_input.csv built
+                     2026-12-07 with LPP + NS-fMRI, rebuilt 2026-12-11 with the four datasets after the Pereira / Podcast MD rescore,
+                     $SCRATCH/pipeline_state/md_rescore)."""
 from pathlib import Path
 import numpy as np, pandas as pd
 H = Path(__file__).resolve().parent; S = H.parent / "reports/suite"
@@ -134,6 +136,6 @@ for lab, t in ROWS:
     cs = [c2(get(ft, t)) for ft, fc, ax in COLS]
     out += [f"{lab} & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + r" \\[2pt]"]
 cs = [c2(get(fc, "Memory")) for ft, fc, ax in COLS]
-out += [r"\midrule", "Any of the three$^{\\dagger}$ & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + r" \\"]
+out += [r"\midrule", "Memory$^{\\dagger}$ & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + r" \\"]
 (H / "matched_table.tex").write_text("\n".join(out) + "\n"); print("\n".join(out))
 for ft, fc, ax in COLS: print(ax, int(ft.n_models.iloc[0]) if "n_models" in ft else "", ft.n_measures.iloc[0] if "n_measures" in ft else "")
