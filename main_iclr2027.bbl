@@ -1,4 +1,4 @@
-\begin{thebibliography}{80}
+\begin{thebibliography}{86}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
@@ -365,6 +365,14 @@ Nima Hadidi, Ebrahim Feghhi, Bryan~H. Song, Idan~A. Blank, and Jonathan~C. Kao.
   methods and overlooked confounds}.
 \newblock \emph{Nature Communications}, 17:5769.
 
+\bibitem[{Hahn et~al.(2022)Hahn, Futrell, Levy, and
+  Gibson}]{hahn2022resourcerational}
+Michael Hahn, Richard Futrell, Roger Levy, and Edward Gibson. 2022.
+\newblock A resource-rational model of human processing of recursive linguistic
+  structure.
+\newblock \emph{Proceedings of the National Academy of Sciences},
+  119(43):e2122602119.
+
 \bibitem[{Hale(2001)}]{hale2001probabilistic}
 John Hale. 2001.
 \newblock A probabilistic {E}arley parser as a psycholinguistic model.
@@ -416,11 +424,28 @@ Ryan~J. Hubbard, Joost Rommers, Cassandra~L. Jacobs, and Kara~D. Federmeier.
   recognition memory}.
 \newblock \emph{Frontiers in Human Neuroscience}, 13:291.
 
+\bibitem[{Huh et~al.(2024)Huh, Cheung, Wang, and Isola}]{huh2024platonic}
+Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola. 2024.
+\newblock Position: The platonic representation hypothesis.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning (ICML)}, volume 235 of \emph{Proceedings of Machine Learning
+  Research}, pages 20617--20642.
+\newblock ArXiv:2405.07987.
+
 \bibitem[{Kennedy et~al.(2003)Kennedy, Hill, and Pynte}]{kennedy2003dundee}
 Alan Kennedy, Robin Hill, and Jo{\"e}l Pynte. 2003.
 \newblock The dundee corpus.
 \newblock In \emph{Proceedings of the 12th European Conference on Eye
   Movement}.
+
+\bibitem[{Keshev et~al.(2025)Keshev, Cartner, Meltzer-Asscher, and
+  Dillon}]{keshev2025working}
+Maayan Keshev, Mandy Cartner, Aya Meltzer-Asscher, and Brian Dillon. 2025.
+\newblock A working memory model of sentence processing as binding morphemes to
+  syntactic positions.
+\newblock \emph{Topics in Cognitive Science}, 17(1):88--105.
+\newblock Part of the topic ``Best of Papers from the 2024 Cognitive Science
+  Society Conference''.
 
 \bibitem[{Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
   Bandettini}]{kriegeskorte2008rsa}
@@ -469,6 +494,14 @@ Jixing Li, Shohini Bhattasali, Shulin Zhang, Berta Franzluebbers, Wen-Ming Luh,
   John Hale. 2022.
 \newblock Le petit prince multilingual naturalistic {fMRI} corpus.
 \newblock \emph{Scientific Data}, 9:530.
+
+\bibitem[{Lin and Schuler(2026)}]{linschuler2026surprisal}
+Yi-Chien Lin and William Schuler. 2026.
+\newblock Surprisal from larger transformer-based language models predicts
+  {fMRI} data more poorly.
+\newblock In \emph{Proceedings of the 19th Conference of the European Chapter
+  of the Association for Computational Linguistics (Volume 2: Short Papers)}.
+\newblock ArXiv:2506.11338.
 
 \bibitem[{Lin et~al.(2026)Lin, Zhu, and Schuler}]{lin2025vectors}
 Yi-Chien Lin, Hongao Zhu, and William Schuler. 2026.
@@ -683,6 +716,12 @@ Shawn Tan, Songlin Yang, Aaron Courville, Rameswar Panda, and Yikang Shen.
 \newblock 2 {OLMo} 2 furious.
 \newblock \emph{arXiv preprint arXiv:2501.00656}.
 
+\bibitem[{Thamma and Heilbron(2025)}]{thamma2025humanlike}
+Abishek Thamma and Micha Heilbron. 2025.
+\newblock Human-like fleeting memory improves language learning but impairs
+  reading time prediction in transformer language models.
+\newblock \emph{arXiv preprint arXiv:2508.05803}.
+
 \bibitem[{Timkey et~al.(2026)Timkey, Huang, Oh, Prasad, Arehalli, Linzen, and
   Dillon}]{timkey2026dissociation}
 William Timkey, Kuan-Jung Huang, Byung-Doh Oh, Grusha Prasad, Suhas Arehalli,
@@ -787,6 +826,12 @@ Weijie Xu, Brian Dillon, and Richard Futrell. 2026.
 \newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
   for Computational Linguistics (Volume 1: Long Papers)}, pages 33603--33618,
   San Diego, California, USA.
+
+\bibitem[{Xu and Futrell(2026)}]{xufutrell2026strategic}
+Weijie Xu and Richard Futrell. 2026.
+\newblock Strategic resource allocation in memory encoding: An efficiency
+  principle shaping language processing.
+\newblock \emph{Journal of Memory and Language}, 146:104706.
 
 \bibitem[{Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
   Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang,

@@ -149,9 +149,11 @@ def short(m):
     if re.fullmatch(r"[a-z0-9]+:[a-z]+:\d+M", m):                       # our models (configuration set:type:size)
         st, t, z = m.split(":")
         return {"vanilla": "Ours-Standard", "alibi": "Ours-ALiBi", "forget": "Ours-Forgetting", "stickbreaking": "Ours-StickBreaking", "noisy": "Ours-Noisy", "ngram": "Ours-Window"}[t] + "-" + z + ("-BabyLM" if st.startswith("b") else "")
-    for a, b in (("babylm-baseline-", "BabyLM-"), ("-deduped", ""), ("-hf", ""), ("-pile", ""), ("gpt-bert", "GPTBERT"), ("rwkv-4-", "RWKV4-"), ("_", "-")):
+    for a, b in (("babylm-baseline-", "BabyLM-"), ("-longcrawl64-48b", ""), ("-deduped", ""), ("-hf", ""), ("-pile", ""), ("gpt-bert", "GPTBERT"), ("rwkv-4-", "RWKV4-"), ("_", "-")):
         s = s.replace(a, b)
     return s
+import matplotlib.patheffects as _pe
+HALO = [_pe.withStroke(linewidth=1.6, foreground="white")]          # labels stay legible over the markers
 def place_labels(axes_points, fs):
     """Label the Pareto-front points without overlaps: each label takes the first of several offsets whose box clears the
     labels already placed, the legends and the axes border (call after tight_layout, so display coordinates are final)."""
@@ -163,13 +165,13 @@ def place_labels(axes_points, fs):
         box = ax.get_window_extent(rend)
         for mid, r in F.iterrows():
             for dx, dy, ha in C:
-                t = ax.annotate(short(mid), (r.x, r.y), xytext=(dx, dy), textcoords="offset points", fontsize=fs, ha=ha, va="center")
+                t = ax.annotate(short(mid), (r.x, r.y), xytext=(dx, dy), textcoords="offset points", fontsize=fs, ha=ha, va="center", zorder=6, path_effects=HALO)
                 bb = t.get_window_extent(rend).expanded(1.03, 1.15)
                 if box.contains(bb.x0, bb.y0) and box.contains(bb.x1, bb.y1) and not any(bb.overlaps(o) for o in taken):
                     taken.append(bb); break
                 t.remove()
             else:
-                t = ax.annotate(short(mid), (r.x, r.y), xytext=C[0][:2], textcoords="offset points", fontsize=fs, ha="left", va="center")
+                t = ax.annotate(short(mid), (r.x, r.y), xytext=C[0][:2], textcoords="offset points", fontsize=fs, ha="left", va="center", zorder=6, path_effects=HALO)
                 taken.append(t.get_window_extent(rend))
 def front(x, y):
     o = np.argsort(-x.to_numpy()); best = -np.inf; keep = []
@@ -179,8 +181,8 @@ def front(x, y):
 P1 = C.dropna(subset=["reading", "brain"]).rename(columns={"brain": "x", "reading": "y"})
 W = B[B.dataset.isin(["podcast_ieeg", "naturalstories_spr"])].pivot_table(index="model_id", columns="dataset", values="score_norm")
 P2 = W.dropna().rename(columns={"podcast_ieeg": "x", "naturalstories_spr": "y"}).join(meta)
-plt.rcParams.update({"font.family": "sans-serif", "font.size": 9})
-fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.6)); LAB = []
+plt.rcParams.update({"font.family": "sans-serif", "font.size": 8})
+fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.9)); LAB = []
 for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "ECoG & SPR"), "AB"):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
@@ -188,14 +190,14 @@ for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "ECoG & SPR"), "AB")
     k = front(P.x, P.y); F = P.iloc[k].sort_values("x")
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
     LAB.append((ax, F))
-    ax.set_xlabel("Brain similarity", fontsize=11); ax.set_ylabel("Behavioral similarity", fontsize=11)
-    ax.set_title(ttl, fontsize=13, fontweight="bold"); ax.text(-.16, 1.07, let, transform=ax.transAxes, fontsize=17, fontweight="bold")
+    ax.set_xlabel("Brain similarity", fontsize=9); ax.set_ylabel("Behavioral similarity", fontsize=9)
+    ax.set_title(ttl, fontsize=10.5, fontweight="bold"); ax.text(-.16, 1.07, let, transform=ax.transAxes, fontsize=14, fontweight="bold")
     ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=P.x.max() * 1.22)
     print("front", ttl, [short(m) for m in F.index]); print("  n", len(P), "rho", round(spearmanr(P.x, P.y).statistic, 3))
 h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=6) for n, c in PCOL.values()]
 h2 = [plt.scatter([], [], s=12 + 26 * (e - 7), color="#aaaaaa", label=l) for e, l in ((8, "100M"), (9, "1B"), (10, "10B"))]
-fig.legend(handles=h1 + h2, fontsize=8, loc="upper center", ncol=7, frameon=False, columnspacing=1.2, handletextpad=.2)
-fig.tight_layout(rect=(0, 0, 1, .93)); place_labels(LAB, 6); fig.savefig(H / "figures/fig_pareto_ab.pdf"); fig.savefig(H / "figures/fig_pareto_ab.png", dpi=110); plt.close(fig)
+fig.legend(handles=h1 + h2, fontsize=7, loc="upper center", ncol=7, frameon=False, columnspacing=1.2, handletextpad=.2)
+fig.tight_layout(rect=(0, 0, 1, .93)); place_labels(LAB, 6.3); fig.savefig(H / "figures/fig_pareto_ab.pdf"); fig.savefig(H / "figures/fig_pareto_ab.png", dpi=110); plt.close(fig)
 
 # ---- Figure 3 (page 3 of the figures PDF): where could the constraints help? (A) DLT-hard pairs, (B) rare-word pairs, (C) MD network
 import glob, os, re
@@ -260,7 +262,7 @@ PA = pd.DataFrame({"y": DL[(DL.dataset == "naturalstories") & (DL.bin == "any-ha
 PB = pd.DataFrame({"y": FQ[FQ.bin == "any-hard"].groupby("model_id").norm.median(), "x": PF["any-hard"]}).dropna().join(M2)
 mdx = MD[MD.network == "md"].groupby("model_id")["rank"].agg(["mean", "size"]); mdx = mdx[mdx["size"] == 4]["mean"]
 PC = pd.DataFrame({"y": C.reading, "x": mdx}).dropna().join(M2)
-fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.4)); LAB = []
+fig, axes = plt.subplots(1, 3, figsize=(8.6, 3.5)); LAB = []
 for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("Syntactic memory load", "Rare words", "Multiple-demand network"),
                                ("Brain similarity", "Brain similarity", "Brain similarity, MD network\n(mean percentile rank, 4 datasets)")):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
@@ -269,12 +271,12 @@ for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("Syntactic memory loa
     k = front(P.x, P.y); F = P.iloc[k].sort_values("x")
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
     LAB.append((ax, F))
-    ax.set_xlabel(xl, fontsize=10); ax.set_ylabel("Behavioral similarity", fontsize=10); ax.set_title(ttl, fontsize=12, fontweight="bold")
-    ax.text(-.17, 1.07, let, transform=ax.transAxes, fontsize=17, fontweight="bold"); ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=P.x.max() * 1.25)
+    ax.set_xlabel(xl, fontsize=8.5); ax.set_ylabel("Behavioral similarity", fontsize=8.5); ax.set_title(ttl, fontsize=10, fontweight="bold")
+    ax.text(-.2, 1.07, let, transform=ax.transAxes, fontsize=14, fontweight="bold"); ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=P.x.max() * 1.6)
     print("panel", let, "n", len(P), "rho", round(spearmanr(P.x, P.y).statistic, 3), "front", [short(m) for m in F.index])
 h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=5) for n, c in PCOL.values()]
-fig.legend(handles=h1, fontsize=8.5, loc="upper center", ncol=4, frameon=False, handletextpad=.2)
-fig.tight_layout(rect=(0, 0, 1, .93)); place_labels(LAB, 5.5); fig.savefig(H / "figures/fig_where.pdf"); fig.savefig(H / "figures/fig_where.png", dpi=100); plt.close(fig)
+fig.legend(handles=h1, fontsize=7.5, loc="upper center", ncol=4, frameon=False, handletextpad=.2)
+fig.tight_layout(rect=(0, 0, 1, .93)); place_labels(LAB, 6.3); fig.savefig(H / "figures/fig_where.pdf"); fig.savefig(H / "figures/fig_where.png", dpi=100); plt.close(fig)
 
 def reg(d, y, lab, fe=None):
     d = d[d.valid_constraint != False].dropna(subset=[y]); f = f"{y} ~ memory * data + log_params" + (f" + {fe}" if fe else "")
