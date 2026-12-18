@@ -127,18 +127,40 @@ def c2(r):   # coefficient with stars on one line, SE below
 def row(lab, lv, term, last=False):
     cs = [c2(g2(an, ax, lv, term)) for an, ax in COLS]
     return [f"{lab} & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + (r" \\" if last else r" \\[2pt]")]
-out = []
-for lab, t in (("ALiBi", "alibi"), ("Forgetting gate", "forgetting"), ("Stick-breaking", "stickbreaking"), ("BabyLM", "data:babylm")): out += row(lab, "fx_type", t)
+out = []   # user 2026-12-18: all constraints in one block, then their interactions with the training corpus; no sub-headers
+for lab, lv, t in (("ALiBi", "fx_type", "alibi"), ("Forgetting gate", "fx_type", "forgetting"), ("Stick-breaking", "fx_type", "stickbreaking"),
+                   ("Noisy attention", "noisy", "Memory"), ("Hard window", "ngram", "Memory"), ("BabyLM", "fx_type", "data:babylm")): out += row(lab, lv, t)
 out.append(r"\multicolumn{11}{@{}l}{\textit{Interaction with BabyLM}} \\")
-for lab, t in ((r"\quad ALiBi", "alibi:data:babylm"), (r"\quad Forgetting gate", "forgetting:data:babylm"),
-               (r"\quad Stick-breaking", "stickbreaking:data:babylm")): out += row(lab, "fx_type", t)
-out += row(r"$\log_{10}$ params", "fx_type", "log_size")
-out += row(r"All three$^{\dagger}$", "fx_cls", "Memory", last=True)
-out.append(r"\midrule"); out.append(r"\multicolumn{11}{@{}l}{\textit{Noisy attention and its standard counterparts (36 models, 108 networks)}} \\")
-out += row("Noisy attention", "noisy", "Memory"); out += row(r"\quad $\times$ BabyLM", "noisy", "Memory:Data")
-out += row(r"\quad $\times$ size$^{\ddagger}$", "noisy_size", "Memory:ls_c"); out += row(r"\quad per $\lambda$ step$^{\S}$", "dose_noisy", "lam_c", last=True)
-out.append(r"\midrule"); out.append(r"\multicolumn{11}{@{}l}{\textit{Hard window and its standard counterparts (12 models, 36 networks)}} \\")
-out += row("Hard window", "ngram", "Memory"); out += row(r"\quad $\times$ size$^{\ddagger}$", "ngram_size", "Memory:ls_c")
-out += row(r"\quad per doubling$^{\S}$", "dose_ngram", "rf_c", last=True)
+for lab, lv, t in ((r"\quad ALiBi", "fx_type", "alibi:data:babylm"), (r"\quad Forgetting gate", "fx_type", "forgetting:data:babylm"),
+                   (r"\quad Stick-breaking", "fx_type", "stickbreaking:data:babylm"), (r"\quad Noisy attention", "noisy", "Memory:Data")): out += row(lab, lv, t)
+out += row(r"$\log_{10}$ params", "fx_type", "log_size", last=True)
+# appendix (dose_table.tex): one indicator for the three soft constraints, constraint x size, and strength of the constraint
+dz = []
+dz += row("Soft constraints, one indicator", "fx_cls", "Memory")
+dz += row(r"Noisy attention $\times$ $\log_{10}$ params", "noisy_size", "Memory:ls_c"); dz += row(r"Noisy attention, per step of $\lambda$", "dose_noisy", "lam_c")
+dz += row(r"Hard window $\times$ $\log_{10}$ params", "ngram_size", "Memory:ls_c"); dz += row("Hard window, per doubling of the field", "dose_ngram", "rf_c", last=True)
+(H / "dose_table.tex").write_text("\n".join(dz) + "\n")
 (H / "matched_table.tex").write_text("\n".join(out) + "\n"); print("\n".join(out))
 print(mc[mc.level.isin(["fx_type", "noisy", "ngram"])].drop_duplicates(["analysis", "axis", "level"])[["analysis", "axis", "level", "n_models", "n_measures", "re"]].to_string())
+
+# ---------------- appendix: families of the benchmark (family_list.tex), from the rows of the former per-model table (model_table_rows.tex)
+import re
+grp, fam = None, {}
+for l in (H / "model_table_rows.tex").read_text().splitlines():
+    m = re.search(r"\\textbf\{([^}]*)\} \((\d+)\)", l)
+    if m: grp = m.group(1); continue
+    c = [x.replace(r"\scriptsize", "").strip() for x in l.split("&")]
+    if len(c) < 6: continue
+    v = float(c[2][:-1]) * {"M": 1e6, "B": 1e9}[c[2][-1]]
+    d = fam.setdefault((grp, c[0]), dict(n=0, lo=(v, c[2]), hi=(v, c[2]), ref=c[5].rstrip("\\ ").strip()))
+    d["n"] += 1; d["lo"] = min(d["lo"], (v, c[2])); d["hi"] = max(d["hi"], (v, c[2]))
+FL, last = [], None
+for (g, f), d in fam.items():
+    if g != last:
+        if last: FL.append(r"\addlinespace")
+        FL.append(rf"\multicolumn{{4}}{{@{{}}l}}{{\textit{{{g}}} ({sum(x['n'] for (gg, _), x in fam.items() if gg == g)})}} \\"); last = g
+    rng = d["lo"][1] if d["lo"][1] == d["hi"][1] else f"{d['lo'][1]}--{d['hi'][1]}"
+    ref = {"BabyLM": "BabyLM challenges (see text)", "Llama 3.2": r"\citep{grattafiori2024llama3}", "Ministral 3": "--"}.get(f, d["ref"])
+    name = {"Llama 3.2": "Llama 3.1 and 3.2", "BabyLM": "Submissions and baselines"}.get(f, f) + (", standard baselines" if (g, f) == ("Standard LLMs", "Forgetting Tr.") else "")
+    FL.append(f"\\quad {name} & {d['n']} & {rng} & {ref} \\\\")
+(H / "family_list.tex").write_text("\n".join(FL) + "\n"); print("\n".join(FL)); assert sum(d["n"] for d in fam.values()) == 113
