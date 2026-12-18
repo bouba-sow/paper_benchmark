@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=.48\textwidth,height=4.8cm,xtick={27,46,125},xticklabels={27M,46M,125M},xmin=24,xmax=140,tick label style={font=\small},axis lines*=left,ymajorgrids,grid style={black!12},title={Reading times},ymin=.39,ymax=.51,ytick={.40,.43,.46,.49}]
+\addplot[black,mark=*,thick] coordinates {(27,0.487126) (46,0.477080) (125,0.438984)};
+\addplot[blue!70!black,dashed,mark=square*,thick] coordinates {(27,0.493559) (46,0.480878) (125,0.485932)};
+\addplot[red!65!black,dotted,mark=triangle*,thick] coordinates {(27,0.444482) (46,0.430709) (125,0.404391)};
+\end{semilogxaxis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=.48\textwidth,height=4.8cm,xtick={27,46,125},xticklabels={27M,46M,125M},xmin=24,xmax=140,tick label style={font=\small},axis lines*=left,ymajorgrids,grid style={black!12},title={Neural responses},ymin=.46,ymax=.90,ytick={.5,.6,.7,.8,.9}]
+\addplot[black,mark=*,thick] coordinates {(27,0.589234) (46,0.637994) (125,0.857147)};
+\addplot[blue!70!black,dashed,mark=square*,thick] coordinates {(27,0.512109) (46,0.572216) (125,0.510165)};
+\addplot[red!65!black,dotted,mark=triangle*,thick] coordinates {(27,0.596359) (46,0.676953) (125,0.829901)};
+\end{semilogxaxis}
+\end{tikzpicture}%

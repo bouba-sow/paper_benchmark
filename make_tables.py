@@ -52,7 +52,7 @@ n = b.groupby("axis")[["n_models", "n_units"]].first()
 # ---------------- appendix: robustness of the pooled fit (robust_fits.R -> data/robust_coefficients.csv)
 r = pd.read_csv(H / "data/robust_coefficients.csv")
 LAB = {"base": "As in Table~\\ref{tab:pooled}", "lineage": "Random intercept for model family", "slope": "Random slope of size by dataset",
-       "slope_lin": "Both", "public": "Public models only", "le400M": "Models with at most 400M parameters",
+       "slope_lin": "Both", "public": "Public models only", "le400M": "Models with at most 420M parameters",
        "noabove1": "Without Pereira, Broderick, MEG-MASC"}
 R = []
 for s, lab in LAB.items():

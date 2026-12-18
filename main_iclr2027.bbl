@@ -1,4 +1,4 @@
-\begin{thebibliography}{98}
+\begin{thebibliography}{79}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
@@ -31,15 +31,18 @@ Richard Antonello, Aditya Vaidya, and Alexander Huth. 2023.
   Levy}]{berzak2025onestop}
 Yevgeni Berzak, Jonathan Malmaud, Omer Shubi, Yoav Meiri, Ella Lion, and Roger
   Levy. 2025.
-\newblock {OneStop}: A 360-participant english eye tracking dataset with
-  different reading regimes.
-\newblock PsyArXiv preprint.
+\newblock \href {https://doi.org/10.1038/s41597-025-06272-2} {{OneStop}: A
+  360-participant {English} eye tracking dataset with different reading
+  regimes}.
+\newblock \emph{Scientific Data}, 12:1995.
 
 \bibitem[{Biderman et~al.(2023)Biderman, Schoelkopf, Anthony, Bradley, O'Brien,
-  Hallahan, Khan, Purohit, Prashanth, Raff et~al.}]{biderman2023pythia}
+  Hallahan, Khan, Purohit, Prashanth, Raff, Skowron, Sutawika, and
+  Wal}]{biderman2023pythia}
 Stella Biderman, Hailey Schoelkopf, Quentin~Gregory Anthony, Herbie Bradley,
   Kyle O'Brien, Eric Hallahan, Mohammad~Aflah Khan, Shivanshu Purohit,
-  USVSN~Sai Prashanth, Edward Raff, et~al. 2023.
+  Usvsn~Sai Prashanth, Edward Raff, Aviya Skowron, Lintang Sutawika, and Oskar
+  Van~Der Wal. 2023.
 \newblock Pythia: A suite for analyzing large language models across training
   and scaling.
 \newblock In \emph{Proceedings of ICML}, pages 2397--2430.
@@ -48,17 +51,6 @@ Stella Biderman, Hailey Schoelkopf, Quentin~Gregory Anthony, Herbie Bradley,
 {BigScience Workshop}. 2022.
 \newblock {BLOOM}: A 176{B}-parameter open-access multilingual language model.
 \newblock \emph{arXiv preprint arXiv:2211.05100}.
-
-\bibitem[{Black et~al.(2022)Black, Biderman, Hallahan, Anthony, Gao, Golding,
-  He, Leahy, McDonell, Phang, Pieler, Prashanth, Purohit, Reynolds, Tow, Wang,
-  and Weinbach}]{black2022gptneox}
-Sid Black, Stella Biderman, Eric Hallahan, Quentin Anthony, Leo Gao, Laurence
-  Golding, Horace He, Connor Leahy, Kyle McDonell, Jason Phang, Michael Pieler,
-  USVSN~Sai Prashanth, Shivanshu Purohit, Laria Reynolds, Jonathan Tow, Ben
-  Wang, and Samuel Weinbach. 2022.
-\newblock {GPT-NeoX-20B}: An open-source autoregressive language model.
-\newblock \emph{Proceedings of BigScience Episode \#5 -- Workshop on Challenges
-  \& Perspectives in Creating Large Language Models}.
 
 \bibitem[{Black et~al.(2021)Black, Gao, Wang, Leahy, and
   Biderman}]{black2021gptneo}
@@ -81,13 +73,7 @@ Lanni Bu, Xiulin Yang, Christian Clark, Alex Warstadt, and Ethan~Gotlieb
   Wilcox. 2026.
 \newblock \href {http://arxiv.org/abs/2608.23818} {Beyond static and linear:
   What attention constraints best fit human reading times?}
-
-\bibitem[{Capone et~al.(2025)Capone, Bondielli, and Lenci}]{capone2025classit}
-Luca Capone, Alessandro Bondielli, and Alessandro Lenci. 2025.
-\newblock {CLASS-IT}: Conversational and lecture-aligned small-scale
-  instruction tuning for {B}aby{LM}s.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 436--444,
-  Suzhou, China. Association for Computational Linguistics.
+\newblock ArXiv:2608.23818.
 
 \bibitem[{Caucheteux et~al.(2023)Caucheteux, Gramfort, and
   King}]{caucheteux2023evidence}
@@ -101,18 +87,6 @@ Charlotte Caucheteux and Jean-R{\'e}mi King. 2022.
 \newblock Brains and algorithms partially converge in natural language
   processing.
 \newblock \emph{Communications Biology}, 5(1).
-
-\bibitem[{Charpentier et~al.(2025)Charpentier, Choshen, Cotterell, Gul, Hu,
-  Liu, Jumelet, Linzen, Mueller, Ross, Shah, Warstadt, Wilcox, and
-  Williams}]{charpentier2025findings}
-Lucas Charpentier, Leshem Choshen, Ryan Cotterell, Mustafa~Omer Gul, Michael~Y.
-  Hu, Jing Liu, Jaap Jumelet, Tal Linzen, Aaron Mueller, Candace Ross,
-  Raj~Sanjay Shah, Alex Warstadt, Ethan~Gotlieb Wilcox, and Adina Williams.
-  2025.
-\newblock Findings of the third {BabyLM} challenge: Accelerating language
-  modeling research with cognitively plausible data.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 399--420,
-  Suzhou, China. Association for Computational Linguistics.
 
 \bibitem[{Clark et~al.(2025)Clark, Oh, and Schuler}]{clark2025linear}
 Christian Clark, Byung-Doh Oh, and William Schuler. 2025.
@@ -132,20 +106,14 @@ Uschi Cop, Nicolas Dirix, Denis Drieghe, and Wouter Duyck. 2017.
 Tri Dao and Albert Gu. 2024.
 \newblock Transformers are {SSM}s: Generalized models and efficient algorithms
   through structured state space duality.
-\newblock \emph{arXiv preprint arXiv:2405.21060}.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, pages 10041--10071.
 
 \bibitem[{Duncan(2010)}]{duncan2010multiple}
 John Duncan. 2010.
 \newblock The multiple-demand ({MD}) system of the primate brain: mental
   programs for intelligent behaviour.
 \newblock \emph{Trends in Cognitive Sciences}, 14(4):172--179.
-
-\bibitem[{Edman and Fraser(2025)}]{edman2025mask}
-Lukas Edman and Alexander Fraser. 2025.
-\newblock Mask and you shall receive: Optimizing masked language modeling for
-  pretraining {B}aby{LM}s.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 445--453,
-  Suzhou, China. Association for Computational Linguistics.
 
 \bibitem[{Federmeier et~al.(2007)Federmeier, Wlotko, De~Ochoa-Dewald, and
   Kutas}]{federmeier2007multiple}
@@ -166,7 +134,7 @@ Evelina Fedorenko, John Duncan, and Nancy Kanwisher. 2013.
   Vigliocco}]{frank2013reading}
 Stefan~L. Frank, Irene Fernandez~Monsalve, Robin~L. Thompson, and Gabriella
   Vigliocco. 2013.
-\newblock Reading time data for evaluating broad-coverage models of english
+\newblock Reading time data for evaluating broad-coverage models of {English}
   sentence processing.
 \newblock \emph{Behavior Research Methods}, 45:1182--1190.
 
@@ -180,8 +148,8 @@ Richard Futrell, Edward Gibson, and Roger~P. Levy. 2020.
   Piantadosi, and Fedorenko}]{futrell2021natural}
 Richard Futrell, Edward Gibson, Harry~J. Tily, Idan Blank, Anastasia
   Vishnevetsky, Steven~T. Piantadosi, and Evelina Fedorenko. 2021.
-\newblock The natural stories corpus: A reading-time corpus of english texts
-  containing rare syntactic constructions.
+\newblock The {Natural Stories} corpus: A reading-time corpus of {English}
+  texts containing rare syntactic constructions.
 \newblock \emph{Language Resources and Evaluation}, 55(1):63--77.
 
 \bibitem[{Gibson(2000)}]{gibson2000dlt}
@@ -192,15 +160,6 @@ Edward Gibson. 2000.
   \emph{Image, Language, Brain: Papers from the First Mind Articulation Project
   Symposium}, pages 95--126. MIT Press, Cambridge, MA.
 
-\bibitem[{Gilkerson et~al.(2017)Gilkerson, Richards, Warren, Montgomery,
-  Greenwood, Oller, Hansen, and Paul}]{gilkerson2017mapping}
-Jill Gilkerson, Jeffrey~A. Richards, Steven~F. Warren, Judith~K. Montgomery,
-  Charles~R. Greenwood, D.~Kimbrough Oller, John H.~L. Hansen, and Terrance~D.
-  Paul. 2017.
-\newblock \href {https://doi.org/10.1044/2016_AJSLP-15-0169} {Mapping the early
-  language environment using all-day recordings and automated analysis}.
-\newblock \emph{American Journal of Speech-Language Pathology}, 26(2):248--265.
-
 \bibitem[{Goodkind and Bicknell(2018)}]{goodkind2018predictive}
 Adam Goodkind and Klinton Bicknell. 2018.
 \newblock Predictive power of word surprisal for reading times is a linear
@@ -208,8 +167,179 @@ Adam Goodkind and Klinton Bicknell. 2018.
 \newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
   Computational Linguistics (CMCL)}, pages 10--18.
 
-\bibitem[{Grattafiori et~al.(2024)}]{grattafiori2024llama3}
-Aaron Grattafiori et~al. 2024.
+\bibitem[{Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri, Pandey, Kadian,
+  Al-Dahle, Letman, Mathur, Schelten, Vaughan, Yang, Fan, Goyal, Hartshorn,
+  Yang, Mitra, Sravankumar, Korenev, Hinsvark, Rao, Zhang, Rodriguez,
+  Gregerson, Spataru, Roziere, Biron, Tang, Chern, Caucheteux, Nayak, Bi,
+  Marra, McConnell, Keller, Touret, Wu, Wong, Ferrer, Nikolaidis, Allonsius,
+  Song, Pintz, Livshits, Wyatt, Esiobu, Choudhary, Mahajan, Garcia-Olano,
+  Perino, Hupkes, Lakomkin, AlBadawy, Lobanova, Dinan, Smith, Radenovic,
+  Guzmán, Zhang, Synnaeve, Lee, Anderson, Thattai, Nail, Mialon, Pang,
+  Cucurell, Nguyen, Korevaar, Xu, Touvron, Zarov, Ibarra, Kloumann, Misra,
+  Evtimov, Zhang, Copet, Lee, Geffert, Vranes, Park, Mahadeokar, Shah, van~der
+  Linde, Billock, Hong, Lee, Fu, Chi, Huang, Liu, Wang, Yu, Bitton, Spisak,
+  Park, Rocca, Johnstun, Saxe, Jia, Alwala, Prasad, Upasani, Plawiak, Li,
+  Heafield, Stone, El-Arini, Iyer, Malik, Chiu, Bhalla, Lakhotia,
+  Rantala-Yeary, van~der Maaten, Chen, Tan, Jenkins, Martin, Madaan, Malo,
+  Blecher, Landzaat, de~Oliveira, Muzzi, Pasupuleti, Singh, Paluri, Kardas,
+  Tsimpoukelli, Oldham, Rita, Pavlova, Kambadur, Lewis, Si, Singh, Hassan,
+  Goyal, Torabi, Bashlykov, Bogoychev, Chatterji, Zhang, Duchenne, Çelebi,
+  Alrassy, Zhang, Li, Vasic, Weng, Bhargava, Dubal, Krishnan, Koura, Xu, He,
+  Dong, Srinivasan, Ganapathy, Calderer, Cabral, Stojnic, Raileanu, Maheswari,
+  Girdhar, Patel, Sauvestre, Polidoro, Sumbaly, Taylor, Silva, Hou, Wang,
+  Hosseini, Chennabasappa, Singh, Bell, Kim, Edunov, Nie, Narang, Raparthy,
+  Shen, Wan, Bhosale, Zhang, Vandenhende, Batra, Whitman, Sootla, Collot,
+  Gururangan, Borodinsky, Herman, Fowler, Sheasha, Georgiou, Scialom,
+  Speckbacher, Mihaylov, Xiao, Karn, Goswami, Gupta, Ramanathan, Kerkez,
+  Gonguet, Do, Vogeti, Albiero, Petrovic, Chu, Xiong, Fu, Meers, Martinet,
+  Wang, Wang, Tan, Xia, Xie, Jia, Wang, Goldschlag, Gaur, Babaei, Wen, Song,
+  Zhang, Li, Mao, Coudert, Yan, Chen, Papakipos, Singh, Srivastava, Jain,
+  Kelsey, Shajnfeld, Gangidi, Victoria, Goldstand, Menon, Sharma, Boesenberg,
+  Baevski, Feinstein, Kallet, Sangani, Teo, Yunus, Lupu, Alvarado, Caples, Gu,
+  Ho, Poulton, Ryan, Ramchandani, Dong, Franco, Goyal, Saraf, Chowdhury,
+  Gabriel, Bharambe, Eisenman, Yazdan, James, Maurer, Leonhardi, Huang, Loyd,
+  De~Paola, Paranjape, Liu, Wu, Ni, Hancock, Wasti, Spence, Stojkovic, Gamido,
+  Montalvo, Parker, Burton, Mejia, Liu, Wang, Kim, Zhou, Hu, Chu, Cai, Tindal,
+  Feichtenhofer, Gao, Civin, Beaty, Kreymer, Li, Adkins, Xu, Testuggine, David,
+  Parikh, Liskovich, Foss, Wang, Le, Holland, Dowling, Jamil, Montgomery,
+  Presani, Hahn, Wood, Le, Brinkman, Arcaute, Dunbar, Smothers, Sun, Kreuk,
+  Tian, Kokkinos, Ozgenel, Caggioni, Kanayet, Seide, Florez, Schwarz, Badeer,
+  Swee, Halpern, Herman, Sizov, Guangyi, Zhang, Lakshminarayanan, Inan,
+  Shojanazeri, Zou, Wang, Zha, Habeeb, Rudolph, Suk, Aspegren, Goldman, Zhan,
+  Damlaj, Molybog, Tufanov, Leontiadis, Veliche, Gat, Weissman, Geboski, Kohli,
+  Lam, Asher, Gaya, Marcus, Tang, Chan, Zhen, Reizenstein, Teboul, Zhong, Jin,
+  Yang, Cummings, Carvill, Shepard, McPhie, Torres, Ginsburg, Wang, Wu, U,
+  Saxena, Khandelwal, Zand, Matosich, Veeraraghavan, Michelena, Li, Jagadeesh,
+  Huang, Chawla, Huang, Chen, Garg, A, Silva, Bell, Zhang, Guo, Yu, Moshkovich,
+  Wehrstedt, Khabsa, Avalani, Bhatt, Mankus, Hasson, Lennie, Reso, Groshev,
+  Naumov, Lathi, Keneally, Liu, Seltzer, Valko, Restrepo, Patel, Vyatskov,
+  Samvelyan, Clark, Macey, Wang, Hermoso, Metanat, Rastegari, Bansal,
+  Santhanam, Parks, White, Bawa, Singhal, Egebo, Usunier, Mehta, Laptev, Dong,
+  Cheng, Chernoguz, Hart, Salpekar, Kalinli, Kent, Parekh, Saab, Balaji,
+  Rittner, Bontrager, Roux, Dollar, Zvyagina, Ratanchandani, Yuvraj, Liang,
+  Alao, Rodriguez, Ayub, Murthy, Nayani, Mitra, Parthasarathy, Li, Hogan,
+  Battey, Wang, Howes, Rinott, Mehta, Siby, Bondu, Datta, Chugh, Hunt, Dhillon,
+  Sidorov, Pan, Mahajan, Verma, Yamamoto, Ramaswamy, Lindsay, Lindsay, Feng,
+  Lin, Zha, Patil, Shankar, Zhang, Zhang, Wang, Agarwal, Sajuyigbe, Chintala,
+  Max, Chen, Kehoe, Satterfield, Govindaprasad, Gupta, Deng, Cho, Virk,
+  Subramanian, Choudhury, Goldman, Remez, Glaser, Best, Koehler, Robinson, Li,
+  Zhang, Matthews, Chou, Shaked, Vontimitta, Ajayi, Montanez, Mohan, Kumar,
+  Mangla, Ionescu, Poenaru, Mihailescu, Ivanov, Li, Wang, Jiang, Bouaziz,
+  Constable, Tang, Wu, Wang, Wu, Gao, Kleinman, Chen, Hu, Jia, Qi, Li, Zhang,
+  Zhang, Adi, Nam, Yu, Wang, Zhao, Hao, Qian, Li, He, Rait, DeVito, Rosnbrick,
+  Wen, Yang, Zhao, and Ma}]{grattafiori2024llama3}
+Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek
+  Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex
+  Vaughan, Amy Yang, Angela Fan, Anirudh Goyal, Anthony Hartshorn, Aobo Yang,
+  Archi Mitra, Archie Sravankumar, Artem Korenev, Arthur Hinsvark, Arun Rao,
+  Aston Zhang, Aurelien Rodriguez, Austen Gregerson, Ava Spataru, Baptiste
+  Roziere, Bethany Biron, Binh Tang, Bobbie Chern, Charlotte Caucheteux, Chaya
+  Nayak, Chloe Bi, Chris Marra, Chris McConnell, Christian Keller, Christophe
+  Touret, Chunyang Wu, Corinne Wong, Cristian~Canton Ferrer, Cyrus Nikolaidis,
+  Damien Allonsius, Daniel Song, Danielle Pintz, Danny Livshits, Danny Wyatt,
+  David Esiobu, Dhruv Choudhary, Dhruv Mahajan, Diego Garcia-Olano, Diego
+  Perino, Dieuwke Hupkes, Egor Lakomkin, Ehab AlBadawy, Elina Lobanova, Emily
+  Dinan, Eric~Michael Smith, Filip Radenovic, Francisco Guzmán, Frank Zhang,
+  Gabriel Synnaeve, Gabrielle Lee, Georgia~Lewis Anderson, Govind Thattai,
+  Graeme Nail, Gregoire Mialon, Guan Pang, Guillem Cucurell, Hailey Nguyen,
+  Hannah Korevaar, Hu~Xu, Hugo Touvron, Iliyan Zarov, Imanol~Arrieta Ibarra,
+  Isabel Kloumann, Ishan Misra, Ivan Evtimov, Jack Zhang, Jade Copet, Jaewon
+  Lee, Jan Geffert, Jana Vranes, Jason Park, Jay Mahadeokar, Jeet Shah, Jelmer
+  van~der Linde, Jennifer Billock, Jenny Hong, Jenya Lee, Jeremy Fu, Jianfeng
+  Chi, Jianyu Huang, Jiawen Liu, Jie Wang, Jiecao Yu, Joanna Bitton, Joe
+  Spisak, Jongsoo Park, Joseph Rocca, Joshua Johnstun, Joshua Saxe, Junteng
+  Jia, Kalyan~Vasuden Alwala, Karthik Prasad, Kartikeya Upasani, Kate Plawiak,
+  Ke~Li, Kenneth Heafield, Kevin Stone, Khalid El-Arini, Krithika Iyer, Kshitiz
+  Malik, Kuenley Chiu, Kunal Bhalla, Kushal Lakhotia, Lauren Rantala-Yeary,
+  Laurens van~der Maaten, Lawrence Chen, Liang Tan, Liz Jenkins, Louis Martin,
+  Lovish Madaan, Lubo Malo, Lukas Blecher, Lukas Landzaat, Luke de~Oliveira,
+  Madeline Muzzi, Mahesh Pasupuleti, Mannat Singh, Manohar Paluri, Marcin
+  Kardas, Maria Tsimpoukelli, Mathew Oldham, Mathieu Rita, Maya Pavlova,
+  Melanie Kambadur, Mike Lewis, Min Si, Mitesh~Kumar Singh, Mona Hassan, Naman
+  Goyal, Narjes Torabi, Nikolay Bashlykov, Nikolay Bogoychev, Niladri
+  Chatterji, Ning Zhang, Olivier Duchenne, Onur Çelebi, Patrick Alrassy,
+  Pengchuan Zhang, Pengwei Li, Petar Vasic, Peter Weng, Prajjwal Bhargava,
+  Pratik Dubal, Praveen Krishnan, Punit~Singh Koura, Puxin Xu, Qing He,
+  Qingxiao Dong, Ragavan Srinivasan, Raj Ganapathy, Ramon Calderer,
+  Ricardo~Silveira Cabral, Robert Stojnic, Roberta Raileanu, Rohan Maheswari,
+  Rohit Girdhar, Rohit Patel, Romain Sauvestre, Ronnie Polidoro, Roshan
+  Sumbaly, Ross Taylor, Ruan Silva, Rui Hou, Rui Wang, Saghar Hosseini, Sahana
+  Chennabasappa, Sanjay Singh, Sean Bell, Seohyun~Sonia Kim, Sergey Edunov,
+  Shaoliang Nie, Sharan Narang, Sharath Raparthy, Sheng Shen, Shengye Wan,
+  Shruti Bhosale, Shun Zhang, Simon Vandenhende, Soumya Batra, Spencer Whitman,
+  Sten Sootla, Stephane Collot, Suchin Gururangan, Sydney Borodinsky, Tamar
+  Herman, Tara Fowler, Tarek Sheasha, Thomas Georgiou, Thomas Scialom, Tobias
+  Speckbacher, Todor Mihaylov, Tong Xiao, Ujjwal Karn, Vedanuj Goswami, Vibhor
+  Gupta, Vignesh Ramanathan, Viktor Kerkez, Vincent Gonguet, Virginie Do, Vish
+  Vogeti, Vítor Albiero, Vladan Petrovic, Weiwei Chu, Wenhan Xiong, Wenyin Fu,
+  Whitney Meers, Xavier Martinet, Xiaodong Wang, Xiaofang Wang, Xiaoqing~Ellen
+  Tan, Xide Xia, Xinfeng Xie, Xuchao Jia, Xuewei Wang, Yaelle Goldschlag,
+  Yashesh Gaur, Yasmine Babaei, Yi~Wen, Yiwen Song, Yuchen Zhang, Yue Li,
+  Yuning Mao, Zacharie~Delpierre Coudert, Zheng Yan, Zhengxing Chen, Zoe
+  Papakipos, Aaditya Singh, Aayushi Srivastava, Abha Jain, Adam Kelsey, Adam
+  Shajnfeld, Adithya Gangidi, Adolfo Victoria, Ahuva Goldstand, Ajay Menon,
+  Ajay Sharma, Alex Boesenberg, Alexei Baevski, Allie Feinstein, Amanda Kallet,
+  Amit Sangani, Amos Teo, Anam Yunus, Andrei Lupu, Andres Alvarado, Andrew
+  Caples, Andrew Gu, Andrew Ho, Andrew Poulton, Andrew Ryan, Ankit Ramchandani,
+  Annie Dong, Annie Franco, Anuj Goyal, Aparajita Saraf, Arkabandhu Chowdhury,
+  Ashley Gabriel, Ashwin Bharambe, Assaf Eisenman, Azadeh Yazdan, Beau James,
+  Ben Maurer, Benjamin Leonhardi, Bernie Huang, Beth Loyd, Beto De~Paola,
+  Bhargavi Paranjape, Bing Liu, Bo~Wu, Boyu Ni, Braden Hancock, Bram Wasti,
+  Brandon Spence, Brani Stojkovic, Brian Gamido, Britt Montalvo, Carl Parker,
+  Carly Burton, Catalina Mejia, Ce~Liu, Changhan Wang, Changkyu Kim, Chao Zhou,
+  Chester Hu, Ching-Hsiang Chu, Chris Cai, Chris Tindal, Christoph
+  Feichtenhofer, Cynthia Gao, Damon Civin, Dana Beaty, Daniel Kreymer, Daniel
+  Li, David Adkins, David Xu, Davide Testuggine, Delia David, Devi Parikh,
+  Diana Liskovich, Didem Foss, Dingkang Wang, Duc Le, Dustin Holland, Edward
+  Dowling, Eissa Jamil, Elaine Montgomery, Eleonora Presani, Emily Hahn, Emily
+  Wood, Eric-Tuan Le, Erik Brinkman, Esteban Arcaute, Evan Dunbar, Evan
+  Smothers, Fei Sun, Felix Kreuk, Feng Tian, Filippos Kokkinos, Firat Ozgenel,
+  Francesco Caggioni, Frank Kanayet, Frank Seide, Gabriela~Medina Florez,
+  Gabriella Schwarz, Gada Badeer, Georgia Swee, Gil Halpern, Grant Herman,
+  Grigory Sizov, Guangyi, Zhang, Guna Lakshminarayanan, Hakan Inan, Hamid
+  Shojanazeri, Han Zou, Hannah Wang, Hanwen Zha, Haroun Habeeb, Harrison
+  Rudolph, Helen Suk, Henry Aspegren, Hunter Goldman, Hongyuan Zhan, Ibrahim
+  Damlaj, Igor Molybog, Igor Tufanov, Ilias Leontiadis, Irina-Elena Veliche,
+  Itai Gat, Jake Weissman, James Geboski, James Kohli, Janice Lam, Japhet
+  Asher, Jean-Baptiste Gaya, Jeff Marcus, Jeff Tang, Jennifer Chan, Jenny Zhen,
+  Jeremy Reizenstein, Jeremy Teboul, Jessica Zhong, Jian Jin, Jingyi Yang, Joe
+  Cummings, Jon Carvill, Jon Shepard, Jonathan McPhie, Jonathan Torres, Josh
+  Ginsburg, Junjie Wang, Kai Wu, Kam~Hou U, Karan Saxena, Kartikay Khandelwal,
+  Katayoun Zand, Kathy Matosich, Kaushik Veeraraghavan, Kelly Michelena, Keqian
+  Li, Kiran Jagadeesh, Kun Huang, Kunal Chawla, Kyle Huang, Lailin Chen,
+  Lakshya Garg, Lavender A, Leandro Silva, Lee Bell, Lei Zhang, Liangpeng Guo,
+  Licheng Yu, Liron Moshkovich, Luca Wehrstedt, Madian Khabsa, Manav Avalani,
+  Manish Bhatt, Martynas Mankus, Matan Hasson, Matthew Lennie, Matthias Reso,
+  Maxim Groshev, Maxim Naumov, Maya Lathi, Meghan Keneally, Miao Liu,
+  Michael~L. Seltzer, Michal Valko, Michelle Restrepo, Mihir Patel, Mik
+  Vyatskov, Mikayel Samvelyan, Mike Clark, Mike Macey, Mike Wang, Miquel~Jubert
+  Hermoso, Mo~Metanat, Mohammad Rastegari, Munish Bansal, Nandhini Santhanam,
+  Natascha Parks, Natasha White, Navyata Bawa, Nayan Singhal, Nick Egebo,
+  Nicolas Usunier, Nikhil Mehta, Nikolay~Pavlovich Laptev, Ning Dong, Norman
+  Cheng, Oleg Chernoguz, Olivia Hart, Omkar Salpekar, Ozlem Kalinli, Parkin
+  Kent, Parth Parekh, Paul Saab, Pavan Balaji, Pedro Rittner, Philip Bontrager,
+  Pierre Roux, Piotr Dollar, Polina Zvyagina, Prashant Ratanchandani, Pritish
+  Yuvraj, Qian Liang, Rachad Alao, Rachel Rodriguez, Rafi Ayub, Raghotham
+  Murthy, Raghu Nayani, Rahul Mitra, Rangaprabhu Parthasarathy, Raymond Li,
+  Rebekkah Hogan, Robin Battey, Rocky Wang, Russ Howes, Ruty Rinott, Sachin
+  Mehta, Sachin Siby, Sai~Jayesh Bondu, Samyak Datta, Sara Chugh, Sara Hunt,
+  Sargun Dhillon, Sasha Sidorov, Satadru Pan, Saurabh Mahajan, Saurabh Verma,
+  Seiji Yamamoto, Sharadh Ramaswamy, Shaun Lindsay, Shaun Lindsay, Sheng Feng,
+  Shenghao Lin, Shengxin~Cindy Zha, Shishir Patil, Shiva Shankar, Shuqiang
+  Zhang, Shuqiang Zhang, Sinong Wang, Sneha Agarwal, Soji Sajuyigbe, Soumith
+  Chintala, Stephanie Max, Stephen Chen, Steve Kehoe, Steve Satterfield,
+  Sudarshan Govindaprasad, Sumit Gupta, Summer Deng, Sungmin Cho, Sunny Virk,
+  Suraj Subramanian, Sy~Choudhury, Sydney Goldman, Tal Remez, Tamar Glaser,
+  Tamara Best, Thilo Koehler, Thomas Robinson, Tianhe Li, Tianjun Zhang, Tim
+  Matthews, Timothy Chou, Tzook Shaked, Varun Vontimitta, Victoria Ajayi,
+  Victoria Montanez, Vijai Mohan, Vinay~Satish Kumar, Vishal Mangla, Vlad
+  Ionescu, Vlad Poenaru, Vlad~Tiberiu Mihailescu, Vladimir Ivanov, Wei Li,
+  Wenchen Wang, Wenwen Jiang, Wes Bouaziz, Will Constable, Xiaocheng Tang,
+  Xiaojian Wu, Xiaolan Wang, Xilun Wu, Xinbo Gao, Yaniv Kleinman, Yanjun Chen,
+  Ye~Hu, Ye~Jia, Ye~Qi, Yenda Li, Yilin Zhang, Ying Zhang, Yossi Adi, Youngjin
+  Nam, Yu, Wang, Yu~Zhao, Yuchen Hao, Yundi Qian, Yunlu Li, Yuzi He, Zach Rait,
+  Zachary DeVito, Zef Rosnbrick, Zhaoduo Wen, Zhenyu Yang, Zhiwei Zhao, and
+  Zhiyu Ma. 2024.
 \newblock The {Llama} 3 herd of models.
 \newblock \emph{arXiv preprint arXiv:2407.21783}.
 
@@ -234,14 +364,6 @@ Nima Hadidi, Ebrahim Feghhi, Bryan~H. Song, Idan~A. Blank, and Jonathan~C. Kao.
   alignment between large language models and brains can emerge from non-robust
   methods and overlooked confounds}.
 \newblock \emph{Nature Communications}, 17:5769.
-
-\bibitem[{Hahn et~al.(2022)Hahn, Futrell, Levy, and
-  Gibson}]{hahn2022resourcerational}
-Michael Hahn, Richard Futrell, Roger Levy, and Edward Gibson. 2022.
-\newblock A resource-rational model of human processing of recursive linguistic
-  structure.
-\newblock \emph{Proceedings of the National Academy of Sciences},
-  119(43):e2122602119.
 
 \bibitem[{Hale(2001)}]{hale2001probabilistic}
 John Hale. 2001.
@@ -294,36 +416,11 @@ Ryan~J. Hubbard, Joost Rommers, Cassandra~L. Jacobs, and Kara~D. Federmeier.
   recognition memory}.
 \newblock \emph{Frontiers in Human Neuroscience}, 13:291.
 
-\bibitem[{Huebner et~al.(2021)Huebner, Sulem, Fischer, and
-  Roth}]{huebner2021babyberta}
-Philip~A. Huebner, Elior Sulem, Cynthia Fischer, and Dan Roth. 2021.
-\newblock {BabyBERTa}: Learning more grammar with small-scale child-directed
-  language.
-\newblock In \emph{Proceedings of the 25th Conference on Computational Natural
-  Language Learning (CoNLL)}, pages 624--646.
-
-\bibitem[{Huh et~al.(2024)Huh, Cheung, Wang, and Isola}]{huh2024platonic}
-Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola. 2024.
-\newblock Position: The platonic representation hypothesis.
-\newblock In \emph{Proceedings of the 41st International Conference on Machine
-  Learning (ICML)}, volume 235 of \emph{Proceedings of Machine Learning
-  Research}, pages 20617--20642.
-\newblock ArXiv:2405.07987.
-
 \bibitem[{Kennedy et~al.(2003)Kennedy, Hill, and Pynte}]{kennedy2003dundee}
 Alan Kennedy, Robin Hill, and Jo{\"e}l Pynte. 2003.
 \newblock The dundee corpus.
 \newblock In \emph{Proceedings of the 12th European Conference on Eye
   Movement}.
-
-\bibitem[{Keshev et~al.(2025)Keshev, Cartner, Meltzer-Asscher, and
-  Dillon}]{keshev2025working}
-Maayan Keshev, Mandy Cartner, Aya Meltzer-Asscher, and Brian Dillon. 2025.
-\newblock A working memory model of sentence processing as binding morphemes to
-  syntactic positions.
-\newblock \emph{Topics in Cognitive Science}, 17(1):88--105.
-\newblock Part of the topic ``Best of Papers from the 2024 Cognitive Science
-  Society Conference''.
 
 \bibitem[{Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
   Bandettini}]{kriegeskorte2008rsa}
@@ -365,12 +462,6 @@ Richard~L. Lewis and Shravan Vasishth. 2005.
   retrieval.
 \newblock \emph{Cognitive Science}, 29(3):375--419.
 
-\bibitem[{Li et~al.(2027)Li, Hahn, and Demberg}]{li2027modeling}
-Jiaxin Li, Michael Hahn, and Vera Demberg. 2027.
-\newblock Modeling working memory capacity in sentence processing with
-  lossy-context surprisal.
-\newblock \emph{Journal of Memory and Language}, 152:104816.
-
 \bibitem[{Li et~al.(2022)Li, Bhattasali, Zhang, Franzluebbers, Luh, Spreng,
   Brennan, Yang, Pallier, and Hale}]{li2022lepetitprince}
 Jixing Li, Shohini Bhattasali, Shulin Zhang, Berta Franzluebbers, Wen-Ming Luh,
@@ -379,24 +470,17 @@ Jixing Li, Shohini Bhattasali, Shulin Zhang, Berta Franzluebbers, Wen-Ming Luh,
 \newblock Le petit prince multilingual naturalistic {fMRI} corpus.
 \newblock \emph{Scientific Data}, 9:530.
 
-\bibitem[{Lin and Schuler(2026)}]{linschuler2026surprisal}
-Yi-Chien Lin and William Schuler. 2026.
-\newblock Surprisal from larger transformer-based language models predicts
-  {fMRI} data more poorly.
-\newblock In \emph{Proceedings of the 19th Conference of the European Chapter
-  of the Association for Computational Linguistics (Volume 2: Short Papers)}.
-\newblock ArXiv:2506.11338.
+\bibitem[{Lin et~al.(2026)Lin, Zhu, and Schuler}]{lin2025vectors}
+Yi-Chien Lin, Hongao Zhu, and William Schuler. 2026.
+\newblock \href {https://doi.org/10.18653/2026.findings-emnlp.1903} {Vectors
+  from larger language models predict human reading time and {fMRI} data more
+  poorly when dimensionality expansion is controlled}.
+\newblock In \emph{Findings of the {A}ssociation for {C}omputational
+  {L}inguistics: {EMNLP} 2026}, pages 40556--40576, Budapest, Hungary.
+  Association for Computational Linguistics.
 
-\bibitem[{Lin et~al.(2025{\natexlab{a}})Lin, Zhu, and Schuler}]{lin2025vectors}
-Yi-Chien Lin, Hongao Zhu, and William Schuler. 2025{\natexlab{a}}.
-\newblock \href {http://arxiv.org/abs/2505.12196} {Vectors from larger language
-  models predict human reading time and {fMRI} data more poorly when
-  dimensionality expansion is controlled}.
-
-\bibitem[{Lin et~al.(2025{\natexlab{b}})Lin, Nikishin, He, and
-  Courville}]{lin2025forgetting}
-Zhixuan Lin, Evgenii Nikishin, Xu~Owen He, and Aaron Courville.
-  2025{\natexlab{b}}.
+\bibitem[{Lin et~al.(2025)Lin, Nikishin, He, and Courville}]{lin2025forgetting}
+Zhixuan Lin, Evgenii Nikishin, Xu~Owen He, and Aaron Courville. 2025.
 \newblock Forgetting transformer: Softmax attention with a forget gate.
 \newblock In \emph{The Thirteenth International Conference on Learning
   Representations (ICLR)}.
@@ -409,10 +493,18 @@ Benjamin Lipkin, Idan Blank, and Evelina Fedorenko. 2023.
   large-scale precision localizers.
 \newblock figshare, \url{https://doi.org/10.6084/m9.figshare.22306348.v2}.
 
-\bibitem[{Lipkin et~al.(2022)Lipkin, Tuckute et~al.}]{lipkin2022probabilistic}
-Benjamin Lipkin, Greta Tuckute, et~al. 2022.
-\newblock Probabilistic atlas for the language network based on precision
-  {fMRI} data from >800 individuals.
+\bibitem[{Lipkin et~al.(2022)Lipkin, Tuckute, Affourtit, Small, Mineroff, Kean,
+  Jouravlev, Rakocevic, Pritchett, Siegelman, Hoeflin, Pongos, Blank, Struhl,
+  Ivanova, Shannon, Sathe, Hoffmann, Nieto-Castañón, and
+  Fedorenko}]{lipkin2022probabilistic}
+Benjamin Lipkin, Greta Tuckute, Josef Affourtit, Hannah Small, Zachary
+  Mineroff, Hope Kean, Olessia Jouravlev, Lara Rakocevic, Brianna Pritchett,
+  Matthew Siegelman, Caitlyn Hoeflin, Alvincé Pongos, Idan~A. Blank,
+  Melissa~Kline Struhl, Anna Ivanova, Steven Shannon, Aalok Sathe, Malte
+  Hoffmann, Alfonso Nieto-Castañón, and Evelina Fedorenko. 2022.
+\newblock \href {https://doi.org/10.1038/s41597-022-01645-3} {Probabilistic
+  atlas for the language network based on precision {fMRI} data from $>$800
+  individuals}.
 \newblock \emph{Scientific Data}, 9:529.
 
 \bibitem[{Luke and Christianson(2018)}]{luke2018provo}
@@ -420,28 +512,6 @@ Steven~G. Luke and Kiel Christianson. 2018.
 \newblock The {P}rovo corpus: A large eye-tracking corpus with predictability
   norms.
 \newblock \emph{Behavior Research Methods}, 50.
-
-\bibitem[{Marr(1982)}]{marr1982vision}
-David Marr. 1982.
-\newblock \emph{Vision: A Computational Investigation into the Human
-  Representation and Processing of Visual Information}.
-\newblock Henry Holt and Co., Inc., USA.
-
-\bibitem[{{Mayer Martins} et~al.(2025){Mayer Martins}, Bashir, Khalid, and
-  Beinborn}]{martins2025upon}
-Jonas {Mayer Martins}, Ali~Hamza Bashir, Muhammad~Rehan Khalid, and Lisa
-  Beinborn. 2025.
-\newblock Once upon a time: Interactive learning for storytelling with small
-  language models.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 454--468,
-  Suzhou, China. Association for Computational Linguistics.
-
-\bibitem[{Merkx and Frank(2021)}]{merkx2021human}
-Danny Merkx and Stefan~L. Frank. 2021.
-\newblock \href {https://doi.org/10.18653/v1/2021.cmcl-1.2} {Human sentence
-  processing: Recurrence or attention?}
-\newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
-  Computational Linguistics}, pages 12--22.
 
 \bibitem[{Oh and Schuler(2023{\natexlab{a}})}]{ohschuler2023twobillion}
 Byung-Doh Oh and William Schuler. 2023{\natexlab{a}}.
@@ -466,12 +536,22 @@ Alexandre Pasquiou, Yair Lakretz, John~T. Hale, Bertrand Thirion, and
   Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
   pages 17499--17516.
 
-\bibitem[{Peng et~al.(2023)Peng, Alcaide, Anthony, Albalak, Arcadinho
-  et~al.}]{peng2023rwkv}
-Bo~Peng, Eric Alcaide, Quentin Anthony, Alon Albalak, Samuel Arcadinho, et~al.
-  2023.
-\newblock {RWKV}: Reinventing {RNN}s for the transformer era.
-\newblock \emph{arXiv preprint arXiv:2305.13048}.
+\bibitem[{Peng et~al.(2023)Peng, Alcaide, Anthony, Albalak, Arcadinho,
+  Biderman, Cao, Cheng, Chung, Derczynski, Du, Grella, Gv, He, Hou, Kazienko,
+  Kocon, Kong, Koptyra, Lau, Lin, Mantri, Mom, Saito, Song, Tang, Wind,
+  Wo{\'z}niak, Zhang, Zhou, Zhu, and Zhu}]{peng2023rwkv}
+Bo~Peng, Eric Alcaide, Quentin Anthony, Alon Albalak, Samuel Arcadinho, Stella
+  Biderman, Huanqi Cao, Xin Cheng, Michael Chung, Leon Derczynski, Xingjian Du,
+  Matteo Grella, Kranthi Gv, Xuzheng He, Haowen Hou, Przemyslaw Kazienko, Jan
+  Kocon, Jiaming Kong, Bart{\l}omiej Koptyra, Hayden Lau, Jiaju Lin, Krishna
+  Sri~Ipsit Mantri, Ferdinand Mom, Atsushi Saito, Guangyu Song, Xiangru Tang,
+  Johan Wind, Stanis{\l}aw Wo{\'z}niak, Zhenyuan Zhang, Qinghua Zhou, Jian Zhu,
+  and Rui-Jie Zhu. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.findings-emnlp.936} {{RWKV}:
+  Reinventing {RNN}s for the {Transformer} era}.
+\newblock In \emph{Findings of the {A}ssociation for {C}omputational
+  {L}inguistics: {EMNLP} 2023}, pages 14048--14077, Singapore. Association for
+  Computational Linguistics.
 
 \bibitem[{Pereira et~al.(2018)Pereira, Lou, Pritchett, Ritter, Gershman,
   Kanwisher, Botvinick, and Fedorenko}]{pereira2018toward}
@@ -481,11 +561,11 @@ Francisco Pereira, Bin Lou, Brianna Pritchett, Samuel Ritter, Samuel~J.
   activation.
 \newblock \emph{Nature Communications}, 9:963.
 
-\bibitem[{Press et~al.(2021)Press, Smith, and Lewis}]{press2021train}
-Ofir Press, Noah~A. Smith, and Mike Lewis. 2021.
+\bibitem[{Press et~al.(2022)Press, Smith, and Lewis}]{press2021train}
+Ofir Press, Noah~A. Smith, and Mike Lewis. 2022.
 \newblock Train short, test long: Attention with linear biases enables input
   length extrapolation.
-\newblock \emph{arXiv preprint arXiv:2108.12409}.
+\newblock In \emph{International Conference on Learning Representations}.
 
 \bibitem[{Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
   Sutskever}]{radford2019gpt2}
@@ -535,15 +615,22 @@ Yikang Shen, Zheyu Zhang, Tianyou Cao, Shawn Tan, Zhenfang Chen, and Chuang
 \newblock {ModuleFormer}: Modularity emerges from mixture-of-experts.
 \newblock \emph{arXiv preprint arXiv:2306.04640}.
 
-\bibitem[{Siegelman et~al.(2022)Siegelman, Schroeder, Acart{\"u}rk, Ahn,
-  Alexeeva, Amenta, Bertram, Bonandrini, Brysbaert, Chernova
-  et~al.}]{siegelman2022meco}
-Noam Siegelman, Sascha Schroeder, Cengiz Acart{\"u}rk, Hee-Don Ahn, Svetlana
+\bibitem[{Siegelman et~al.(2022)Siegelman, Schroeder, Acartürk, Ahn, Alexeeva,
+  Amenta, Bertram, Bonandrini, Brysbaert, Chernova, Da~Fonseca, Dirix, Duyck,
+  Fella, Frost, Gattei, Kalaitzi, Kwon, Lõo, Marelli, Papadopoulos,
+  Protopapas, Savo, Shalom, Slioussar, Stein, Sui, Taboh, Tønnesen, Usal, and
+  Kuperman}]{siegelman2022meco}
+Noam Siegelman, Sascha Schroeder, Cengiz Acartürk, Hee-Don Ahn, Svetlana
   Alexeeva, Simona Amenta, Raymond Bertram, Rolando Bonandrini, Marc Brysbaert,
-  Daria Chernova, et~al. 2022.
-\newblock Expanding horizons of cross-linguistic research on reading: The
-  multilingual eye-movement corpus ({MECO}).
-\newblock \emph{Behavior Research Methods}, 54(6):2843--2863.
+  Daria Chernova, Sara~Maria Da~Fonseca, Nicolas Dirix, Wouter Duyck, Argyro
+  Fella, Ram Frost, Carolina~A. Gattei, Areti Kalaitzi, Nayoung Kwon, Kaidi
+  Lõo, Marco Marelli, Timothy~C. Papadopoulos, Athanassios Protopapas, Satu
+  Savo, Diego~E. Shalom, Natalia Slioussar, Roni Stein, Longjiao Sui, Analí
+  Taboh, Veronica Tønnesen, Kerem~Alp Usal, and Victor Kuperman. 2022.
+\newblock \href {https://doi.org/10.3758/s13428-021-01772-6} {Expanding
+  horizons of cross-linguistic research on reading: The multilingual
+  eye-movement corpus ({MECO})}.
+\newblock \emph{Behavior Research Methods}, 54:2843--2863.
 
 \bibitem[{Smith and Levy(2013)}]{smithlevy2013effect}
 Nathaniel~J. Smith and Roger Levy. 2013.
@@ -572,12 +659,6 @@ Shawn Tan, Songlin Yang, Aaron Courville, Rameswar Panda, and Yikang Shen.
   Representations (ICLR)}.
 \newblock ArXiv:2410.17980.
 
-\bibitem[{Tapaninaho(2025)}]{tapaninaho2025moep}
-Joonas Tapaninaho. 2025.
-\newblock {MoEP}: Modular expert paths for sample-efficient language modeling.
-\newblock In \emph{Proceedings of the First BabyLM Workshop}, pages 540--547,
-  Suzhou, China. Association for Computational Linguistics.
-
 \bibitem[{{Team OLMo} et~al.(2025){Team OLMo}, Walsh, Soldaini, Groeneveld, Lo,
   Arora, Bhagia, Gu, Huang, Jordan, Lambert, Schwenk, Tafjord, Anderson,
   Atkinson, Brahman, Clark, Dasigi, Dziri, Guerquin, Ivison, Koh, Liu, Malik,
@@ -595,12 +676,6 @@ Joonas Tapaninaho. 2025.
   Smith, and Hannaneh Hajishirzi. 2025.
 \newblock 2 {OLMo} 2 furious.
 \newblock \emph{arXiv preprint arXiv:2501.00656}.
-
-\bibitem[{Thamma and Heilbron(2025)}]{thamma2025humanlike}
-Abishek Thamma and Micha Heilbron. 2025.
-\newblock Human-like fleeting memory improves language learning but impairs
-  reading time prediction in transformer language models.
-\newblock \emph{arXiv preprint arXiv:2508.05803}.
 
 \bibitem[{Timkey et~al.(2026)Timkey, Huang, Oh, Prasad, Arehalli, Linzen, and
   Dillon}]{timkey2026dissociation}
@@ -662,24 +737,12 @@ Andrea~Gregor de~Varda and Marco Marelli. 2024.
 \newblock In \emph{Proceedings of the Workshop on Cognitive Modeling and
   Computational Linguistics (CMCL)}.
 
-\bibitem[{Wang and Komatsuzaki(2021)}]{wang2021gptj}
-Ben Wang and Aran Komatsuzaki. 2021.
-\newblock {GPT-J-6B}: A 6 billion parameter autoregressive language model.
-
-\bibitem[{Warstadt et~al.(2023{\natexlab{a}})Warstadt, Choshen, Mueller,
-  Williams, Wilcox, and Zhuang}]{warstadt2023cfp}
-Alex Warstadt, Leshem Choshen, Aaron Mueller, Adina Williams, Ethan Wilcox, and
-  Chengxu Zhuang. 2023{\natexlab{a}}.
-\newblock Call for papers -- the {BabyLM} challenge: Sample-efficient
-  pretraining on a developmentally plausible corpus.
-\newblock \emph{arXiv preprint arXiv:2301.11796}.
-
-\bibitem[{Warstadt et~al.(2023{\natexlab{b}})Warstadt, Mueller, Choshen,
-  Wilcox, Zhuang, Ciro, Mosquera, Paranjabe, Williams, Linzen, and
+\bibitem[{Warstadt et~al.(2023)Warstadt, Mueller, Choshen, Wilcox, Zhuang,
+  Ciro, Mosquera, Paranjabe, Williams, Linzen, and
   Cotterell}]{warstadt2023findings}
 Alex Warstadt, Aaron Mueller, Leshem Choshen, Ethan Wilcox, Chengxu Zhuang,
   Juan Ciro, Rafael Mosquera, Bhargavi Paranjabe, Adina Williams, Tal Linzen,
-  and Ryan Cotterell. 2023{\natexlab{b}}.
+  and Ryan Cotterell. 2023.
 \newblock Findings of the {BabyLM} challenge: Sample-efficient pretraining on
   developmentally plausible corpora.
 \newblock In \emph{Proceedings of the BabyLM Challenge at CoNLL}, pages 1--34.
@@ -701,13 +764,15 @@ Ethan~Gotlieb Wilcox, Jon Gauthier, Jennifer Hu, Peng Qian, and Roger Levy.
 \newblock In \emph{Proceedings of the Cognitive Science Society (CogSci)},
   pages 1707--1713.
 
-\bibitem[{Wilcox et~al.(2024)Wilcox, Hu, Mueller, Linzen, Warstadt, Choshen,
-  Zhuang, Cotterell, and Williams}]{wilcox2024bigger}
-Ethan~Gotlieb Wilcox, Michael Hu, Aaron Mueller, Tal Linzen, Alex Warstadt,
-  Leshem Choshen, Chengxu Zhuang, Ryan Cotterell, and Adina Williams. 2024.
-\newblock Bigger is not always better: The importance of human-scale language
-  modeling for psycholinguistics.
-\newblock \emph{PsyArXiv}.
+\bibitem[{Wilcox et~al.(2025)Wilcox, Hu, Mueller, Warstadt, Choshen, Zhuang,
+  Williams, Cotterell, and Linzen}]{wilcox2024bigger}
+Ethan~Gotlieb Wilcox, Michael~Y. Hu, Aaron Mueller, Alex Warstadt, Leshem
+  Choshen, Chengxu Zhuang, Adina Williams, Ryan Cotterell, and Tal Linzen.
+  2025.
+\newblock \href {https://doi.org/10.1016/j.jml.2025.104650} {Bigger is not
+  always better: The importance of human-scale language modeling for
+  psycholinguistics}.
+\newblock \emph{Journal of Memory and Language}, 144:104650.
 
 \bibitem[{Xu et~al.(2026)Xu, Dillon, and Futrell}]{xu2026memory}
 Weijie Xu, Brian Dillon, and Richard Futrell. 2026.
@@ -716,13 +781,6 @@ Weijie Xu, Brian Dillon, and Richard Futrell. 2026.
 \newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
   for Computational Linguistics (Volume 1: Long Papers)}, pages 33603--33618,
   San Diego, California, USA.
-\newblock Best Paper Award, ACL 2026.
-
-\bibitem[{Xu and Futrell(2026)}]{xufutrell2026strategic}
-Weijie Xu and Richard Futrell. 2026.
-\newblock Strategic resource allocation in memory encoding: An efficiency
-  principle shaping language processing.
-\newblock \emph{Journal of Memory and Language}, 146:104706.
 
 \bibitem[{Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
   Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang,
@@ -739,22 +797,28 @@ An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
   Yin, Xingzhang Ren, Xinyu Wang, Xinyu Zhang, Xuancheng Ren, Yang Fan, Yang
   Su, Yichang Zhang, Yinger Zhang, Yu~Wan, Yuqiong Liu, Zekun Wang, Zeyu Cui,
   Zhenru Zhang, Zhipeng Zhou, and Zihan Qiu. 2025.
-\newblock Qwen3 technical report.
+\newblock {Qwen3} technical report.
 \newblock \emph{arXiv preprint arXiv:2505.09388}.
 
 \bibitem[{Zada et~al.(2025)Zada, Nastase, Aubrey, Jalon, Michelmann, Wang,
-  Hasenfratz, Doyle, Friedman, Dugan et~al.}]{zada2025podcast}
+  Hasenfratz, Doyle, Friedman, Dugan, Melloni, Devore, Flinker, Devinsky,
+  Goldstein, and Hasson}]{zada2025podcast}
 Zaid Zada, Samuel~A. Nastase, Bobbi Aubrey, Itamar Jalon, Sebastian Michelmann,
   Haocheng Wang, Liat Hasenfratz, Werner Doyle, Daniel Friedman, Patricia
-  Dugan, et~al. 2025.
-\newblock The ``{P}odcast'' {ECoG} dataset for modeling neural activity during
-  natural language comprehension.
-\newblock \emph{Scientific Data}.
+  Dugan, Lucia Melloni, Sasha Devore, Adeen Flinker, Orrin Devinsky, Ariel
+  Goldstein, and Uri Hasson. 2025.
+\newblock \href {https://doi.org/10.1038/s41597-025-05462-2} {The ``{P}odcast''
+  {ECoG} dataset for modeling neural activity during natural language
+  comprehension}.
+\newblock \emph{Scientific Data}, 12:1135.
 
 \bibitem[{Zhang et~al.(2022)Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan,
-  Diab, Li, Lin et~al.}]{zhang2022opt}
+  Diab, Li, Lin, Mihaylov, Ott, Shleifer, Shuster, Simig, Koura, Sridhar, Wang,
+  and Zettlemoyer}]{zhang2022opt}
 Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui
-  Chen, Christopher Dewan, Mona Diab, Xian Li, Xi~Victoria Lin, et~al. 2022.
+  Chen, Christopher Dewan, Mona Diab, Xian Li, Xi~Victoria Lin, Todor Mihaylov,
+  Myle Ott, Sam Shleifer, Kurt Shuster, Daniel Simig, Punit~Singh Koura, Anjali
+  Sridhar, Tianlu Wang, and Luke Zettlemoyer. 2022.
 \newblock {OPT}: Open pre-trained transformer language models.
 \newblock \emph{arXiv preprint arXiv:2205.01068}.
 
