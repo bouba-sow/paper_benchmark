@@ -57,29 +57,3 @@ print(colSums(wc*cbind(rep(-1,nrow(wc)),rep(1,nrow(wc)))>0))
 panel <- aggregate(score~size+ptype+axis,subset(a,corpus=="pile"),mean)
 print(panel)
 stopifnot(nrow(wc)==12,all(table(q$ppl_set)["common"]==nrow(q)))
-# Generate the two plot panels from the matched observations.
-plots <- function(outcome) {
-    styles <- c(vanilla="black,mark=*",noisy="blue!70!black,dashed,mark=square*",
-                ngram="red!65!black,dotted,mark=triangle*")
-    for(k in names(styles)) {
-        rows <- subset(panel,ptype==k & axis==outcome)
-        xx <- as.numeric(sub("M","",rows$size))
-        coords <- sprintf("(%d,%.6f)",xx,rows$score)
-        cat(sprintf("\\addplot[%s,thick] coordinates {%s};\n",styles[k],
-                    paste(coords[order(xx)],collapse=" ")))
-    }
-}
-sink("matched_plot.tex")
-for(outcome in c("reading","brain")) {
-    cat("\\begin{tikzpicture}\n\\begin{semilogxaxis}[width=.48\\textwidth,height=4.8cm,",
-        "xtick={27,46,125},xticklabels={27M,46M,125M},xmin=24,xmax=140,",
-        "tick label style={font=\\small},axis lines*=left,ymajorgrids,grid style={black!12},",
-        "title={",if(outcome=="reading") "Reading times" else "Neural responses","},",
-        if(outcome=="reading") "ymin=.39,ymax=.51,ytick={.40,.43,.46,.49}" else
-          "ymin=.46,ymax=.90,ytick={.5,.6,.7,.8,.9}",
-        "]\n",sep="")
-    plots(outcome)
-    cat("\\end{semilogxaxis}\n\\end{tikzpicture}%\n")
-    if(outcome=="reading")cat("\\hfill\n")
-}
-sink()

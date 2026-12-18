@@ -1,4 +1,4 @@
-\begin{thebibliography}{79}
+\begin{thebibliography}{80}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
@@ -512,6 +512,12 @@ Steven~G. Luke and Kiel Christianson. 2018.
 \newblock The {P}rovo corpus: A large eye-tracking corpus with predictability
   norms.
 \newblock \emph{Behavior Research Methods}, 50.
+
+\bibitem[{Marr(1982)}]{marr1982vision}
+David Marr. 1982.
+\newblock \emph{Vision: A Computational Investigation into the Human
+  Representation and Processing of Visual Information}.
+\newblock Henry Holt and Co., Inc., USA.
 
 \bibitem[{Oh and Schuler(2023{\natexlab{a}})}]{ohschuler2023twobillion}
 Byung-Doh Oh and William Schuler. 2023{\natexlab{a}}.

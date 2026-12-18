@@ -5,8 +5,7 @@
 \usepackage[]{tacl2021v1}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb}
 
 \title{Do Memory Constraints Improve Language Models' Fit to\\ Reading Times and Brain Responses?}
@@ -20,13 +19,33 @@ Language models that best predict reading difficulty often differ from those tha
 
 \section{Introduction}
 
+\begin{figure*}[t]
+\centering
+% Register updated labels to the original PDF's cropped bounding box.
+\setlength{\unitlength}{\dimexpr\textwidth/879\relax}
+\setlength{\fboxsep}{0pt}
+\newcommand{\relabel}[4]{\put(#1,#2){\colorbox{white}{\makebox(#3,24)[l]{\sffamily\scriptsize #4}}}}
+\begin{picture}(879,730)
+\put(0,0){\includegraphics[page=1,trim=10 318 10 45,clip,width=\textwidth]{figures/figures_llm_human_benchmark.pdf}}
+\relabel{86}{162}{155}{Self-paced reading (3)}
+\relabel{86}{125}{155}{Eye tracking (17)}
+\relabel{316}{167}{122}{fMRI (4)}
+\relabel{316}{128}{122}{EEG / MEG (4)}
+\put(316,87){\colorbox{white}{\makebox(125,35)[l]{\sffamily\scriptsize ECoG (1)}}}
+\put(86,253){\colorbox{white}{\makebox(210,21){\sffamily\scriptsize (Reading / Listening)}}}
+\put(474,239){\colorbox{white}{\makebox(88,34){\sffamily\tiny\shortstack{The cat chased\\the dog}}}}
+\end{picture}
+\caption{Benchmark design. (A) Different physical systems could share representations at the algorithmic level \citep{marr1982vision}. (B) Training corpus and access to context define four model groups. (C) Counts refer to reading measures and neural datasets. (D) In this neural example, we predict a human representational dissimilarity matrix (RDM) from a model RDM and lexical controls.}
+\label{fig:overview}
+\end{figure*}
+
 Consider two words that are equally long and equally frequent. One is predictable from the preceding sentence and the other is surprising. A language model that assigns them very different probabilities may help explain why readers spend different amounts of time on them \citep{hale2001probabilistic,levy2008expectation,smithlevy2013effect}. A second question concerns the same words. How different are the patterns of neural activity they evoke? Here the usual predictor is the distance between contextual representations \citep{kriegeskorte2008rsa,schrimpf2021neural}. A change to attention can affect the two predictions differently, even when both depend on the same context.
 
 This distinction matters for models of human memory. A reader may retain the gist of an earlier clause while losing access to its exact wording. Accounts of sentence processing formalize such limitations through retrieval difficulty or uncertainty about the past \citep{lewisvasishth2005activation,futrell2020lossy}. In a Transformer, one can penalize attention to distant words, corrupt what the model retrieves, or prevent retrieval beyond a fixed window. Each intervention limits access to context in a different way. If one of these limits brings a model closer to human processing across tasks, we should see gains in both its predictions about reading and its representations of linguistic input.
 
 There is a practical obstacle to testing this prediction. Models designed to approximate human constraints are often small. Smaller models can predict reading times better than larger ones \citep{kuribayashi2021lower,ohschuler2023why}, while larger models often predict brain responses better \citep{caucheteux2022brains,antonello2023scaling}. A comparison between a small constrained model and a large standard one could therefore produce a convincing advantage on either outcome simply by changing which outcome we report.
 
-We separate two questions. First, across existing model families and our own models, how closely do the two evaluations agree before and after accounting for size? We score 113 models from 14 million to 66 billion parameters. Each dataset poses the same question. Given a pair of items, how much does a model improve prediction of their human response difference beyond lexical and other controls? The number of fitted model coefficients stays fixed at one, even as the hidden states grow wider.
+Figure~\ref{fig:overview} summarizes how we separate two questions. First, across existing model families and our own models, how closely do the two evaluations agree before and after accounting for size? We score 113 models from 14 million to 66 billion parameters. Each dataset poses the same question. Given a pair of items, how much does a model improve prediction of their human response difference beyond lexical and other controls? The number of fitted model coefficients stays fixed at one, even as the hidden states grow wider.
 
 Second, what changes when we alter attention within a training recipe? We train 198 networks, of which 180 enter matched comparisons. They let us vary the mechanism, the strength of the constraint and the size of the network. This design distinguishes a gain that generalizes across both evaluations from a change that reproduces the profile of a smaller model.
 
@@ -100,6 +119,16 @@ We look for positive estimates that pass the adjusted tests on both evaluations 
 \section{Results}
 \subsection{Size and Agreement Between Evaluations}
 
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pareto_ab.pdf}
+\caption{Pareto fronts for (A) median scores across all measures and datasets and (B) Natural Stories self-paced reading and Podcast electrocorticography. Higher scores indicate better fit. Circles mark models for which no other model scores at least as well on both axes and strictly better on one. Marker size encodes parameter count.}
+\label{fig:pareto}
+\end{figure*}
+
+Figure~\ref{fig:pareto}A shows which models a researcher might select when both outcomes matter. The 125M noisy Transformer has the highest reading median, while RWKV-4 models occupy the neural end of the front. The membership changes when we focus on two datasets (Figure~\ref{fig:pareto}B). BabyLM models lead on Natural Stories and Ministral models lead on Podcast. The scores remain negatively correlated ($\rho=-.81$, $n=113$). A place on either front describes the available choices in this sample and cannot establish an effect of architecture.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
@@ -151,40 +180,32 @@ A single dataset illustrates the risk of attributing a family difference to an a
 
 \begin{table*}[t]
 \centering
-\small
-\begin{tabular}{@{}lcccccc@{}}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccccccccc@{}}
 \toprule
-& \multicolumn{2}{c}{Reading} & \multicolumn{2}{c}{Neural} & \multicolumn{2}{c}{Perplexity ratio}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
-Mechanism & 27M & 125M & 27M & 125M & 27M & 125M \\
+ & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+ & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
+ & (20) & (9) & (12) & (12) & (10) & (10) & (4) & (4) & (1) & (1) \\
 \midrule
-ALiBi & $+.021$ & $+.013$ & $-.058$ & $+.016$ & 1.06 & 1.00 \\
-Forgetting gate & $+.008$ & $+.014$ & $-.006$ & $-.026$ & 0.98 & 0.97 \\
-Stick-breaking & $+.005$ & $+.003$ & $+.034$ & $+.034$ & 0.92 & 0.94 \\
-Noisy attention & $+.006$ & $+.047$ & $-.077$ & $-.347$ & 1.27 & 1.74 \\
-Hard window & $-.043$ & $-.035$ & $+.007$ & $-.027$ & 1.27 & 1.86 \\
+\csname @@input\endcsname matched_table.tex
 \bottomrule
 \end{tabular}
-\caption{Observed changes at the smallest and largest matched sizes on the Pile. We subtract the standard model's score within each size, seed and dataset, then average over settings, seeds and measures. Perplexity ratios use geometric means over the same settings, seeds and 20 reading measures on common text within each measure. Values above one mean worse next-word prediction. These descriptive contrasts show the endpoints of the size range. The regressions include 46M as well.}
-\label{tab:endpoints}
+\caption{Matched differences (SE below). The first five rows compare each mechanism with standard attention on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. NS SPR denotes Natural Stories self-paced reading. Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit.}
+\label{tab:matched}
 \end{table*}
 
-Table~\ref{tab:endpoints} shows the observed differences at the two ends of the training range. Tables~\ref{tab:matched} and~\ref{tab:dose} give regression estimates across all three sizes. A positive entry on both outcomes is possible. For instance, stick-breaking attention has positive mean differences at both endpoints. The question is how precisely we can distinguish such gains from variation across networks and datasets.
+Table~\ref{tab:matched} reports the regressions across all three sizes. Tables~\ref{tab:endpoints} and~\ref{tab:dose} give observed endpoint differences and additional fitted contrasts. A positive entry on both outcomes is possible. For instance, stick-breaking attention has positive mean differences at both endpoints. The question is how precisely we can distinguish such gains from variation across networks and datasets.
 
 \paragraph{Soft constraints.}
 Pooling the three soft mechanisms gives an estimated Pile advantage of $+.008$ on reading (95\% interval $[-.002,.018]$) and $+.019$ on neural data ($[-.034,.071]$). For scale, the fitted change from 27M to 125M for the same models is $-.044$ on reading and $+.27$ on neural data. The upper endpoint of the reading interval is less than half the magnitude of the fitted size difference. It still allows smaller gains of potential interest.
 
 ALiBi gives the largest individual reading estimate ($+.014$, Holm-adjusted $p=.174$). Stick-breaking gives the largest neural estimate ($+.041$, SE $.033$). None of the three improves both outcomes reliably. On BabyLM, where we can match soft mechanisms only at 27M and 46M, the observed mean reading differences range from $-.007$ to approximately zero. The corresponding neural differences range from $+.017$ to $+.057$.
 
-\begin{figure*}[t]
-\centering
-\input{matched_plot}
-\caption{Mean normalized scores by model size on the Pile. Circles with solid lines show standard attention, squares with dashed lines show noisy attention, and triangles with dotted lines show hard windows. Points average over three seeds, all settings of each mechanism and all measures of each kind. Lines connect observed means. The horizontal axis is logarithmic. The two vertical scales differ.}
-\label{fig:matched}
-\end{figure*}
 
 \paragraph{Noisy attention.}
-Figure~\ref{fig:matched} shows how the three sizes contribute to the average contrast. The estimated mean Pile differences are $+.019$ on reading ($[-.007,.045]$) and $-.163$ on neural responses ($[-.443,.117]$). In models with a size interaction, the estimated standard slopes per tenfold increase in parameters are $-.059$ for reading and $+.410$ for neural scores. Noise changes those slopes by $+.067$ ($[.042,.092]$) and $-.459$ ($[-.583,-.334]$), respectively. Both interactions survive correction ($p<.001$). Adding the coefficients gives fitted slopes near zero for the noisy models ($+.008$ and $-.049$). The observed differences at 46M are $+.004$ and $-.066$, much closer to the 27M differences than to those at 125M. With only three sizes, the linear interaction mainly summarizes the separation at the largest size.
+The estimated mean Pile differences are $+.019$ on reading ($[-.007,.045]$) and $-.163$ on neural responses ($[-.443,.117]$). In models with a size interaction, the estimated standard slopes per tenfold increase in parameters are $-.059$ for reading and $+.410$ for neural scores. Noise changes those slopes by $+.067$ ($[.042,.092]$) and $-.459$ ($[-.583,-.334]$), respectively. Both interactions survive correction ($p<.001$). Adding the coefficients gives fitted slopes near zero for the noisy models ($+.008$ and $-.049$). The observed differences at 46M are $+.004$ and $-.066$, much closer to the 27M differences than to those at 125M. With only three sizes, the linear interaction mainly summarizes the separation at the largest size.
 
 Increasing the penalty on precision accelerates learned decay at every size (Table~\ref{tab:theta}). Each step through the five penalty settings changes the reading score by $-.0014$ ($[-.0032,.0005]$) and the neural score by $-.018$ ($[-.024,-.011]$). Stronger degradation thus carries a measurable neural cost without a corresponding increase in the reading score.
 
@@ -199,6 +220,16 @@ The median score exceeds one on Pereira, Broderick and MEG-MASC. Dropping these 
 
 \subsection{Where Might Memory Limits Help?}
 \label{sec:results-where}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_where.pdf}
+\caption{Pareto fronts for three exploratory comparisons. (A) Natural Stories and Podcast pairs containing a word with high integration cost. (B) Median reading and Podcast scores for pairs containing a rare word. Each subset uses its own split-half normalization. (C) Overall reading median against mean percentile rank in the multiple-demand network across four datasets. Circles have the same meaning as in Figure~\ref{fig:pareto}.}
+\label{fig:where}
+\end{figure*}
+
+The negative association persists in all three comparisons in Figure~\ref{fig:where} ($\rho=-.79$, $-.76$ and $-.75$, respectively). These fronts compare benchmark models. To test individual mechanisms, we return to the matched networks in Table~\ref{tab:matched}.
+
 
 \paragraph{Syntactic integration.}
 Dependency Locality Theory predicts increased integration difficulty when a word completes a dependency across intervening material \citep{gibson2000dlt}. We refit the distance regression on pairs containing at least one high-cost word and separately on pairs of two low-cost words. We recompute the ceiling within each subset (Appendix~\ref{app:wordclass}). For noisy attention on the Pile the estimates are $+.102$ for high-cost pairs and $+.028$ for low-cost pairs. The former has adjusted $p=.054$ in the main subgroup fit. It is sensitive to specification ($p=.042$ at centered size with a size interaction). The two estimates have different denominators and overlapping sources of variability. They do not establish that noise selectively improves prediction at costly words.
@@ -374,20 +405,22 @@ Dataset & Models & Ceiling, language & Ceiling, MD & $\rho$ \\
 \clearpage
 \begin{table*}[p]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}lcccccccccc@{}}
+\small
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
- & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
- & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
- & (20) & (9) & (12) & (12) & (10) & (10) & (4) & (4) & (1) & (1) \\
+& \multicolumn{2}{c}{Reading} & \multicolumn{2}{c}{Neural} & \multicolumn{2}{c}{Perplexity ratio}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Mechanism & 27M & 125M & 27M & 125M & 27M & 125M \\
 \midrule
-\csname @@input\endcsname matched_table.tex
+ALiBi & $+.021$ & $+.013$ & $-.058$ & $+.016$ & 1.06 & 1.00 \\
+Forgetting gate & $+.008$ & $+.014$ & $-.006$ & $-.026$ & 0.98 & 0.97 \\
+Stick-breaking & $+.005$ & $+.003$ & $+.034$ & $+.034$ & 0.92 & 0.94 \\
+Noisy attention & $+.006$ & $+.047$ & $-.077$ & $-.347$ & 1.27 & 1.74 \\
+Hard window & $-.043$ & $-.035$ & $+.007$ & $-.027$ & 1.27 & 1.86 \\
 \bottomrule
 \end{tabular}
-\caption{Matched differences (SE below). The first five rows compare each mechanism with standard attention on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. NS SPR denotes Natural Stories self-paced reading. Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit.}
-\label{tab:matched}
+\caption{Observed changes at the smallest and largest matched sizes on the Pile. We subtract the standard model's score within each size, seed and dataset, then average over settings, seeds and measures. Perplexity ratios use geometric means over the same settings, seeds and 20 reading measures on common text within each measure. Values above one mean worse next-word prediction. These descriptive contrasts show the endpoints of the size range. The regressions include 46M as well.}
+\label{tab:endpoints}
 \end{table*}
 
 \begin{table*}[p]
