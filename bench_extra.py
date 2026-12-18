@@ -27,7 +27,8 @@ NAME = {"brown_spr": "Brown, SPR", "dundee_fp": "Dundee, first pass", "dundee_gp
 B["series"] = B.lineage + "|" + B.group
 SER = {"pythia": "Pythia", "opt": "OPT", "gpt2": "GPT-2", "gptneo": "GPT-Neo, GPT-J, GPT-NeoX", "llama32": "Llama 3.1 and 3.2", "mistral": "Ministral 3", "olmo2": "OLMo 2", "qwen3": "Qwen3",
        "mamba": "Mamba", "mamba2": "Mamba-2", "rwkv4": "RWKV-4", "bloom": "BLOOM", "attnc_vanilla": "Ours, standard", "attnc_alibi": "Ours, ALiBi",
-       "attnc_forgetting": "Ours, forgetting gate", "attnc_stickbreaking": "Ours, stick-breaking"}
+       "attnc_forgetting": "Ours, forgetting gate", "attnc_stickbreaking": "Ours, stick-breaking",
+       "attnc_noisy": "Ours, noisy attention", "attnc_ngram": "Ours, hard window"}
 def fmt_n(v): return f"{v / 1e9:.1f}B".replace(".0B", "B") if v >= 1e9 else f"{v / 1e6:.0f}M"
 rows = []
 for s, g in B.groupby("series"):
@@ -103,7 +104,7 @@ for a, ttl in (("reading", "Reading times"), ("brain", "Brain recordings")):
 (H / "type_table.tex").write_text("\n".join(L[:-1]) + "\n")
 
 # ------------------------------------------------------------------ 4. reliability
-O = pd.read_csv(ROOT / "reports/suite/report/own_report/own_bench.csv"); O = O[O.family == "attnc"].copy(); O["axis"] = O.modality.map({"behavioral": "reading", "neural": "brain"})
+O = pd.read_csv(ROOT / "reports/suite/report/own_report/own_bench_all.csv"); O = O[O.family == "attnc"].copy(); O["axis"] = O.modality.map({"behavioral": "reading", "neural": "brain"})
 sdu = O.groupby(["dataset", "config"]).score_norm.std().groupby("dataset").median(); ratio = (sdu / B.groupby("dataset").score_norm.std()).rename("ratio")
 print(pd.DataFrame({"axis": UN, "ratio": ratio}).groupby("axis").ratio.agg(["min", "median", "max"]).round(2).to_string()); print(ratio.sort_values().tail(4).round(2).to_dict())
 sdc = O.groupby(["config", "model_id", "axis"]).score_norm.median().unstack("axis").groupby("config").std().median()

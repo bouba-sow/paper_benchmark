@@ -148,7 +148,7 @@ def short(m):
     s = m.rstrip("/").split("/")[-1]
     if re.fullmatch(r"[a-z0-9]+:[a-z]+:\d+M", m):                       # our models (configuration set:type:size)
         st, t, z = m.split(":")
-        return {"vanilla": "Ours-Standard", "alibi": "Ours-ALiBi", "forget": "Ours-Forgetting", "stickbreaking": "Ours-StickBreaking"}[t] + "-" + z + ("-BabyLM" if st.startswith("b") else "")
+        return {"vanilla": "Ours-Standard", "alibi": "Ours-ALiBi", "forget": "Ours-Forgetting", "stickbreaking": "Ours-StickBreaking", "noisy": "Ours-Noisy", "ngram": "Ours-Window"}[t] + "-" + z + ("-BabyLM" if st.startswith("b") else "")
     for a, b in (("babylm-baseline-", "BabyLM-"), ("-deduped", ""), ("-hf", ""), ("-pile", ""), ("gpt-bert", "GPTBERT"), ("rwkv-4-", "RWKV4-"), ("_", "-")):
         s = s.replace(a, b)
     return s

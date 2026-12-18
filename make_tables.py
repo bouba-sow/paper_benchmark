@@ -111,31 +111,34 @@ for (vec, ctx), lab in ((("final word", "passage"), "Final word, passage context
     LF.append(f"{lab} & " + " & ".join(f"${q.gain_trained:+.3f}$ / ${q.gain_untrained:+.3f}$ & ${q.rho:+.2f}$" for q in c) + r" \\")
 (H / "linfolds_table.tex").write_text("\n".join(LF) + "\n")
 
-# ---------------- matched (user 2026-12-15): one column per outcome, one row per attention type and its interaction with BabyLM (fx_type fits),
-# plus the memory coefficient of the fx_cls fit (one indicator for the three mechanisms). Stars: Holm within each fit.
-w = pd.read_csv(S / "wrapup/coef_main.csv")
-COLS = []   # (fx_type frame, fx_cls frame, axis)
-for ax in ("reading", "brain"): COLS.append((w[w.level == "fx_type"], w[w.level == "fx_cls"], ax))
-for k in ("dlt", "freq"):
-    c = pd.read_csv(S / f"wrapup/bins/{k}/coef_bins.csv"); c = c[(c.outcome == "score") & (c.threshold == 250)]
-    for ax in ("easy-easy", "any-hard"): COLS.append((c[c.level == "fx_type"], c[c.level == "fx_cls"], ax))
-m = pd.read_csv(H / "data/md_rank_coef.csv")
-for ax in ("lang", "md"): COLS.append((m[m.level == "fx_type"], m[m.level == "fx_cls"], ax))
-tw2 = tw.copy(); tw2["term"] = tw2.term.replace({"memory": "Memory", "data": "Data", "memory:data": "Memory:Data", "log_params": "log_size"})
-for ax in ("Behavior", "Brain"): COLS.append((tw2[(tw2.fit == "matched_type") & (tw2.axis == ax)].replace({"data:babylm": "data:babylm"}), tw2[(tw2.fit == "matched") & (tw2.axis == ax)], ax))
-COLS = [(holm(ft[ft.axis == ax], "axis", "log_size"), holm(fc[fc.axis == ax], "axis", "log_size"), ax) for ft, fc, ax in COLS]
+# ---------------- matched (user 2026-12-15; five constraint types 2026-12-18): one column per outcome, one row per attention type and its
+# interaction with BabyLM (fx_type fits of matched_fits.R -> data/matched_coef.csv), the memory coefficient of the fit on the three soft
+# constraints (fx_cls), and the dose terms within noisy attention (lambda step) and the hard window (log2 receptive field).
+# Stars: Holm within each fit (p_holm of matched_fits.R).
+mc = pd.read_csv(H / "data/matched_coef.csv"); mc["ph"] = mc.p_holm.fillna(mc.p)
+COLS = [("main", "reading"), ("main", "brain"), ("dlt", "easy-easy"), ("dlt", "any-hard"), ("freq", "easy-easy"), ("freq", "any-hard"),
+        ("md", "lang"), ("md", "md"), ("one", "naturalstories_spr"), ("one", "podcast_ieeg")]
+def g2(an, ax, lv, term):
+    q = mc[(mc.analysis == an) & (mc.axis == ax) & (mc.level == lv) & (mc.term == term)]
+    assert len(q) <= 1; return q.iloc[0] if len(q) else None
 def c2(r):   # coefficient with stars on one line, SE below
     if r is None: return "--", ""
     return f"${num(r.beta)}{star(r.ph)}$", f"({f'{r.se:.3f}'.replace('0.', '.', 1)})"
-ROWS = [("ALiBi", "alibi"), ("Forgetting gate", "forgetting"), ("Stick-breaking", "stickbreaking"), ("BabyLM", "data:babylm"),
-        (None, "Interaction with BabyLM"), ("\\quad ALiBi", "alibi:data:babylm"), ("\\quad Forgetting gate", "forgetting:data:babylm"),
-        ("\\quad Stick-breaking", "stickbreaking:data:babylm"), ("$\\log_{10}$ params", "log_size")]
+def row(lab, lv, term, last=False):
+    cs = [c2(g2(an, ax, lv, term)) for an, ax in COLS]
+    return [f"{lab} & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + (r" \\" if last else r" \\[2pt]")]
 out = []
-for lab, t in ROWS:
-    if lab is None: out.append(rf"\multicolumn{{11}}{{@{{}}l}}{{\textit{{{t}}}}} \\"); continue
-    cs = [c2(get(ft, t)) for ft, fc, ax in COLS]
-    out += [f"{lab} & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + r" \\[2pt]"]
-cs = [c2(get(fc, "Memory")) for ft, fc, ax in COLS]
-out += [r"\midrule", "Memory$^{\\dagger}$ & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + r" \\"]
+for lab, t in (("ALiBi", "alibi"), ("Forgetting gate", "forgetting"), ("Stick-breaking", "stickbreaking"), ("BabyLM", "data:babylm")): out += row(lab, "fx_type", t)
+out.append(r"\multicolumn{11}{@{}l}{\textit{Interaction with BabyLM}} \\")
+for lab, t in ((r"\quad ALiBi", "alibi:data:babylm"), (r"\quad Forgetting gate", "forgetting:data:babylm"),
+               (r"\quad Stick-breaking", "stickbreaking:data:babylm")): out += row(lab, "fx_type", t)
+out += row(r"$\log_{10}$ params", "fx_type", "log_size")
+out += row(r"All three$^{\dagger}$", "fx_cls", "Memory", last=True)
+out.append(r"\midrule"); out.append(r"\multicolumn{11}{@{}l}{\textit{Noisy attention and its standard counterparts (36 models, 108 networks)}} \\")
+out += row("Noisy attention", "noisy", "Memory"); out += row(r"\quad $\times$ BabyLM", "noisy", "Memory:Data")
+out += row(r"\quad $\times$ size$^{\ddagger}$", "noisy_size", "Memory:ls_c"); out += row(r"\quad per $\lambda$ step$^{\S}$", "dose_noisy", "lam_c", last=True)
+out.append(r"\midrule"); out.append(r"\multicolumn{11}{@{}l}{\textit{Hard window and its standard counterparts (12 models, 36 networks)}} \\")
+out += row("Hard window", "ngram", "Memory"); out += row(r"\quad $\times$ size$^{\ddagger}$", "ngram_size", "Memory:ls_c")
+out += row(r"\quad per doubling$^{\S}$", "dose_ngram", "rf_c", last=True)
 (H / "matched_table.tex").write_text("\n".join(out) + "\n"); print("\n".join(out))
-for ft, fc, ax in COLS: print(ax, int(ft.n_models.iloc[0]) if "n_models" in ft else "", ft.n_measures.iloc[0] if "n_measures" in ft else "")
+print(mc[mc.level.isin(["fx_type", "noisy", "ngram"])].drop_duplicates(["analysis", "axis", "level"])[["analysis", "axis", "level", "n_models", "n_measures", "re"]].to_string())
