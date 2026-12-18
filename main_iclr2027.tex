@@ -187,7 +187,7 @@ A single dataset illustrates the risk of attributing a family difference to an a
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}lcccccccccc@{}}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccccc@{}}
 \toprule
  & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
@@ -196,8 +196,8 @@ A single dataset illustrates the risk of attributing a family difference to an a
 \midrule
 \csname @@input\endcsname matched_table.tex
 \bottomrule
-\end{tabular}
-\caption{Matched differences (SE below). The first five rows compare each mechanism with standard attention on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. NS SPR denotes Natural Stories self-paced reading. Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit.}
+\end{tabular}}
+\caption{Matched differences (SE below). The first five rows compare each mechanism with standard attention on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. NS SPR denotes Natural Stories self-paced reading. Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
 \label{tab:matched}
 \end{table*}
 

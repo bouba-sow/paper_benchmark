@@ -123,7 +123,8 @@ def g2(an, ax, lv, term):
     assert len(q) <= 1; return q.iloc[0] if len(q) else None
 def c2(r):   # coefficient with stars on one line, SE below
     if r is None: return "--", ""
-    return f"${num(r.beta)}{star(r.ph)}$", f"({f'{r.se:.3f}'.replace('0.', '.', 1)})"
+    v = num(r.beta); v = f"\\boldsymbol{{{v}}}" if r.ph < .05 else v          # significant after Holm: bold (user 2026-12-18)
+    return f"${v}{star(r.ph)}$", f"({f'{r.se:.3f}'.replace('0.', '.', 1)})"
 def row(lab, lv, term, last=False):
     cs = [c2(g2(an, ax, lv, term)) for an, ax in COLS]
     return [f"{lab} & " + " & ".join(a for a, _ in cs) + r" \\", " & " + " & ".join(b for _, b in cs) + (r" \\" if last else r" \\[2pt]")]
