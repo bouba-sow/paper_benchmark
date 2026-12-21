@@ -276,7 +276,7 @@ All 63 configurations are trained with seeds 1--3, and each soft mechanism on th
 
 \paragraph{Hard window.} Each token attends only to itself and the $N-1$ tokens that precede it. With $L$ layers, a prediction can depend on at most $L(N-1)+1$ tokens, the receptive field of the model. We choose $N$ so that the receptive field is 13, 25 or 49 tokens at every size: $N=7$, 13, 25 with two layers, $N=4$, 7, 13 with four, and $N=2$, 3, 5 with twelve. Hard-window models are trained on the Pile only.
 
-\paragraph{Networks in each comparison.} All 198 networks enter the comparisons of Section~\ref{sec:results-matched}. Each constraint is compared with the standard networks of the same sizes and corpora. The fourth seed exists only for the soft constraints on the Pile, and the 125M soft-constraint networks on BabyLM were trained with a different schedule from the standard network.
+\paragraph{Networks in each comparison.} All 198 networks enter the comparisons of Section~\ref{sec:results-matched}. Each constraint is compared with the standard networks of the same sizes and corpora.
 
 
 \section{Datasets}
