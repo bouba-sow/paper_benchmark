@@ -120,7 +120,16 @@ We compute the same gain with one half of the participants predicting the other 
 
 Across models, we report Spearman correlations. To compare groups of models at equal size, we fit linear mixed models to the scores of all models on all datasets, separately for reading and for neural data, with fixed effects for $M$, $D$, their interaction and $\log_{10}$ parameter count, and random intercepts for model and dataset.
 
-For our trained networks, we fit one regression for the three soft constraints, one for noisy attention and one for the hard window, each with the standard networks of the same sizes and corpora (Appendix~\ref{app:implementation}). The first two include the training corpus and its interaction with the constraint, so that their main effects are those on the Pile. For noisy attention and the hard window, we also test whether the effect changes with model size and with the strength of the constraint (penalty level or window length).
+For our trained networks, we fit one regression for the three soft constraints, one for noisy attention and one for the hard window, each with the standard networks of the same sizes and corpora. For the soft constraints, the normalized score $s_{nd}$ of network $n$ on dataset $d$ is modeled as
+\begin{equation}
+\begin{aligned}
+ s_{nd} ={}& \beta_0+\sum_{k}\beta_k C_{kn}+\beta_D D_n\\
+          & +\sum_{k}\beta_{kD}\, C_{kn} D_n+\beta_S \log_{10} P_n\\
+          & +u_d+u_{dk}+u_{g}+u_n+u_{dm}+\varepsilon_{nd},
+\end{aligned}
+\label{eq:matched}
+\end{equation}
+where $C_{kn}$ indicates that network $n$ has constraint $k$ (ALiBi, forgetting gate or stick-breaking), $D_n$ that it is trained on BabyLM, and $P_n$ is its number of parameters. Since the Pile is the reference, $\beta_k$ is the effect of constraint $k$ on the Pile and $\beta_{kD}$ is how this effect changes on BabyLM. These are the rows of Table~\ref{tab:matched}. The $u$ terms are random intercepts for the dataset, the dataset by constraint, the configuration $g$ of the network (constraint, strength, size and corpus), the network itself, and the dataset by matched set $m$ (corpus, size and seed), which links a constrained network to the standard network of the same seed. The regressions for noisy attention and the hard window have the same form with a single constraint, and without the BabyLM terms for the hard window. For these two constraints, we also test whether the effect changes with model size (a term $C_{n}\log_{10}P_n$) and with the strength of the constraint (penalty level or window length). Appendix~\ref{app:implementation} gives the details.
 
 A constraint makes a model more human-like if its effect is positive and significant on both kinds of data. Tests are two-sided, with Holm correction over the terms of each fit other than size, and we give 95\% confidence intervals.
 
@@ -243,7 +252,7 @@ On current evidence, memory constraints do not make language models more human-l
 We plan to release the benchmark code and derived scores in a version-controlled repository. Access to the original human data follows each source's terms.
 
 \paragraph{Generative assistance.}
-Generative AI tools (Anthropic Claude and OpenAI Codex) assisted with analysis code, with drafting and restructuring the manuscript, and with supplementary statistical checks on existing scores. The authors are responsible for all content.
+Generative AI tools (Anthropic Claude and OpenAI Codex) assisted with analysis code, with drafting and restructuring the manuscript, and with supplementary statistical checks on existing scores. The authors checked everything that was produced with this assistance and are responsible for all content.
 
 \clearpage
 \bibliography{iclr2027_conference,extra}
@@ -300,6 +309,12 @@ Counts below give participants followed by eligible items. Ranges reflect differ
 \paragraph{Feature extraction.} All model weights are frozen. We use single precision up to 3.3 billion parameters and bfloat16 above that size, and overlapping windows for texts that exceed the context length. Preprocessing, response folds and control features are the same for all models.
 
 \paragraph{Regressions.} The mixed models (Tables~\ref{tab:pooled} and \ref{tab:matched}) are fitted with \texttt{lme4} by restricted maximum likelihood (BOBYQA optimizer) with Satterthwaite $t$-tests (\texttt{lmerTest}). The robustness fits of Table~\ref{tab:robust} use the same software and settings. In several of them, and in the neural fit of Table~\ref{tab:pooled}, a random-effect variance is estimated at zero.
+
+\paragraph{Robustness of the comparison across models (Table~\ref{tab:robust}).}
+Each row of Table~\ref{tab:robust} changes one thing in the regression of Table~\ref{tab:pooled}. \emph{Random intercept for model family}: models of the same family (for example all Pythia models) share an intercept, so that a family with many models does not count as many independent observations. \emph{Random slope of size by dataset}: in Table~\ref{tab:pooled}, a tenfold increase in parameters changes the score by the same amount $\beta_S$ on every dataset. Here the regression estimates a different size effect for each dataset, as a random deviation from the average effect, because the association with size is much stronger on some datasets than on others (Table~\ref{tab:units}). \emph{Both}: the two changes together. \emph{Public models only}: without the models that we trained. \emph{Models with at most 420M parameters}: without the larger models. \emph{Without Pereira, Broderick, MEG-MASC}: without the three neural datasets on which the median normalized score is above one.
+
+\paragraph{Additional fits for the trained networks (Table~\ref{tab:dose}).}
+Table~\ref{tab:dose} gives five effects that are not in Table~\ref{tab:matched}, on the same ten outcomes. (1) \emph{Soft constraints, one indicator}: the three soft constraints are treated as a single constraint, which gives their average effect on the Pile. (2) \emph{Noisy attention $\times$ $\log_{10}$ params}: how much the change in score per tenfold increase in parameters differs between noisy and standard networks. A positive value on reading times and a negative value on neural data mean that noisy networks lose less on reading times and gain less on neural data than standard networks as they get larger. (3) \emph{Noisy attention, per step of $\lambda$}: among noisy networks only, the change in score from one penalty level to the next (five levels, from $\lambda=0$ to $\lambda=10^{-1}$). (4) \emph{Hard window $\times$ $\log_{10}$ params}: as (2), for the hard window. (5) \emph{Hard window, per doubling of the field}: among hard-window networks only, the change in score when the number of tokens that the model can use doubles (13, 25, 49).
 
 \paragraph{Matched regressions.}
 The soft comparison uses 81 networks in 24 configurations, noisy attention 108 in 36 and the hard window 36 in 12. Standard networks recur across these sets. We include random intercepts for dataset, dataset by mechanism, configuration, trained network and dataset by matched set (corpus, size and seed). For a single dataset we use configuration and matched set. We refit after dropping terms with variance at most $10^{-6}$ times residual variance, retaining the dataset intercept and keeping all terms in word-class fits. The grouped soft fit replaces the mechanism indicators with a single binary predictor. Size interactions use log size centered over the three sizes. Within-mechanism fits omit the dataset by mechanism term and code penalties in increasing order from 0 to 4, or use the base-two logarithm of the receptive field. We include size in both fits and corpus in the noise fit.
@@ -417,7 +432,7 @@ Mechanism & 27M & 125M & 27M & 125M \\
 \csname @@input\endcsname dose_table.tex
 \bottomrule
 \end{tabular}}
-\caption{Additional matched fits with outcomes and stars as in Table~\ref{tab:matched}. The first row pools soft mechanisms on the Pile. Interactions give changes in slopes relative to standard attention. Penalty and receptive-field slopes use constrained networks alone.}
+\caption{Additional effects in our trained networks (SE below), with columns, stars and bold as in Table~\ref{tab:matched}. Row 1: average effect of the three soft constraints on the Pile. Rows 2 and 4: difference between constrained and standard networks in the change of score per tenfold increase in parameters. Row 3: change in score per penalty level, among noisy networks. Row 5: change in score when the window doubles, among hard-window networks. Appendix~\ref{app:implementation} explains each row.}
 \label{tab:dose}
 \end{table*}
 
