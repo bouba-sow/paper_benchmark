@@ -14,7 +14,7 @@
 \maketitle
 
 \begin{abstract}
-Language models that best predict reading difficulty often differ from those that best predict neural responses. Can a limit on access to context improve both measures? We compare 113 language models on 20 English reading-time measures and nine neural datasets. We use surprisal for reading and hidden states for neural responses, testing how well each predicts differences between held-out items. Larger models score lower on 18 reading measures and higher on all nine neural datasets, and the correlation between the two summary scores falls from $-.67$ to $-.10$ after adjusting for model size. We then compare five attention mechanisms with standard Transformers matched for size, training corpus and seed. Three recency biases have no detectable effect on either outcome. Noise that degrades distant information removes both size trends, and shorter context windows reduce reading scores. No mechanism improves both outcomes. Memory constraints do not make these models more human-like, whereas model size moves the two evaluations in opposite directions.
+Language models predict both human reading times and neural responses to language, and it has been proposed that giving them human memory limits would make them more human-like. We test this proposal with a benchmark of 113 language models, 20 English reading-time measures and nine neural datasets, all scored with the same procedure. Model size has opposite associations with the two kinds of data: larger models are less similar to reading times on 18 of the 20 measures and more similar to neural responses on all nine datasets. We then compare five types of memory constraints with standard Transformers of the same size and training corpus. Three recency biases, which reduce attention to distant words, have no detectable effect. Noisy attention, in which the memory of a word becomes less precise as the word gets further away, makes the largest models more similar to reading times but less similar to neural responses. A hard context window lowers similarity to reading times as it gets shorter. No constraint increases similarity to both kinds of data, whether on all words, on words with a high memory load, or in a brain network associated with working memory. These conclusions also hold on two widely used datasets taken alone.
 \end{abstract}
 
 \section{Introduction}
@@ -41,22 +41,16 @@ Language models that best predict reading difficulty often differ from those tha
 \label{fig:overview}
 \end{figure*}
 
-Consider two words that are equally long and equally frequent. One is predictable from the preceding sentence and the other is surprising. A language model that assigns them very different probabilities may help explain why readers spend different amounts of time on them \citep{hale2001probabilistic,levy2008expectation,smithlevy2013effect}. A second question concerns the same words. How different are the patterns of neural activity they evoke? Here the usual predictor is the distance between contextual representations \citep{kriegeskorte2008rsa,schrimpf2021neural}. A change to attention can affect the two predictions differently, even when both depend on the same context.
+Language models are used as models of human language processing in two ways. The probability that a model assigns to a word predicts how long people take to read it \citep{hale2001probabilistic,levy2008expectation,smithlevy2013effect}, and the internal representations of a model predict the brain responses to the same words \citep{schrimpf2021neural,caucheteux2022brains}. A model that processes language as humans do should do well on both.
 
-This distinction matters for models of human memory. A reader may retain the gist of an earlier clause while losing access to its exact wording. Accounts of sentence processing formalize such limitations through retrieval difficulty or uncertainty about the past \citep{lewisvasishth2005activation,futrell2020lossy}. In a Transformer, one can penalize attention to distant words, corrupt what the model retrieves, or prevent retrieval beyond a fixed window. Each intervention limits access to context in a different way. If one of these limits brings a model closer to human processing across tasks, we should see gains in both its predictions about reading and its representations of linguistic input.
+Humans, however, have a limited memory. A reader keeps the gist of an earlier clause but loses its exact wording, and theories of sentence processing explain part of reading difficulty by this limit \citep{lewisvasishth2005activation,futrell2020lossy}. A Transformer has no such limit, since it can attend to every previous word. A natural idea is therefore to add a memory constraint to the model, such as attention that favors recent words, noise on distant words, or a short context window, in order to make it more human-like \citep{timkey2023limited,devarda2024locally,clark2025linear,xu2026memory}.
 
-There is a practical obstacle to testing this prediction. Models designed to approximate human constraints are often small. Smaller models can predict reading times better than larger ones \citep{kuribayashi2021lower,ohschuler2023why}, while larger models often predict brain responses better \citep{caucheteux2022brains,antonello2023scaling}. A comparison between a small constrained model and a large standard one could therefore produce a convincing advantage on either outcome simply by changing which outcome we report.
-
-Figure~\ref{fig:overview} summarizes how we separate two questions. First, across existing model families and our own models, how closely do the two evaluations agree before and after accounting for size? We score 113 models from 14 million to 66 billion parameters. Each dataset poses the same question. Given a pair of items, how much does a model improve prediction of their human response difference beyond lexical and other controls? The number of fitted model coefficients stays fixed at one, even as the hidden states grow wider.
-
-Second, what changes when we alter attention within a training recipe? We train 198 networks, of which 180 enter matched comparisons. They let us vary the mechanism, the strength of the constraint and the size of the network. This design distinguishes a gain that generalizes across both evaluations from a change that reproduces the profile of a smaller model.
-
-We find that size explains much of the disagreement in model rankings. Among matched models, the clearest changes arise when we degrade or remove distant information. At 125 million parameters, noisy attention improves the mean reading score on the Pile while lowering the neural score. Within windowed models, allowing more context improves the reading score. These results narrow the empirical question for theories of limited memory to which information a model loses and which aspect of comprehension that loss helps predict. Our contributions are:
+We test this idea in three steps (Figure~\ref{fig:overview}). First, we build a benchmark of 113 models, from 14 million to 66 billion parameters, 20 reading-time measures and nine neural datasets. Every dataset is scored in the same way: we test how well the differences between items in the model predict the differences between the same items in the human data. Second, we train 198 Transformers with five types of memory constraints, together with standard Transformers of the same sizes on the same corpora. Third, because a result obtained on 29 measures could depend on how they are combined, we repeat every analysis on two widely used datasets taken alone, the Natural Stories reading times and the Podcast electrocorticography recordings. Our contributions are:
 \begin{itemize}
 \setlength{\itemsep}{0pt}
-\item \textbf{A benchmark} of 113 models on 20 reading-time measures and nine neural datasets, scored with one held-out regression on pairwise differences, and a suite of 198 trained networks in which five memory constraints are paired with a standard Transformer of the same size, corpus, schedule and seed.
-\item \textbf{Size has opposite associations with the two evaluations.} Its correlation with the score is negative on 18 of 20 reading measures and positive on all nine neural datasets. The correlation between reading and neural scores ($-.67$) falls to $-.10$ after adjusting for size.
-\item \textbf{No constraint improves both evaluations.} Three recency biases have no detectable effect, noisy attention removes both size trends, and a hard window lowers reading scores as it shortens.
+\item \textbf{A benchmark} of 113 models on 20 reading-time measures and nine neural datasets, and a suite of 198 trained networks in which five memory constraints are compared with standard Transformers of the same size and corpus. Every result is checked on two standard datasets alone (Natural Stories and Podcast), to make sure that it is not an outcome of mixing many datasets.
+\item \textbf{Size has opposite associations with the two kinds of data.} Larger models are less similar to reading times on 18 of 20 measures and more similar to neural responses on all nine datasets. The same holds on Natural Stories and Podcast alone.
+\item \textbf{No constraint improves both.} Three recency biases have no detectable effect, noisy attention makes the largest models more similar to reading times but less similar to neural responses, and a hard window lowers similarity to reading times. No constraint helps either on words with a high memory load (syntactically costly words and rare words) or in the multiple-demand network of the brain.
 \end{itemize}
 
 \section{Related Work}
@@ -66,7 +60,7 @@ Surprisal predicts reading difficulty across languages and experimental paradigm
 
 Hidden states predict neural responses across recording modalities \citep{toneva2019interpreting,schrimpf2021neural,caucheteux2023evidence}, and representations of larger models tend to converge \citep{huh2024platonic}. Some correspondence emerges early in training \citep{alkhamissi-etal-2025-language} or even at initialization \citep{pasquiou2022neural}. Consequently, the fit of a trained model and the improvement over its untrained counterpart can follow different trajectories with size \citep{lin2025vectors}. We evaluate both quantities for a family with public initial checkpoints (Appendix~\ref{app:lin}).
 
-Within GPT-2, \citet{devarda2026behavioral} find that smaller models fit behavior better and larger ones fit neural responses better. We test how widely this pattern holds across families, how much agreement remains at comparable sizes, and whether a targeted change to attention can improve both outcomes. The model features and human measurements both change across evaluations, so any divergence characterizes the two procedures jointly. Surprisal from larger models, for instance, predicts fMRI responses more poorly \citep{linschuler2026surprisal}.
+Within GPT-2, \citet{devarda2026behavioral} find that smaller models fit behavior better and larger ones fit neural responses better. Surprisal from larger models also predicts fMRI responses more poorly \citep{linschuler2026surprisal}. We test how widely this pattern holds across model families and datasets, and whether a memory constraint can improve both outcomes.
 
 \paragraph{What a memory constraint changes.}
 Limiting the available context at inference changes the evidence a trained model can use \citep{kuribayashi2022context}. Training with a constraint also lets the model learn to use the evidence it retains \citep{timkey2023limited,devarda2024locally,clark2025linear,thamma2025humanlike,bu2026staticlinearattentionconstraints}. A recency bias still permits retrieval of a distant token. A hard window rules out a direct connection, but information may travel through intervening positions. Noise instead reduces the precision of the retrieved information \citep{xu2026memory}, in line with accounts in which limited memory resources are allocated rationally \citep{hahn2022resourcerational,xufutrell2026strategic,keshev2025working}. We train and evaluate under each constraint and vary the strength of the last two.
@@ -79,85 +73,64 @@ The BabyLM Challenge changes the learner's experience by restricting the trainin
 
 Appendix~\ref{app:datasets} gives participant and item counts for all datasets. We use self-paced reading times from Natural Stories \citep{futrell2021natural}, Brown \citep{smithlevy2013effect} and UCL \citep{frank2013reading}, and eye movements from Dundee \citep{kennedy2003dundee}, GECO \citep{cop2017geco}, Provo \citep{luke2018provo}, MECO \citep{siegelman2022meco}, OneStop \citep{berzak2025onestop} and ZuCo \citep{hollenstein2018zuco}. For eye-tracking corpora we score first-pass duration, go-past time and total reading time separately where available, 20 measures in all. A word enters the analysis if at least five readers contributed a valid reading time; the first word of every text is excluded because the models have no context for it.
 
-We use nine datasets. Three are continuous recordings of people listening to stories: electrocorticography \citep{zada2025podcast}, MEG \citep{gwilliams2022neural} and EEG \citep{broderick2018electrophysiological}. Four are fMRI datasets: responses to isolated sentences \citep{pereira2018toward,tuckute2024driving} and to audiobooks \citep{li2022lepetitprince,shain2020fmri}, restricted to the language network (Appendix~\ref{app:continuous} for the two audiobook datasets). Two are N400 datasets, with amplitudes on sentence-final words \citep{federmeier2007multiple,hubbard2019downstream}, as made available by \citet{szewczyk2022context}.
+We use nine neural datasets. Three are continuous recordings of people listening to stories: electrocorticography \citep{zada2025podcast}, MEG \citep{gwilliams2022neural} and EEG \citep{broderick2018electrophysiological}. Four are fMRI datasets: responses to isolated sentences \citep{pereira2018toward,tuckute2024driving} and to audiobooks \citep{li2022lepetitprince,shain2020fmri}, restricted to the language network (Appendix~\ref{app:continuous} for the two audiobook datasets). Two are N400 datasets, with amplitudes on sentence-final words \citep{federmeier2007multiple,hubbard2019downstream}, as made available by \citet{szewczyk2022context}. All datasets are in English.
 
-The 20 reading measures share texts and often readers. We treat them as separate outcomes and check whether giving each corpus equal weight changes the results. All nine reading corpora and all nine neural datasets concern English.
+\paragraph{Control on two datasets.}
+Our main scores combine 20 reading measures and nine neural datasets. To make sure that a result does not come from this combination, we repeat every analysis on one dataset of each kind, the Natural Stories self-paced reading times and the Podcast electrocorticography recordings. Both are standard datasets in this literature, and in both people read or listen to natural stories.
 
 \subsection{Models}
 
-Table~\ref{tab:models} lists the families. We include 80 public models and 33 entries from our training suite. A model receives the memory indicator $M$ if its attention explicitly favors recent tokens, forgets earlier tokens or excludes distant ones. This operational definition places recurrent and state-space models in the reference group \citep{peng2023rwkv,gu2024mamba,daogu2024transformers}. Their finite state also limits memory, so the comparison concerns specific attention mechanisms. The data indicator $D$ marks training on BabyLM. The four groups contain 62 reference models, 25 with $M$ alone, 14 with $D$ alone and 12 with both. All 12 in the last group come from our suite.
+Table~\ref{tab:models} lists the families. We include 80 public models and 33 models that we trained. A model is \emph{memory-constrained} ($M$) if its attention explicitly favors recent tokens, forgets earlier tokens or excludes distant ones; recurrent and state-space models \citep{peng2023rwkv,gu2024mamba,daogu2024transformers} are counted as standard. A model is \emph{data-constrained} ($D$) if it is trained on BabyLM. The four groups of Figure~\ref{fig:overview}B contain 62 standard models, 25 with $M$ alone, 14 with $D$ alone and 12 with both.
 
-\paragraph{Matched training.}
-We train Transformers at three sizes (27M, 46M and 125M parameters) on five billion tokens of the Pile or ten passes through BabyLM. Our reference uses rotary position embeddings (RoPE, \citealp{su2024roformer}). In the three \emph{soft} mechanisms, the attention mechanism itself encodes position, so they need no separate position embedding. ALiBi penalizes attention logits with distance \citep{press2021train}, a learned gate discounts earlier keys \citep{lin2025forgetting}, and stick-breaking attention allocates attention mass starting with recent tokens \citep{tan2025scaling}.
-
-Two other interventions retain RoPE. With \emph{noisy attention}, Gaussian noise degrades the contribution of a token as its distance increases. Each head learns a decay rate, and we vary the cost of precision over five penalty levels \citep{xu2026memory}. With a \emph{hard window}, we choose the window at each depth so that at most 13, 25 or 49 tokens can affect a prediction, counting all paths through the network. We train windowed models on the Pile only.
+\paragraph{Our trained networks.}
+We train Transformers at three sizes (27M, 46M and 125M parameters) on five billion tokens of the Pile or ten passes through BabyLM. The standard Transformer uses rotary position embeddings (RoPE, \citealp{su2024roformer}). We compare it with five types of memory constraints. Three are \emph{soft} constraints, which reduce attention to distant tokens without removing it: ALiBi penalizes attention with distance \citep{press2021train}, a learned gate discounts earlier tokens \citep{lin2025forgetting}, and stick-breaking attention gives attention to recent tokens first \citep{tan2025scaling}. In these three, the attention mechanism itself encodes position, so they need no separate position embedding. The two other constraints keep RoPE. With \emph{noisy attention}, Gaussian noise is added to what the model retrieves from a token, and the noise grows with the distance of the token \citep{xu2026memory}. The model learns how fast the noise grows, under a penalty on precise memory that we vary over five levels. With a \emph{hard window}, a prediction can depend on at most 13, 25 or 49 previous tokens. Hard-window models are trained on the Pile only.
 
 \paragraph{Counting models.}
-The 63 configurations yield 198 networks including seeds. In the broad comparison we average scores over seeds within a configuration, then over penalty levels or window lengths within each mechanism, size and corpus. This gives 18 entries on the Pile and 15 on BabyLM. In the matched comparison we retain individual networks. We match on size, training corpus, tokenizer, schedule and seed, which fixes the data order. We omit nine extra seeds without a matching reference and nine 125M BabyLM networks whose schedules differ from the reference. Appendix~\ref{app:suite} details these exclusions.
+The suite has 63 configurations (constraint, strength, size and corpus) and 198 networks including seeds. In the comparison across models, the seeds of a configuration count as one model, and so do the penalty levels of noisy attention and the window lengths of the hard window. This gives the 33 models above. The comparison of each constraint with the standard Transformer uses the 198 individual networks (Appendix~\ref{app:suite}).
 
 \subsection{Predicting Differences Between Items}
 
 \paragraph{Reading times.}
-For each word $i$, we sum the negative log probabilities of its subword tokens given the preceding context. For a pair $(i,j)$, the model distance is the absolute difference in these surprisals. The human distance is the absolute difference in mean reading times across readers. A model can predict the magnitude of this difference even if it reverses which word is slower. Our score therefore measures the structure of differences and leaves the direction of the surprisal effect unresolved.
+For each word $i$, we sum the negative log probabilities of its subword tokens given the preceding context (its surprisal). For a pair of words $(i,j)$, the model distance is the absolute difference between their surprisals, and the human distance is the absolute difference between their mean reading times.
 
 \paragraph{Neural responses.}
-We use correlation distance (one minus Pearson's $r$) between response patterns and between model representations \citep{kriegeskorte2008rsa,abnar2019blackbox}. We concatenate all hidden layers above the input embeddings after standardizing each feature across items \citep{timkey2021allbark}. This avoids selecting a layer on the evaluation data. We mean-pool subwords for each word and words for sentences or scan windows, except that we use the final token for Tuckute and the critical word for N400. The human patterns depend on the recording, with channels, time samples and participants combined as detailed in Appendices~\ref{app:implementation}--\ref{app:continuous}.
+We use correlation distance (one minus Pearson's $r$) between response patterns and between model representations \citep{kriegeskorte2008rsa,abnar2019blackbox}. The model representation of an item is the concatenation of all hidden layers above the input embeddings, each feature being standardized across items \citep{timkey2021allbark}, so that no layer is selected on the evaluation data. We average subwords within a word and words within a sentence or scan window, except that we use the final token for Tuckute and the critical word for N400. Appendices~\ref{app:implementation}--\ref{app:continuous} describe the human response patterns of each dataset.
 
 \paragraph{Held-out prediction.}
-We fit two least-squares regressions for each dataset. The full model predicts human distance $h_{ij}$ from control distances $c_{ij}$ and model distance $m_{ij}$,
+For each dataset, we predict the human distance $h_{ij}$ from the model distance $m_{ij}$ and control distances $c_{ij}$,
 \begin{equation}
  h_{ij}=\alpha+\boldsymbol{\gamma}^{\top} c_{ij}
-       +\beta m_{ij}+\varepsilon_{ij}.
+       +\beta m_{ij}+\varepsilon_{ij},
 \end{equation}
-The baseline omits $m_{ij}$. Controls include differences in length and frequency, with additional temporal, lexical or acoustic controls where relevant. One coefficient links a model to human distances regardless of its width. Width can still affect the geometry of the representations.
+and compare this regression with a baseline without $m_{ij}$. The controls are the differences in word length and frequency, and other lexical, temporal or acoustic differences where relevant (Appendix~\ref{app:rsa}). Every model enters with a single coefficient, whatever the width of its hidden states.
 
-Pairs that share an item are dependent. We assign items to five folds \citep{schutt2023statistical}. For each fold, we train on pairs with both items outside the fold, test on pairs with both items inside it and discard mixed pairs. For story-listening fMRI we group by run or story and use only cross-run or cross-story pairs. We estimate residual variance on training pairs and compute the mean gain in Gaussian log likelihood per test pair over the baseline. This is a predictive score. We make no inference from the nominal number of pairs. Context and feature standardization can span folds, so the test concerns held-out response items within a corpus.
+We fit both regressions on training items and evaluate them on held-out items, in five folds \citep{schutt2023statistical}: a pair is used for training if both its items are outside the fold and for testing if both are inside. For story-listening fMRI, folds are runs or stories and only pairs across runs or stories are used. The score of a model is the mean gain in Gaussian log likelihood per test pair of the full regression over the baseline.
 
 \paragraph{Normalization.}
-We repeat the prediction with one half of the participants predicting the other, swap directions and average over 15 random splits. Dividing the model gain by this split-half gain gives our normalized score. We call the denominator a ceiling for consistency with prior work, although a model evaluated against all participants can exceed it. Small denominators amplify differences. We report the median across 20 measures for reading and nine datasets for neural responses. Three Ministral models lack valid Le Petit Prince features and thus a complete neural median. We retain their other scores in dataset-level analyses.
-
-\subsection{Statistical Comparisons}
-
-We report Spearman correlations for model rankings. For the partial correlation we regress each outcome rank on parameter-count rank and correlate the residuals. To compare groups, we fit separate mixed models to reading and neural scores with fixed effects for $M$, $D$, $M D$ and $\log_{10}$ parameter count, and random intercepts for model and dataset. These fits use individual normalized scores. Their coefficients need not equal slopes for the medians.
-
-For matched networks we fit separate regressions for the soft mechanisms, noise and windows, each with its own standard controls. This allows different size slopes and variance components. The same controls recur across fits. The first two regressions include corpus and its interaction with mechanism, so main effects compare models trained on the Pile. We also fit size interactions and estimate trends within noisy and windowed models. Appendix~\ref{app:implementation} specifies the random effects.
-
-We look for positive estimates that pass the adjusted tests on both evaluations for the same mechanism. We report two-sided tests with Holm adjustment within each fit over mechanism, corpus and interaction terms, excluding the main size slope. We give pointwise 95\% $t$ intervals using Satterthwaite degrees of freedom. These intervals describe precision before multiplicity adjustment. We treat subgroup analyses as exploratory and draw no equivalence conclusions from a failure to reject.
-
-\section{Results}
-\subsection{Size and Agreement Between Evaluations}
-
+We compute the same gain with one half of the participants predicting the other half, averaged over 15 random splits. The \emph{normalized score} is the gain of the model divided by this split-half gain (the ceiling). We call \emph{behavioral similarity} the median normalized score over the 20 reading measures and \emph{brain similarity} the median over the nine neural datasets.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_pareto_ab.pdf}
-\caption{Pareto fronts for (A) median scores across all measures and datasets and (B) Natural Stories self-paced reading and Podcast electrocorticography. Higher scores indicate better fit. Circles mark models for which no other model scores at least as well on both axes and strictly better on one. Marker size encodes parameter count.}
+\caption{Pareto fronts for (A) median scores across all measures and datasets and (B) the two control datasets, Natural Stories self-paced reading and Podcast electrocorticography. Higher scores indicate better fit. Circles mark models for which no other model scores at least as well on both axes and strictly better on one. Marker size encodes parameter count.}
 \label{fig:pareto}
 \end{figure*}
 
-Figure~\ref{fig:pareto}A shows which models a researcher might select when both outcomes matter. The 125M noisy Transformer has the highest reading median, while RWKV-4 models occupy the neural end of the front. The membership changes when we focus on two datasets (Figure~\ref{fig:pareto}B). BabyLM models lead on Natural Stories and Ministral models lead on Podcast. The scores remain negatively correlated ($\rho=-.81$, $n=113$). A place on either front describes the available choices in this sample and cannot establish an effect of architecture.
+\subsection{Statistical Comparisons}
 
+Across models, we report Spearman correlations. To compare groups of models at equal size, we fit linear mixed models to the scores of all models on all datasets, separately for reading and for neural data, with fixed effects for $M$, $D$, their interaction and $\log_{10}$ parameter count, and random intercepts for model and dataset.
+
+For our trained networks, we fit one regression for the three soft constraints, one for noisy attention and one for the hard window, each with the standard networks of the same sizes and corpora (Appendix~\ref{app:implementation}). The first two include the training corpus and its interaction with the constraint, so that their main effects are those on the Pile. For noisy attention and the hard window, we also test whether the effect changes with model size and with the strength of the constraint (penalty level or window length).
+
+A constraint makes a model more human-like if its effect is positive and significant on both kinds of data. Tests are two-sided, with Holm correction over the terms of each fit other than size, and we give 95\% confidence intervals.
+
+\section{Results}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
 \caption{Behavioral similarity (left) and brain similarity (right) of each model against its number of parameters. The line is a least-squares fit over all models.}
 \label{fig:scaling}
 \end{figure*}
-
-Across the 110 models with complete scores, the reading and neural medians correlate at $\rho=-.67$. After adjusting for size, the partial rank correlation is $-.10$. Thus a model's standing on one evaluation tells us little about its standing on the other once we account for size.
-
-Figure~\ref{fig:scaling} shows the source of the negative association. Size correlates at $-.82$ with reading scores ($n=113$) and $+.79$ with neural scores ($n=110$). Within the reference group alone the correlations are $-.89$ and $+.41$. The neural association weakens considerably in this subset, but the two directions persist.
-
-\paragraph{Within families.}
-A size trend across families could arise if only the largest families use a particularly effective training recipe. We therefore compute the correlations separately for each public lineage with complete scores at three or more distinct parameter counts. Ten of twelve show both directions. The Forgetting Transformer lineage has a positive reading correlation ($+.20$), and OPT has a negative neural correlation ($-.29$). These are descriptive checks. Within a lineage, the number of sizes is small and the amount of training can still vary with size.
-
-Table~\ref{tab:units} shows how often this pattern holds. Size correlates negatively with 18 of 20 reading measures and positively with all nine neural datasets (each passes Holm correction within its modality at $.05$). The exceptions are informative. In ZuCo, normal reading follows the majority pattern ($-.80$), sentiment reading reverses it ($+.83$), and relation extraction shows little association ($+.10$). Because task and materials can change together, these comparisons motivate a controlled test of reading goals.
-
-\paragraph{Equal weight for each corpus.}
-Several corpora contribute three reading measures. To keep them from counting three times, we rank models within each measure, divide ranks by the number of models, average within corpus and then average across corpora. We likewise average percentile ranks across neural datasets. These scores also remove differences in scale induced by the denominators. Size correlations are $-.92$ and $+.86$, respectively. The direction of the association survives both changes to aggregation.
-
-\subsection{What Can We Learn Across Families?}
-\label{sec:results-pooled}
 
 \begin{table*}[t]
 \centering
@@ -169,19 +142,25 @@ Several corpora contribute three reading measures. To keep them from counting th
 \csname @@input\endcsname pooled_table.tex
 \bottomrule
 \end{tabular}
-\caption{Normalized score differences (SE) across models. $M$ compares memory mechanisms outside BabyLM, $D$ compares BabyLM with other training among models without $M$, and $M D$ is the interaction. The last column gives the change per tenfold increase in parameters. The bottom rows use ordinary least squares. Stars use Holm adjustment within each row for the first three effects and unadjusted tests for size ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}
+\caption{Normalized score differences (SE) across models. $M$ compares memory mechanisms outside BabyLM, $D$ compares BabyLM with other training among models without $M$, and $M D$ is the interaction. The last column gives the change per tenfold increase in parameters. The bottom rows repeat the comparison on the two control datasets (ordinary least squares). Stars use Holm adjustment within each row for the first three effects and unadjusted tests for size ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}
 \label{tab:pooled}
 \end{table*}
 
+\subsection{Model Size Has Opposite Associations with Reading and Neural Data}
+\label{sec:results-scale}
 
-Among models trained outside BabyLM, the estimated reading advantage of a memory constraint at fixed size is $+.028$ (SE $.009$, Table~\ref{tab:pooled}). The corresponding neural estimate is negative and less precise ($-.083$, SE $.052$). The reading estimate falls to $+.017$ (SE $.012$) when we allow a family intercept and a different size slope in each dataset. Restricting the analysis to public models yields $+.020$ (SE $.012$). Table~\ref{tab:robust} gives all specifications. Several fits, including the base neural fit, have singular random effects. We treat these comparisons as descriptive evidence about the sample.
+Figure~\ref{fig:pareto}A places each model by its behavioral and brain similarity. No model is best on both. The models that are not outperformed on both axes range from our 125M noisy Transformer, which has the highest behavioral similarity, to the RWKV-4 models, which have the highest brain similarity. Across models, the two similarities are negatively correlated ($\rho=-.67$). The same holds on the two control datasets ($\rho=-.81$, Figure~\ref{fig:pareto}B).
 
-The association with BabyLM training is larger. Among models without the memory indicator, BabyLM models score $+.073$ higher on reading and $-.184$ lower on neural responses. The reading interaction of $-.050$ implies a memory contrast of $+.028-.050=-.022$ within BabyLM. The limited overlap of the four groups makes a causal interpretation precarious. All models combining both constraints share our training pipeline, and a BabyLM comparison changes corpus composition, repetition and training volume together.
+Figure~\ref{fig:scaling} shows that this is an effect of model size. The number of parameters correlates at $-.82$ with behavioral similarity and at $+.79$ with brain similarity ($-.89$ and $+.41$ among standard models alone).
 
-A single dataset illustrates the risk of attributing a family difference to an attention mechanism. On Podcast, the across-model memory estimate is $-.156$. In the matched Pile comparison, pooling the three soft mechanisms gives $+.044$ (adjusted $p=.016$). The two comparisons differ in both the mix of mechanisms and the training conditions. Matching lets us specify which intervention the estimate describes.
+The association with size is present in individual datasets (Table~\ref{tab:units}). It is negative and significant for 18 of the 20 reading measures and positive and significant for all nine neural datasets. The two exceptions are the two ZuCo conditions in which participants read for a task (sentiment judgment, $+.83$; relation extraction, $+.10$). In particular, the association holds on the two control datasets taken alone ($-.90$ for Natural Stories and $+.86$ for Podcast).
 
-\subsection{Matched Changes to Attention}
-\label{sec:results-matched}
+\subsection{What Can We Learn Across Types of Models?}
+\label{sec:results-pooled}
+
+Table~\ref{tab:pooled} compares the four groups of models at equal size. Among models not trained on BabyLM, memory-constrained models score $+.028$ (SE $.009$) higher than standard models on reading times, and do not differ from them on neural data ($-.083$, SE $.052$). The advantage on reading times is small. It equals the difference expected between two standard models whose sizes differ by a factor of 2.3, in a benchmark where sizes span a factor of more than 1{,}000. It is also not robust: it is no longer significant when model families are taken into account ($+.024$, SE $.014$) or when only public models are used ($+.020$, SE $.012$, Table~\ref{tab:robust}).
+
+Models trained on BabyLM score $+.073$ higher on reading times and $-.184$ lower on neural data than other models of the same size. Among them, a memory constraint brings no advantage ($+.028-.050=-.022$ on reading times).
 
 \begin{table*}[t]
 \centering
@@ -197,25 +176,27 @@ A single dataset illustrates the risk of attributing a family difference to an a
 \csname @@input\endcsname matched_table.tex
 \bottomrule
 \end{tabular}}
-\caption{Matched differences (SE below). The first five rows compare each mechanism with standard attention on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. NS SPR denotes Natural Stories self-paced reading. Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
+\caption{Effect of each memory constraint in our trained networks (SE below). The first five rows give the difference from standard Transformers of the same size, trained on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. The last two columns are the two control datasets (NS SPR: Natural Stories self-paced reading). Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
 \label{tab:matched}
 \end{table*}
 
-Table~\ref{tab:matched} reports the regressions across all three sizes. Tables~\ref{tab:endpoints} and~\ref{tab:dose} give observed endpoint differences and additional fitted contrasts. A positive entry on both outcomes is possible. For instance, stick-breaking attention has positive mean differences at both endpoints. The question is how precisely we can distinguish such gains from variation across networks and datasets.
+\paragraph{Control on two datasets.}
+The bottom rows of Table~\ref{tab:pooled} repeat the comparison on Natural Stories and Podcast alone. The pattern is the same. Per tenfold increase in parameters, the score changes by $-.011$ on Natural Stories and by $+.257$ on Podcast. Memory-constrained models score slightly higher on Natural Stories ($+.004$) and lower on Podcast ($-.156$), and BabyLM models higher on Natural Stories ($+.012$) and lower on Podcast ($-.222$). The results above are therefore not an outcome of combining many datasets.
+
+In this comparison, constrained and standard models differ in many respects other than their attention, such as their architecture, training data and training recipe. We now turn to networks in which only the constraint differs.
+
+\subsection{Five Memory Constraints Against the Standard Transformer}
+\label{sec:results-matched}
+
+Table~\ref{tab:matched} gives the effect of each constraint, that is, the difference in score between the constrained networks and the standard networks of the same size trained on the same corpus. A positive value means that the constraint makes the model more similar to the human data.
 
 \paragraph{Soft constraints.}
-Pooling the three soft mechanisms gives an estimated Pile advantage of $+.008$ on reading (95\% interval $[-.002,.018]$) and $+.019$ on neural data ($[-.034,.071]$). For scale, the fitted change from 27M to 125M for the same models is $-.044$ on reading and $+.27$ on neural data. The upper endpoint of the reading interval is less than half the magnitude of the fitted size difference. It still allows smaller gains of potential interest.
-
-ALiBi gives the largest individual reading estimate ($+.014$, Holm-adjusted $p=.174$). Stick-breaking gives the largest neural estimate ($+.041$, SE $.033$). None of the three improves both outcomes reliably. On BabyLM, where we can match soft mechanisms only at 27M and 46M, the observed mean reading differences range from $-.007$ to approximately zero. The corresponding neural differences range from $+.017$ to $+.057$.
-
+The three soft constraints have no detectable effect. Taken together, they change the score by $+.008$ on reading times (95\% CI $[-.002, .018]$) and by $+.018$ on neural data ($[-.042, .079]$). For comparison, the difference between the 125M and the 27M models is $-.047$ on reading times and $+.27$ on neural data. No individual constraint has a significant effect on either kind of data, on the Pile or on BabyLM.
 
 \paragraph{Noisy attention.}
-The estimated mean Pile differences are $+.019$ on reading ($[-.007,.045]$) and $-.163$ on neural responses ($[-.443,.117]$). In models with a size interaction, the estimated standard slopes per tenfold increase in parameters are $-.059$ for reading and $+.410$ for neural scores. Noise changes those slopes by $+.067$ ($[.042,.092]$) and $-.459$ ($[-.583,-.334]$), respectively. Both interactions survive correction ($p<.001$). Adding the coefficients gives fitted slopes near zero for the noisy models ($+.008$ and $-.049$). The observed differences at 46M are $+.004$ and $-.066$, much closer to the 27M differences than to those at 125M. With only three sizes, the linear interaction mainly summarizes the separation at the largest size.
+Averaged over the three sizes, the effect of noisy attention is not significant ($+.019$ on reading times, $[-.007, .045]$; $-.163$ on neural data, $[-.443, .117]$). The effect is found in the largest models. At 27M and 46M, noisy and standard models are close. At 125M, noisy models are $+.047$ higher on reading times and $-.347$ lower on neural data (Table~\ref{tab:endpoints}), and this change of the effect with size is significant on both kinds of data (both $p<.001$, Table~\ref{tab:dose}). Noisy attention thus does not improve both: where it helps on reading times, it hurts on neural data.
 
-Increasing the penalty on precision accelerates learned decay at every size (Table~\ref{tab:theta}). Each step through the five penalty settings changes the reading score by $-.0014$ ($[-.0032,.0005]$) and the neural score by $-.018$ ($[-.024,-.011]$). Stronger degradation thus carries a measurable neural cost without a corresponding increase in the reading score.
-
-\paragraph{Hard windows.}
-Relative to standard attention the mean reading difference is $-.041$ ($[-.084,.001]$, $p=.058$). The neural difference is $+.006$ ($[-.078,.090]$). A more precise comparison is available within the windowed models. Doubling the receptive field increases the reading score by $+.017$ ($[.011,.022]$, $p<.001$). The fitted change from 13 to 49 tokens is about $+.032$. This contrast tests the effect of extending a short context within an architecture trained to use it.
+A stronger constraint does not help either. Raising the penalty makes the noise grow faster with distance (Table~\ref{tab:theta}). Each of the five penalty levels changes the score by $-.001$ on reading times (not significant) and by $-.018$ on neural data ($p<.001$).
 
 \begin{figure*}[t]
 \centering
@@ -224,41 +205,42 @@ Relative to standard attention the mean reading difference is $-.041$ ($[-.084,.
 \label{fig:where}
 \end{figure*}
 
-\paragraph{Is a poorer language model a better model of reading?}
-At 125M the noisy and windowed models have respectively 1.74 and 1.86 times the perplexity of their standard controls on the reading texts. Yet their reading scores move in opposite directions ($+.047$ and $-.035$). At 27M, both perplexity ratios round to 1.27 and the reading contrasts again differ in sign. Perplexity measures average predictive loss, whereas our reading evaluation depends on how that loss varies across words. The average cost of restricting context alone provides an incomplete account of the reading results.
+\paragraph{Hard window.}
+A hard window does not change the score on neural data ($+.006$, $[-.078, .090]$) and tends to lower it on reading times ($-.041$, $[-.084, .001]$, $p=.058$). The shorter the window, the lower the score on reading times: each halving of the number of tokens that the model can use lowers it by $.017$ ($[.011, .022]$, $p<.001$).
 
-\paragraph{Sensitivity to neural normalization.}
-The median score exceeds one on Pereira, Broderick and MEG-MASC. Dropping these three datasets reduces the observed Pile difference for noise from $-.163$ to $-.028$ and for stick-breaking from $+.041$ to $+.009$. The window estimate changes sign from $+.006$ to $-.010$. The direction of the noise contrast is more stable than its magnitude. Eight of nine neural datasets favor standard attention over noise, with Tuckute the exception. Seven of nine reading corpora favor noise after averaging the measures within each corpus. Absolute neural effects are sensitive to which datasets enter the mean. This sensitivity motivates keeping the rank analyses and the scores of individual datasets alongside the regressions.
+\paragraph{The quality of the language model does not explain these effects.}
+At 125M, noisy attention and the hard window both degrade next-word prediction to a similar extent, with 1.74 and 1.86 times the perplexity of the standard model (Table~\ref{tab:endpoints}). Yet the score on reading times rises with the first ($+.047$) and falls with the second ($-.035$).
 
-\subsection{Where Might Memory Limits Help?}
+\paragraph{Control on two datasets.}
+The last two columns of Table~\ref{tab:matched} give the same effects on Natural Stories and Podcast alone. On Natural Stories, no constraint has a significant effect. On Podcast, the soft constraints taken together have a small positive effect ($+.043$, $p=.015$, Table~\ref{tab:dose}), whereas noisy attention and the hard window have negative effects ($-.129$ and $-.050$). No constraint improves both datasets.
+
+\subsection{No Advantage Where Memory Load Is High}
 \label{sec:results-where}
 
-The negative association persists in all three comparisons in Figure~\ref{fig:where} ($\rho=-.79$, $-.76$ and $-.75$, respectively). These fronts compare benchmark models. To test individual mechanisms, we return to the matched networks in Table~\ref{tab:matched}.
+A memory constraint could help only where human memory is under load. We test three such cases. Across the models of the benchmark, behavioral and brain similarity remain negatively correlated in all three (Figure~\ref{fig:where}; $\rho=-.79$, $-.76$ and $-.75$). The effect of each constraint is given in Table~\ref{tab:matched}.
 
+\paragraph{Syntactic load.}
+In Dependency Locality Theory, a word is costly when it completes a dependency with a distant word \citep{gibson2000dlt}. We score separately the pairs that contain at least one costly word and the pairs of two words without cost (Appendix~\ref{app:wordclass}). No constraint has a significant effect on the pairs with a costly word. The largest estimate is that of noisy attention ($+.102$, $p=.054$ after correction).
 
-\paragraph{Syntactic integration.}
-Dependency Locality Theory predicts increased integration difficulty when a word completes a dependency across intervening material \citep{gibson2000dlt}. We refit the distance regression on pairs containing at least one high-cost word and separately on pairs of two low-cost words. We recompute the ceiling within each subset (Appendix~\ref{app:wordclass}). For noisy attention on the Pile the estimates are $+.102$ for high-cost pairs and $+.028$ for low-cost pairs. The former has adjusted $p=.054$ in the main subgroup fit. It is sensitive to specification ($p=.042$ at centered size with a size interaction). The two estimates have different denominators and overlapping sources of variability. They do not establish that noise selectively improves prediction at costly words.
-
-\paragraph{Frequency.}
-Rare words provide a check on a different account involving training exposure \citep{ohschuler2023why}. On pairs containing a rare word the window estimate is $-.113$ (adjusted $p=.013$), compared with $-.001$ for two frequent words. The noisy-attention estimate on rare pairs is $+.045$ on the Pile and shifts by $-.106$ on BabyLM (interaction $p<.001$). Any reading advantage of degraded memory on rare words appears sensitive to the training corpus.
+\paragraph{Rare words.}
+Large models are thought to predict rare words too well to match human reading times \citep{ohschuler2023why}, and a memory constraint could limit this. No constraint improves the score on pairs that contain a rare word. The hard window lowers it ($-.113$, $p=.013$). The estimate for noisy attention is positive but not significant on the Pile ($+.045$), and significantly lower on BabyLM (interaction $-.106$, $p<.001$).
 
 \paragraph{Multiple-demand network.}
-Domain-general working memory recruits a multiple-demand (MD) network \citep{duncan2010multiple,fedorenko2013broad}. In four datasets we can compare disjoint MD and language regions. We use within-dataset percentile ranks because split-half gains are low for MD. The two networks rank benchmark models similarly ($\rho=.96$ to $.99$, Table~\ref{tab:md}). Among matched Pile models, noisy attention lowers rank by about 33 percentile points for MD and 29 for language. Thus even a network selected for its role in demanding tasks gives little indication of a specific advantage. Passive comprehension may engage it differently from a task that explicitly taxes working memory.
+The multiple-demand (MD) network of the brain is recruited by working memory and other demanding tasks \citep{duncan2010multiple,fedorenko2013broad}. In four datasets, we can score the MD network separately from the language network. Since split-half gains are low in the MD network, we use the rank of each network among our trained networks. The two brain networks rank models almost identically ($\rho=.96$ to $.99$, Table~\ref{tab:md}), and no constraint improves the rank in the MD network. Noisy attention lowers it by 33 percentile points, as it does in the language network (29 points).
 
 \section{Discussion}
 
-\paragraph{What does agreement require?}
-A negative correlation across models might suggest that improving a model of reading entails making it a worse model of neural responses. The partial correlation gives little support for that inference. Much of the negative association reflects where models fall along the size range. Matching on size reveals changes in several directions, including small positive changes on both axes. Reporting the two outcomes separately preserves information that a single average would discard.
+\paragraph{Summary.}
+Model size has opposite associations with the two kinds of human data: larger models are less similar to reading times and more similar to neural responses, in almost all datasets. None of the five memory constraints that we tested changes this picture. No constraint makes a model more similar to both reading times and neural responses, whether on all words, on words with a high memory load, or in the multiple-demand network. These conclusions hold on Natural Stories and Podcast taken alone, so they do not depend on how we combine datasets.
 
-The distinction also matters for theories of memory. A noisy model can retain uncertain evidence about a distant word. A short window excludes that evidence once it lies outside the receptive field. Both interventions impair next-word prediction, but only noise attenuates the observed size trends so strongly. One explanation is that a larger standard model exploits distinctions in context that the noisy model cannot reliably retain. Another is that noise makes optimization harder at greater depth. Our largest models are also the deepest. Varying depth at fixed parameter count and contrasting noise during training with noise introduced only at evaluation would separate these accounts.
+\paragraph{What the constraints change.}
+The two strong constraints do change the models, in different ways. A hard window removes distant words, and the model becomes less similar to reading times as the window shortens. Noisy attention keeps distant words but makes them imprecise, and in our largest models it raises similarity to reading times and lowers similarity to neural responses. One explanation is that a large standard model uses fine distinctions in distant context that a noisy model cannot retain. Another is that noise makes training harder in deeper networks, since our largest models are also the deepest. Varying depth at a fixed number of parameters would separate the two explanations.
 
-\paragraph{Scope and limitations.}
-Our strongest comparison holds training conditions fixed, but it extends only to 125M parameters, two corpora and English. We cannot infer how a larger model would adapt to the same constraints. Family dependence, shared stimuli and multiple exploratory comparisons limit the interpretation of individual $p$ values. Adjustments are local to each fit. Several subgroup fits have variance estimates on the boundary.
-
-Reading and neural evaluations use different features and often different materials. The results cannot locate the source of their divergence in the participants, the model readout or the stimuli. A direct test would record reading and neural responses to the same passages and score surprisal and hidden states against each response type. A signed reading-time regression would further test whether a model that recovers differences in reading difficulty predicts their direction.
+\paragraph{Limitations.}
+Our trained networks have at most 125M parameters and are trained on two corpora, and all datasets are in English. We cannot tell how a larger model would adapt to the same constraints. Reading times are predicted from surprisal and neural responses from hidden states, often on different texts, so the opposite associations with size may come from the model feature as well as from the human measure. Recording reading times and neural responses on the same texts would separate the two. The analyses of memory load are exploratory.
 
 \paragraph{Conclusion.}
-Across a wide size range, selecting a model for its reading score tends to select against its neural score. That association largely disappears after accounting for size. In matched training, restricting context changes what models predict about readers in ways that depend on how the restriction works. None of the five mechanisms improves both evaluations. On this evidence, memory constraints do not make language models more human-like. What moves a model on both evaluations is its size, and it moves them in opposite directions.
+On current evidence, memory constraints do not make language models more human-like. What changes the similarity of a model to human data is its size, and it changes similarity to reading times and to neural responses in opposite directions.
 
 \paragraph{Data and software.}
 We plan to release the benchmark code and derived scores in a version-controlled repository. Access to the original human data follows each source's terms.
@@ -297,7 +279,7 @@ All 63 configurations are trained with seeds 1--3, and each soft mechanism on th
 
 \paragraph{Hard window.} Each token attends only to itself and the $N-1$ tokens that precede it. With $L$ layers, a prediction can depend on at most $L(N-1)+1$ tokens, the receptive field of the model. We choose $N$ so that the receptive field is 13, 25 or 49 tokens at every size: $N=7$, 13, 25 with two layers, $N=4$, 7, 13 with four, and $N=2$, 3, 5 with twelve. Hard-window models are trained on the Pile only.
 
-\paragraph{Matched cells.} The matched comparison uses seeds 1--3 at all Pile sizes and at 27M and 46M on BabyLM. At 125M on BabyLM it includes only standard and noisy attention, because the soft mechanisms were trained with a different schedule. This leaves 60 configurations and 180 networks.
+\paragraph{Networks in each comparison.} All 198 networks enter the comparisons of Section~\ref{sec:results-matched}. Each constraint is compared with the standard networks of the same sizes and corpora. The fourth seed exists only for the soft constraints on the Pile, and the 125M soft-constraint networks on BabyLM were trained with a different schedule from the standard network.
 
 
 \section{Datasets}
@@ -320,13 +302,13 @@ Counts below give participants followed by eligible items. Ranges reflect differ
 
 \paragraph{Feature extraction.} All model weights are frozen. We use single precision up to 3.3 billion parameters and bfloat16 above that size, and overlapping windows for texts that exceed the context length. Preprocessing, response folds and control features are the same for all models.
 
-\paragraph{Regressions.} The mixed models (Tables~\ref{tab:pooled} and \ref{tab:matched}) are fitted with \texttt{lme4} by restricted maximum likelihood (BOBYQA optimizer) with Satterthwaite $t$-tests (\texttt{lmerTest}). The robustness fits of Table~\ref{tab:robust} use the same software and settings.
+\paragraph{Regressions.} The mixed models (Tables~\ref{tab:pooled} and \ref{tab:matched}) are fitted with \texttt{lme4} by restricted maximum likelihood (BOBYQA optimizer) with Satterthwaite $t$-tests (\texttt{lmerTest}). The robustness fits of Table~\ref{tab:robust} use the same software and settings. In several of them, and in the neural fit of Table~\ref{tab:pooled}, a random-effect variance is estimated at zero.
 
 \paragraph{Perplexity.}
 For each reading measure we take the words with finite surprisals in all models of the source table and exponentiate the mean word surprisal in nats. Models are thus compared on common words, before the reading-time inclusion filter is applied. For Table~\ref{tab:endpoints}, we subtract the log perplexity of the matched standard network, average the differences over settings, measures and seeds, and exponentiate.
 
 \paragraph{Matched regressions.}
-The soft comparison uses 60 networks in 20 configurations, noise uses 108 in 36 and windows use 36 in 12. Standard networks recur across these sets. We include random intercepts for dataset, dataset by mechanism, configuration, trained network and dataset by matched set (corpus, size and seed). For a single dataset we use configuration and matched set. We refit after dropping terms with variance at most $10^{-6}$ times residual variance, retaining the dataset intercept and keeping all terms in word-class fits. The grouped soft fit replaces the mechanism indicators with a single binary predictor. Size interactions use log size centered over the three sizes. Within-mechanism fits omit the dataset by mechanism term and code penalties in increasing order from 0 to 4, or use the base-two logarithm of the receptive field. We include size in both fits and corpus in the noise fit.
+The soft comparison uses 81 networks in 24 configurations, noisy attention 108 in 36 and the hard window 36 in 12. Standard networks recur across these sets. We include random intercepts for dataset, dataset by mechanism, configuration, trained network and dataset by matched set (corpus, size and seed). For a single dataset we use configuration and matched set. We refit after dropping terms with variance at most $10^{-6}$ times residual variance, retaining the dataset intercept and keeping all terms in word-class fits. The grouped soft fit replaces the mechanism indicators with a single binary predictor. Size interactions use log size centered over the three sizes. Within-mechanism fits omit the dataset by mechanism term and code penalties in increasing order from 0 to 4, or use the base-two logarithm of the receptive field. We include size in both fits and corpus in the noise fit.
 
 \section{Representational Evaluation: Details}
 \label{app:rsa}
@@ -363,7 +345,7 @@ The MD analyses of Section~\ref{sec:results-where} use the four neural datasets 
 
 
 \paragraph{Ranking.}
-Within each dataset and region set, we rank the 180 matched networks by raw score and express ranks as fractions of the sample size. The cross-network Spearman correlations are computed separately among the benchmark models with both scores.
+Within each dataset and region set, we rank the 198 trained networks by raw score and express ranks as fractions of the sample size. The cross-network Spearman correlations are computed separately among the benchmark models with both scores.
 
 \section{Word Classes}
 \label{app:wordclass}

@@ -17,7 +17,7 @@ v <- aggregate(percentile ~ model_id + modality + n_params,u,mean)
 print(by(subset(v,modality=="behavioral" | model_id %in% x$model_id),~modality,
          function(z) cor(z$n_params,z$percentile,method="spearman")))
 m <- read.csv("data/matched_input.csv")
-stopifnot(nrow(m)==180*29, all(table(m$key,m$dataset)==1))
+stopifnot(nrow(m)==198*29, all(table(m$key,m$dataset)==1))
 # Match before averaging. Balance penalty/window settings and seeds.
 a <- aggregate(score ~ dataset + axis + corpus + size + seed + ptype,m,mean)
 z <- merge(subset(a,ptype!="vanilla"),subset(a,ptype=="vanilla",select=-ptype),

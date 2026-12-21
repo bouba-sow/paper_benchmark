@@ -1,4 +1,4 @@
-\begin{thebibliography}{86}
+\begin{thebibliography}{84}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
@@ -19,13 +19,6 @@ Badr AlKhamissi, Greta Tuckute, Yingtian Tang, Taha Osama~A Binhuraib, Antoine
 \newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
   Natural Language Processing}, pages 24321--24339, Suzhou, China. Association
   for Computational Linguistics.
-
-\bibitem[{Antonello et~al.(2023)Antonello, Vaidya, and
-  Huth}]{antonello2023scaling}
-Richard Antonello, Aditya Vaidya, and Alexander Huth. 2023.
-\newblock Scaling laws for language encoding models in {fMRI}.
-\newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~36.
 
 \bibitem[{Berzak et~al.(2025)Berzak, Malmaud, Shubi, Meiri, Lion, and
   Levy}]{berzak2025onestop}
@@ -468,13 +461,6 @@ Tatsuki Kuribayashi, Yohei Oseki, Souhaib Ben~Taieb, Kentaro Inui, and Timothy
 Tatsuki Kuribayashi, Yohei Oseki, Ana Brassard, and Kentaro Inui. 2022.
 \newblock Context limitations make neural language models more human-like.
 \newblock In \emph{Proceedings of EMNLP}, pages 10421--10436.
-
-\bibitem[{Kuribayashi et~al.(2021)Kuribayashi, Oseki, Ito, Yoshida, Asahara,
-  and Inui}]{kuribayashi2021lower}
-Tatsuki Kuribayashi, Yohei Oseki, Takumi Ito, Ryo Yoshida, Masayuki Asahara,
-  and Kentaro Inui. 2021.
-\newblock Lower perplexity is not always human-like.
-\newblock In \emph{Proceedings of ACL-IJCNLP}, pages 5203--5217.
 
 \bibitem[{Levy(2008)}]{levy2008expectation}
 Roger Levy. 2008.

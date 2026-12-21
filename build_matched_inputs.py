@@ -17,7 +17,9 @@ RES = Path(os.environ.get("NEUROAI_RESULTS", Path(os.environ["SCRATCH"]) / "resu
 O = pd.read_csv(S / "report/own_report/own_fit_input.csv")
 L = pd.read_csv(S / "report/own_report/own_long.csv").drop_duplicates("model_key").set_index("model_key").model_id
 O = O[O.reference.isna() | (O.reference == "rope")]
-O = O[O.matched_rope.isna() | (O.matched_rope.astype(str) == "True")].copy()
+# All trained networks with RoPE-era recipes enter (user 2026-12-20): also the fourth seeds of the soft constraints on the Pile
+# (no standard network of that seed) and the 125M BabyLM soft networks (schedule differs from the standard one).
+O = O.copy()
 O["model_id"] = O.key.map(L); assert O.model_id.notna().all()
 O.drop(columns="model_id").to_csv(H / "data/matched_input.csv", index=False)   # local paths stay out of the saved tables
 M = O.drop_duplicates("key")
