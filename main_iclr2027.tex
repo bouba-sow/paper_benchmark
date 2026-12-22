@@ -8,13 +8,15 @@
 \usepackage{xcolor}
 \usepackage{amsmath,amssymb}
 
-\title{Memory Constraints Do Not Make Language Models More Human-Like, but Scale Does Matter:\\ A Benchmark of Reading and Brain Data}
+\title{Do Memory Constraints and Developmental Data Make Language Models More Similar to Human Behavior and Brains?}
 \author{Anonymous authors}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Language models predict both human reading times and neural responses to language, and it has been proposed that giving them human memory limits would make them more human-like. We test this proposal with a benchmark of 113 language models, 20 English reading-time measures and nine neural datasets, all scored with the same procedure. Model size has opposite associations with the two kinds of data: larger models are less similar to reading times on 18 of the 20 measures and more similar to neural responses on all nine datasets. We then compare five types of memory constraints with standard Transformers of the same size and training corpus. Three recency biases, which reduce attention to distant words, have no detectable effect. Noisy attention, in which the memory of a word becomes less precise as the word gets further away, makes the largest models more similar to reading times but less similar to neural responses. A hard context window lowers similarity to reading times as it gets shorter. No constraint increases similarity to both kinds of data, whether on all words, on words with a high memory load, or in a brain network associated with working memory. These conclusions also hold on two widely used datasets taken alone.
+Two lines of work aim to make language models more human-like: imposing architectural constraints inspired by human working memory and restricting training to child-scale linguistic input, as in the BabyLM Challenge. Do these constraints bring models closer to humans? We introduce \textit{\textbf{HumanScore-Language}}, a benchmark of 113 language models organized in a $2\times2$ design crossing memory and data constraints, evaluated against 20 measures of human reading behavior and nine neural datasets. At matched model size, memory-constrained models tend to exhibit better behavioral alignment but poorer neural alignment. These effects, however, are fragile and do not consistently emerge when individual memory constraints are compared against standard Transformers of the same size and training corpus. None of the tested constraints reliably improves both forms of alignment, even when focusing on words with high syntactic memory demands, rare words, or a brain network associated with working memory. %% More broadly, we find a systematic dissociation between behavioral and neural alignment: no model leads on both, and increasing model size is associated with poorer behavioral alignment but better neural alignment.%%
+Together, our findings motivate the development of new memory-constrained architectures that can reconcile behavioral and neural alignment in language models.
+
 \end{abstract}
 
 \section{Introduction}
@@ -37,109 +39,381 @@ Language models predict both human reading times and neural responses to languag
 \put(431,528){\colorbox{white}{\makebox(64,30)[l]{\sffamily\fontsize{4.6}{5.2}\selectfont\shortstack[l]{(unconstrained\\context)}}}}
 \put(474,239){\colorbox{white}{\makebox(88,34){\sffamily\tiny\shortstack{The cat chased\\the dog}}}}
 \end{picture}
-\caption{Benchmark design. (A) Different physical systems could share representations at the algorithmic level \citep{marr1982vision}. (B) Training corpus and access to context define four model groups. (C) Counts refer to reading measures and neural datasets. (D) In this neural example, we predict a human representational dissimilarity matrix (RDM) from a model RDM and lexical controls.}
+\caption{\textbf{Benchmark design}. (A) Different physical systems could share representations at the algorithmic level \citep{marr1982vision}. (B) Training corpus and access to context define four model groups. (C) Counts refer to reading measures and neural datasets. (D) In this neural example, we predict a human representational dissimilarity matrix (RDM) from a model RDM and lexical controls.}
 \label{fig:overview}
 \end{figure*}
 
-Language models are used as models of human language processing in two ways. The probability that a model assigns to a word predicts how long people take to read it \citep{hale2001probabilistic,levy2008expectation,smithlevy2013effect}, and the internal representations of a model predict the brain responses to the same words \citep{schrimpf2021neural,caucheteux2022brains}. A model that processes language as humans do should do well on both.
+Do humans and large language models (LLMs) process language in similar 
+ways? Marr's framework distinguishes three levels of analysis: the 
+computational level (what problem is being solved?), the algorithmic 
+level (what representations and procedures are used?), and the 
+implementational level (how are these computations physically realized?) 
+\citep{marr1982vision}.
+Despite differences in their computational objectives and physical 
+implementation, humans and LLMs may converge at the algorithmic level 
+(Figure~\ref{fig:overview}A).
 
-Humans, however, have a limited memory. A reader keeps the gist of an earlier clause but loses its exact wording, and theories of sentence processing explain part of reading difficulty by this limit \citep{lewisvasishth2005activation,futrell2020lossy}. A Transformer has no such limit, since it can attend to every previous word. A natural idea is therefore to add a memory constraint to the model, such as attention that favors recent words, noise on distant words, or a short context window, in order to make it more human-like \citep{timkey2023limited,devarda2024locally,clark2025linear,xu2026memory}.
+Two lines of research aim to promote such convergence.
+The first introduces architectural constraints inspired by human working 
+memory, limiting access to previously processed linguistic information 
+\citep{lewisvasishth2005activation,futrell2020lossy}.
+The second introduces developmental constraints by restricting training 
+to child-scale linguistic input, as in the BabyLM Challenge 
+\citep{warstadt2023findings,hu2024secondbabylm}.
+These approaches constrain, respectively, the information available 
+during processing and the linguistic experience from which models learn 
+(Figure~\ref{fig:overview}B).
 
-We test this idea in three steps (Figure~\ref{fig:overview}). First, we build a benchmark of 113 models, from 14 million to 66 billion parameters, 20 reading-time measures and nine neural datasets. Every dataset is scored in the same way: we test how well the differences between items in the model predict the differences between the same items in the human data. Second, we train 198 Transformers with five types of memory constraints, together with standard Transformers of the same sizes on the same corpora. Third, because a result obtained on 29 measures could depend on how they are combined, we repeat every analysis on two widely used datasets taken alone, the Natural Stories reading times and the Podcast electrocorticography recordings. Our contributions are:
+But do these constraints make language models more human-like?
+Human language processing can be studied through two complementary 
+sources of evidence: behavior and brain activity 
+(Figure~\ref{fig:overview}C).
+Word surprisal predicts human reading difficulty 
+\citep{hale2001probabilistic,levy2008expectation,smithlevy2013effect}, 
+while model representations predict neural responses to language 
+\citep{schrimpf2021neural,caucheteux2022brains}.
+However, a model that better captures human reading difficulty need 
+not better capture neural responses.
+The challenge is therefore to identify constraints that improve both 
+forms of alignment.
+
+To address this challenge, we introduce 
+\textit{\textbf{HumanScore-Language}}, a benchmark of 113 language models 
+organized in a $2\times2$ design crossing memory and developmental 
+constraints.
+We evaluate behavioral and neural alignment through a unified framework 
+that compares dissimilarities between linguistic items in models and 
+human data (Figure~\ref{fig:overview}D).
+Such correspondence informs our understanding of the algorithmic level 
+without establishing that humans and models use identical algorithms.
+
+Our contributions are:
 \begin{itemize}
 \setlength{\itemsep}{0pt}
-\item \textbf{A benchmark} of 113 models on 20 reading-time measures and nine neural datasets, and a suite of 198 trained networks in which five memory constraints are compared with standard Transformers of the same size and corpus. Every result is checked on two standard datasets alone (Natural Stories and Podcast), to make sure that it is not an outcome of mixing many datasets.
-\item \textbf{Size has opposite associations with the two kinds of data.} Larger models are less similar to reading times on 18 of 20 measures and more similar to neural responses on all nine datasets. The same holds on Natural Stories and Podcast alone.
-\item \textbf{No constraint improves both.} Three recency biases have no detectable effect, noisy attention makes the largest models more similar to reading times but less similar to neural responses, and a hard window lowers similarity to reading times. No constraint helps either on words with a high memory load (syntactically costly words and rare words) or in the multiple-demand network of the brain.
+
+\item \textbf{HumanScore-Language.}
+A benchmark of 113 language models across 20 reading-time measures 
+and nine neural datasets.
+
+\item \textbf{Fragility of memory constraint effects.}
+Memory-constrained models tend to exhibit better behavioral alignment 
+but poorer neural alignment. These effects do not consistently emerge 
+when compared with standard Transformers of the same size and training 
+corpus. No tested constraint reliably improves both forms of alignment, 
+even under high cognitive demands.
+
+\item \textbf{A dissociation between behavioral and neural alignment.}
+Larger models exhibit poorer alignment on 18 of 20 behavioral measures 
+but better alignment on all nine neural datasets.
+
 \end{itemize}
 
 \section{Related Work}
 
-\paragraph{Two measures of language processing.}
-Surprisal predicts reading difficulty across languages and experimental paradigms \citep{goodkind2018predictive,wilcox2020predictive,wilcox2023testing,shain2024large}. Better next-word prediction can nevertheless weaken the fit to reading times \citep{ohschuler2023twobillion,devarda2023scaling,wilcox2024bigger}. One proposed explanation is that extensive training makes models unusually confident about rare words \citep{ohschuler2023why}. Another concerns the layer used to generate predictions. Intermediate layers of large models sometimes yield better predictors than the output layer \citep{kuribayashi2025humanlike}.
+\paragraph{Memory constraints.}
+Several approaches seek to approximate human working-memory limitations 
+in language models.
+Restricting context at inference changes the evidence available to a 
+model \citep{kuribayashi2022context}, whereas training with a constraint 
+allows the model to adapt to its memory limitations
+\citep{timkey2023limited,devarda2024locally,clark2025linear,
+thamma2025humanlike,bu2026staticlinearattentionconstraints}.
+Recency biases favor recent information, hard context windows restrict 
+access to distant tokens, and noisy attention reduces the precision 
+of remembered information \citep{xu2026memory}.
+While previous studies have primarily focused on reading difficulty, 
+we investigate whether these constraints also improve neural alignment.
 
-Hidden states predict neural responses across recording modalities \citep{toneva2019interpreting,schrimpf2021neural,caucheteux2023evidence}, and representations of larger models tend to converge \citep{huh2024platonic}. Some correspondence emerges early in training \citep{alkhamissi-etal-2025-language} or even at initialization \citep{pasquiou2022neural}. Consequently, the fit of a trained model and the improvement over its untrained counterpart can follow different trajectories with size \citep{lin2025vectors}. We evaluate both quantities for a family with public initial checkpoints (Appendix~\ref{app:lin}).
+\paragraph{Developmental constraints.}
+The BabyLM Challenge restricts training to developmentally motivated 
+amounts of linguistic input
+\citep{warstadt2023findings,hu2024secondbabylm}.
+Models trained on small corpora can already capture aspects of human 
+neural responses \citep{hosseini2024artificial}.
+Since training experience and access to context can vary independently, 
+we examine their individual and combined effects.
 
-Within GPT-2, \citet{devarda2026behavioral} find that smaller models fit behavior better and larger ones fit neural responses better. Surprisal from larger models also predicts fMRI responses more poorly \citep{linschuler2026surprisal}. We test how widely this pattern holds across model families and datasets, and whether a memory constraint can improve both outcomes.
+\paragraph{Behavioral and neural alignment.}
+Although surprisal predicts reading difficulty across languages and 
+experimental paradigms
+\citep{goodkind2018predictive,wilcox2020predictive,wilcox2023testing,
+shain2024large}, better next-word prediction does not necessarily yield 
+better predictions of reading times
+\citep{ohschuler2023twobillion,devarda2023scaling,wilcox2024bigger}.
+In contrast, model representations predict neural responses across 
+recording modalities
+\citep{toneva2019interpreting,schrimpf2021neural,caucheteux2023evidence}, 
+with some correspondence emerging even at initialization 
+\citep{pasquiou2022neural,lin2025vectors}.
+Recent work has identified opposing scaling trends for behavioral 
+and neural alignment within GPT-2 \citep{devarda2026behavioral}, while 
+surprisal from larger models can also predict neural responses more 
+poorly \citep{linschuler2026surprisal}.
+We investigate the generality of these findings across model families 
+and datasets, and whether memory constraints can reconcile behavioral 
+and neural alignment.
 
-\paragraph{What a memory constraint changes.}
-Limiting the available context at inference changes the evidence a trained model can use \citep{kuribayashi2022context}. Training with a constraint also lets the model learn to use the evidence it retains \citep{timkey2023limited,devarda2024locally,clark2025linear,thamma2025humanlike,bu2026staticlinearattentionconstraints}. A recency bias still permits retrieval of a distant token. A hard window rules out a direct connection, but information may travel through intervening positions. Noise instead reduces the precision of the retrieved information \citep{xu2026memory}, in line with accounts in which limited memory resources are allocated rationally \citep{hahn2022resourcerational,xufutrell2026strategic,keshev2025working}. We train and evaluate under each constraint and vary the strength of the last two.
-
-The BabyLM Challenge changes the learner's experience by restricting the training corpus \citep{warstadt2023findings,hu2024secondbabylm}. Models trained on small corpora can already capture structure in brain responses \citep{hosseini2024artificial}. Because training experience and access to context can vary independently, we code them separately and estimate their interaction.
-
-\section{Benchmark}
+\section{HumanScore-Language}
 \label{sec:benchmark}
-\subsection{Human Data}
 
-Appendix~\ref{app:datasets} gives participant and item counts for all datasets. We use self-paced reading times from Natural Stories \citep{futrell2021natural}, Brown \citep{smithlevy2013effect} and UCL \citep{frank2013reading}, and eye movements from Dundee \citep{kennedy2003dundee}, GECO \citep{cop2017geco}, Provo \citep{luke2018provo}, MECO \citep{siegelman2022meco}, OneStop \citep{berzak2025onestop} and ZuCo \citep{hollenstein2018zuco}. For eye-tracking corpora we score first-pass duration, go-past time and total reading time separately where available, 20 measures in all. A word enters the analysis if at least five readers contributed a valid reading time; the first word of every text is excluded because the models have no context for it.
+We design HumanScore-Language to assess whether memory and 
+developmental constraints bring language models closer to human 
+language processing, as measured through both behavior and brain 
+activity.
+\subsection{Model Selection and Experimental Design}
 
-We use nine neural datasets. Three are continuous recordings of people listening to stories: electrocorticography \citep{zada2025podcast}, MEG \citep{gwilliams2022neural} and EEG \citep{broderick2018electrophysiological}. Four are fMRI datasets: responses to isolated sentences \citep{pereira2018toward,tuckute2024driving} and to audiobooks \citep{li2022lepetitprince,shain2020fmri}, restricted to the language network (Appendix~\ref{app:continuous} for the two audiobook datasets). Two are N400 datasets, with amplitudes on sentence-final words \citep{federmeier2007multiple,hubbard2019downstream}, as made available by \citet{szewczyk2022context}. All datasets are in English.
+We evaluate 113 language models, ranging from 14 million to 66 billion 
+parameters, including 80 publicly available models and 33 models 
+trained in this study (Table~\ref{tab:models}).
+We organize them into four groups in a $2\times2$ design crossing 
+architectural memory constraints ($M$) and developmental data 
+constraints ($D$), as illustrated in Figure~\ref{fig:overview}B.
 
-\paragraph{Control on two datasets.}
-Our main scores combine 20 reading measures and nine neural datasets. To make sure that a result does not come from this combination, we repeat every analysis on one dataset of each kind, the Natural Stories self-paced reading times and the Podcast electrocorticography recordings. Both are standard datasets in this literature, and in both people read or listen to natural stories.
+\paragraph{Standard LLMs ($M=0, D=0$).}
+This group comprises 62 models trained without explicit 
+human-inspired memory constraints or developmental restrictions 
+on training data.
+It includes standard Transformers as well as recurrent and 
+state-space architectures 
+\citep{peng2023rwkv,gu2024mamba,daogu2024transformers}.
+These models serve as a reference for evaluating whether 
+cognitively motivated constraints improve human alignment.
 
-\subsection{Models}
+\paragraph{Memory-constrained models ($M=1, D=0$).}
+This group comprises 25 models incorporating architectural 
+mechanisms inspired by human working-memory limitations.
+These mechanisms favor recent tokens, progressively discount 
+earlier information, reduce memory precision, or restrict 
+access to distant context.
+Their training data are not developmentally constrained.
 
-Table~\ref{tab:models} lists the families. We include 80 public models and 33 models that we trained. A model is \emph{memory-constrained} ($M$) if its attention explicitly favors recent tokens, forgets earlier tokens or excludes distant ones; recurrent and state-space models \citep{peng2023rwkv,gu2024mamba,daogu2024transformers} are counted as standard. A model is \emph{data-constrained} ($D$) if it is trained on BabyLM. The four groups of Figure~\ref{fig:overview}B contain 62 standard models, 25 with $M$ alone, 14 with $D$ alone and 12 with both.
+\paragraph{Data-constrained models ($M=0, D=1$).}
+This group comprises 14 models trained on BabyLM, without 
+explicit architectural memory constraints.
+These models allow us to examine whether restricting linguistic 
+experience to child-scale input is associated with greater 
+behavioral and neural alignment.
 
-\paragraph{Our trained networks.}
-We train Transformers at three sizes (27M, 46M and 125M parameters) on five billion tokens of the Pile or ten passes through BabyLM. The standard Transformer uses rotary position embeddings (RoPE, \citealp{su2024roformer}). We compare it with five types of memory constraints. Three are \emph{soft} constraints, which reduce attention to distant tokens without removing it: ALiBi penalizes attention with distance \citep{press2021train}, a learned gate discounts earlier tokens \citep{lin2025forgetting}, and stick-breaking attention gives attention to recent tokens first \citep{tan2025scaling}. In these three, the attention mechanism itself encodes position, so they need no separate position embedding. The two other constraints keep RoPE. With \emph{noisy attention}, Gaussian noise is added to what the model retrieves from a token, and the noise grows with the distance of the token \citep{xu2026memory}. The model learns how fast the noise grows, under a penalty on precise memory that we vary over five levels. With a \emph{hard window}, a prediction can depend on at most 13, 25 or 49 previous tokens. Hard-window models are trained on the Pile only.
+\paragraph{Memory- and data-constrained models ($M=1, D=1$).}
+This group comprises 12 models combining architectural memory 
+constraints with BabyLM training.
+They allow us to investigate whether the two constraints 
+provide complementary benefits and whether their combination 
+improves both forms of human alignment.
 
-\paragraph{Counting models.}
-The suite has 63 configurations (constraint, strength, size and corpus) and 198 networks including seeds. In the comparison across models, the seeds of a configuration count as one model, and so do the penalty levels of noisy attention and the window lengths of the hard window. This gives the 33 models above. The comparison of each constraint with the standard Transformer uses the 198 individual networks (Appendix~\ref{app:suite}).
+\subsection{Behavioral and Neural Data}
 
-\subsection{Predicting Differences Between Items}
+We evaluate human language processing through complementary 
+behavioral and neural measures (Figure~\ref{fig:overview}C).
+All datasets are in English.
+Participant and item counts are provided in 
+Appendix~\ref{app:datasets}.
 
-\paragraph{Reading times.}
-For each word $i$, we sum the negative log probabilities of its subword tokens given the preceding context (its surprisal). For a pair of words $(i,j)$, the model distance is the absolute difference between their surprisals, and the human distance is the absolute difference between their mean reading times.
+\paragraph{Behavioral data.}
+We use self-paced reading data from Natural Stories 
+\citep{futrell2021natural}, Brown \citep{smithlevy2013effect}, 
+and UCL \citep{frank2013reading}, together with eye-tracking 
+data from Dundee \citep{kennedy2003dundee}, GECO \citep{cop2017geco}, 
+Provo \citep{luke2018provo}, MECO \citep{siegelman2022meco}, 
+OneStop \citep{berzak2025onestop}, and ZuCo \citep{hollenstein2018zuco}.
+First-pass duration, go-past time, and total reading time are 
+evaluated separately where available, yielding 20 behavioral 
+measures.
+We retain words with valid reading times from at least five 
+participants and exclude the first word of each text.
 
-\paragraph{Neural responses.}
-We use correlation distance (one minus Pearson's $r$) between response patterns and between model representations \citep{kriegeskorte2008rsa,abnar2019blackbox}. The model representation of an item is the concatenation of all hidden layers above the input embeddings, each feature being standardized across items \citep{timkey2021allbark}, so that no layer is selected on the evaluation data. We average subwords within a word and words within a sentence or scan window, except that we use the final token for Tuckute and the critical word for N400. Appendices~\ref{app:implementation}--\ref{app:continuous} describe the human response patterns of each dataset.
+\paragraph{Neural data.}
+We use nine datasets spanning four recording modalities.
+Three contain continuous recordings during naturalistic story 
+listening: electrocorticography \citep{zada2025podcast}, 
+MEG \citep{gwilliams2022neural}, and EEG 
+\citep{broderick2018electrophysiological}.
+Four fMRI datasets measure responses to isolated sentences 
+\citep{pereira2018toward,tuckute2024driving} or audiobooks 
+\citep{li2022lepetitprince,shain2020fmri}, restricted to the 
+language network (Appendix~\ref{app:continuous}).
+We additionally include two datasets measuring N400 amplitudes 
+at sentence-final words 
+\citep{federmeier2007multiple,hubbard2019downstream}, 
+as released by \citet{szewczyk2022context}.
+
+\paragraph{Dataset-level robustness.}
+To determine whether our findings depend on aggregating heterogeneous 
+datasets, we repeat our analyses on two naturalistic datasets 
+independently: Natural Stories self-paced reading and Podcast 
+electrocorticography.
+
+\subsection{Quantifying Human--Model Alignment}
+
+Comparing human alignment across heterogeneous language models poses 
+a methodological challenge: models differ in their representational 
+dimensionality and number of layers. Conventional encoding approaches 
+such as ridge regression therefore involve different numbers of 
+predictors across models and require decisions about which layers 
+to evaluate.
+
+To address this challenge, we adopt a common framework based on 
+representational dissimilarity matrices (RDMs)
+\citep{kriegeskorte2008rsa,abnar2019blackbox}, illustrated in 
+Figure~\ref{fig:overview}D.
+For a dataset containing $N$ linguistic items, each model is 
+represented by an $N\times N$ dissimilarity matrix, irrespective 
+of its architectural depth or width.
+Each model thus contributes a single dissimilarity predictor, 
+ensuring that the dimensionality of the regression problem is 
+identical across models.
+Although word surprisal is already scalar, we extend this framework 
+to behavioral data to evaluate both forms of alignment according 
+to a common principle: whether linguistic items that differ in 
+the model also differ in human data.
+
+\paragraph{Behavioral dissimilarity.}
+For a word $w_i$ consisting of $K_i$ subword tokens, we define 
+its surprisal as
+\begin{equation}
+    S_i = -\sum_{k=1}^{K_i}
+    \log p_{\theta}(t_{i,k}\mid t_{<i,k}),
+\end{equation}
+where $t_{i,k}$ denotes the $k$-th subword token of $w_i$, 
+$t_{<i,k}$ denotes all preceding tokens available to the model, 
+and $\theta$ denotes the model parameters.
+Let $\bar{r}_i$ denote the mean human reading time for word $w_i$.
+For a pair of words $(w_i,w_j)$, we define model and human 
+dissimilarities as
+\begin{align}
+    m_{ij} &= |S_i-S_j|, \\
+    h_{ij} &= |\bar{r}_i-\bar{r}_j|.
+\end{align}
+Computing these dissimilarities across all word pairs yields 
+the corresponding model and behavioral RDMs.
+
+\paragraph{Neural dissimilarity.}
+Let $\mathbf{z}_i^{(\ell)}$ denote the representation of 
+linguistic item $i$ at layer $\ell$ of a model with $L$ hidden 
+layers.
+Following \citet{timkey2021allbark}, we standardize each 
+feature across items and concatenate the resulting 
+representations across all hidden layers:
+\begin{equation}
+    \mathbf{z}_i =
+    \bigoplus_{\ell=1}^{L}
+    \operatorname{zscore}(\mathbf{z}_i^{(\ell)}),
+\end{equation}
+where $\bigoplus$ denotes vector concatenation.
+This allows us to evaluate architectures with different numbers 
+of layers without selecting a particular layer.
+
+Let $\mathbf{y}_i$ denote the neural response pattern associated 
+with item $i$.
+Model and neural dissimilarities are defined using correlation 
+distance:
+\begin{align}
+    m_{ij} &= 1-\operatorname{corr}(\mathbf{z}_i,\mathbf{z}_j),\\
+    h_{ij} &= 1-\operatorname{corr}(\mathbf{y}_i,\mathbf{y}_j),
+\end{align}
+where $\operatorname{corr}$ denotes Pearson correlation.
+Computing these distances across all item pairs yields the 
+corresponding model and neural RDMs.
+
+We average subword representations within words and word 
+representations within sentences or scan windows, except for 
+Tuckute, where we use the final token, and the N400 datasets, 
+where we use the critical word.
+Dataset-specific processing is described in
+Appendices~\ref{app:implementation}--\ref{app:continuous}.
 
 \paragraph{Held-out prediction.}
-For each dataset, we predict the human distance $h_{ij}$ from the model distance $m_{ij}$ and control distances $c_{ij}$,
+For each dataset, we predict human dissimilarity $h_{ij}$ from 
+model dissimilarity $m_{ij}$ and a vector of control 
+dissimilarities $c_{ij}$:
 \begin{equation}
- h_{ij}=\alpha+\boldsymbol{\gamma}^{\top} c_{ij}
-       +\beta m_{ij}+\varepsilon_{ij},
+ h_{ij}=\alpha+\boldsymbol{\gamma}^{\top}c_{ij}
+       +\beta m_{ij}+\varepsilon_{ij}.
 \end{equation}
-and compare this regression with a baseline without $m_{ij}$. The controls are the differences in word length and frequency, and other lexical, temporal or acoustic differences where relevant (Appendix~\ref{app:rsa}). Every model enters with a single coefficient, whatever the width of its hidden states.
+Control variables capture differences in word length, frequency, 
+and other lexical, temporal, or acoustic properties where relevant 
+(Appendix~\ref{app:rsa}).
+We compare this regression with a baseline excluding $m_{ij}$, 
+thereby quantifying the predictive contribution of model 
+dissimilarities beyond these confounds.
 
-We fit both regressions on training items and evaluate them on held-out items, in five folds \citep{schutt2023statistical}: a pair is used for training if both its items are outside the fold and for testing if both are inside. For story-listening fMRI, folds are runs or stories and only pairs across runs or stories are used. The score of a model is the mean gain in Gaussian log likelihood per test pair of the full regression over the baseline.
+Both regressions are evaluated using five-fold item-level 
+cross-validation \citep{schutt2023statistical}.
+A pair is included in the training set if both items are outside 
+the held-out fold, and in the test set if both are inside.
+For continuous fMRI datasets, folds are defined over runs or 
+stories, and only pairs across runs or stories are considered.
+The model's score is the mean held-out gain in Gaussian log 
+likelihood per pair relative to the baseline.
 
-\paragraph{Normalization.}
-We compute the same gain with one half of the participants predicting the other half, averaged over 15 random splits. The \emph{normalized score} is the gain of the model divided by this split-half gain (the ceiling). We call \emph{behavioral similarity} the median normalized score over the 20 reading measures and \emph{brain similarity} the median over the nine neural datasets.
+\paragraph{Noise ceiling and aggregation.}
+To account for differences in reliability across datasets, we 
+compute the same predictive gain between two halves of the 
+participants, averaged over 15 random splits.
+Each model's score is normalized by this split-half reference 
+value.
+We define \emph{behavioral alignment} as the median normalized 
+score across the 20 reading measures, and \emph{neural alignment} 
+as the median normalized score across the nine neural datasets.
+\subsection{Assessing the Robustness of Constraint Effects}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_pareto_ab.pdf}
-\caption{Pareto fronts for (A) median scores across all measures and datasets and (B) the two control datasets, Natural Stories self-paced reading and Podcast electrocorticography. Higher scores indicate better fit. Circles mark models for which no other model scores at least as well on both axes and strictly better on one. Marker size encodes parameter count.}
-\label{fig:pareto}
-\end{figure*}
+\paragraph{Benchmark-level comparisons.}
+We quantify associations between model properties and human 
+alignment using Spearman correlations.
+To estimate the association of memory and developmental constraints 
+with alignment at matched model size, we fit linear mixed-effects 
+models separately for behavioral and neural scores.
+Fixed effects include memory constraint ($M$), developmental 
+constraint ($D$), their interaction, and $\log_{10}$ parameter 
+count, with random intercepts for model and dataset.
 
-\subsection{Statistical Comparisons}
-
-Across models, we report Spearman correlations. To compare groups of models at equal size, we fit linear mixed models to the scores of all models on all datasets, separately for reading and for neural data, with fixed effects for $M$, $D$, their interaction and $\log_{10}$ parameter count, and random intercepts for model and dataset.
-
-For our trained networks, we fit one regression for the three soft constraints, one for noisy attention and one for the hard window, each with the standard networks of the same sizes and corpora. For the soft constraints, the normalized score $s_{nd}$ of network $n$ on dataset $d$ is modeled as
+\paragraph{Controlled comparisons.}
+To assess the robustness of these associations, we compare each 
+memory mechanism with standard Transformers of the same size 
+and training corpus.
+We fit separate regressions for soft constraints, noisy attention, 
+and hard-window attention.
+For soft constraints, the normalized score $s_{nd}$ of network 
+$n$ on dataset $d$ is modeled as
 \begin{equation}
 \begin{aligned}
- s_{nd} ={}& \beta_0+\sum_{k}\beta_k C_{kn}+\beta_D D_n\\
-          & +\sum_{k}\beta_{kD}\, C_{kn} D_n+\beta_S \log_{10} P_n\\
-          & +u_d+u_{dk}+u_{g}+u_n+u_{dm}+\varepsilon_{nd},
+ s_{nd} ={}& \beta_0+\sum_k\beta_k C_{kn}+\beta_D D_n\\
+          &+\sum_k\beta_{kD}C_{kn}D_n+\beta_S\log_{10}P_n\\
+          &+u_d+u_{dk}+u_g+u_n+u_{dm}+\varepsilon_{nd},
 \end{aligned}
 \label{eq:matched}
 \end{equation}
-where $C_{kn}$ indicates that network $n$ has constraint $k$ (ALiBi, forgetting gate or stick-breaking), $D_n$ that it is trained on BabyLM, and $P_n$ is its number of parameters. Since the Pile is the reference, $\beta_k$ is the effect of constraint $k$ on the Pile and $\beta_{kD}$ is how this effect changes on BabyLM. These are the rows of Table~\ref{tab:matched}. The $u$ terms are random intercepts for the dataset, the dataset by constraint, the configuration $g$ of the network (constraint, strength, size and corpus), the network itself, and the dataset by matched set $m$ (corpus, size and seed), which links a constrained network to the standard network of the same seed. The regressions for noisy attention and the hard window have the same form with a single constraint, and without the BabyLM terms for the hard window. For these two constraints, we also test whether the effect changes with model size (a term $C_{n}\log_{10}P_n$) and with the strength of the constraint (penalty level or window length). Appendix~\ref{app:implementation} gives the details.
+where $C_{kn}$ indicates whether network $n$ uses mechanism $k$, 
+$D_n$ indicates BabyLM training, and $P_n$ denotes parameter count.
+With the Pile as the reference corpus, $\beta_k$ estimates each 
+mechanism's effect relative to the standard Transformer, and 
+$\beta_{kD}$ its interaction with developmental constraints.
 
-A constraint makes a model more human-like if its effect is positive and significant on both kinds of data. Tests are two-sided, with Holm correction over the terms of each fit other than size, and we give 95\% confidence intervals.
+Random intercepts account for dataset ($u_d$), dataset by 
+mechanism ($u_{dk}$), configuration ($u_g$), network ($u_n$), 
+and dataset by matched set ($u_{dm}$), where each matched set 
+is defined by corpus, size, and seed.
+Analogous regressions are fitted for noisy and hard-window 
+attention, omitting developmental terms for the latter.
+We additionally test interactions with model size and the effect 
+of constraint strength (Appendix~\ref{app:implementation}).
+
+We consider a constraint to improve both forms of human alignment 
+when its estimated effect is positive and statistically significant 
+for both behavioral and neural data.
+All tests are two-sided, with Holm correction across non-size 
+terms within each fit, and we report 95\% confidence intervals.
 
 \section{Results}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
-\caption{Behavioral similarity (left) and brain similarity (right) of each model against its number of parameters. The line is a least-squares fit over all models.}
-\label{fig:scaling}
-\end{figure*}
+
+We first examine whether memory and developmental constraints are 
+associated with greater behavioral and neural alignment across the 
+models in our benchmark. We then assess the robustness of memory 
+constraint effects through controlled comparisons with standard 
+Transformers, including under conditions associated with greater 
+cognitive demands. Finally, we examine how model size relates to 
+both forms of alignment and whether the same models can achieve 
+high behavioral and neural alignment.
 
 \begin{table*}[t]
 \centering
@@ -155,21 +429,103 @@ A constraint makes a model more human-like if its effect is positive and signifi
 \label{tab:pooled}
 \end{table*}
 
-\subsection{Model Size Has Opposite Associations with Reading and Neural Data}
-\label{sec:results-scale}
-
-Figure~\ref{fig:pareto}A places each model by its behavioral and brain similarity. No model is best on both. The models that are not outperformed on both axes range from our 125M noisy Transformer, which has the highest behavioral similarity, to the RWKV-4 models, which have the highest brain similarity. Across models, the two similarities are negatively correlated ($\rho=-.67$). The same holds on the two control datasets ($\rho=-.81$, Figure~\ref{fig:pareto}B).
-
-Figure~\ref{fig:scaling} shows that this is an effect of model size. The number of parameters correlates at $-.82$ with behavioral similarity and at $+.79$ with brain similarity ($-.89$ and $+.41$ among standard models alone).
-
-The association with size is present in individual datasets (Table~\ref{tab:units}). It is negative and significant for 18 of the 20 reading measures and positive and significant for all nine neural datasets. The two exceptions are the two ZuCo conditions in which participants read for a task (sentiment judgment, $+.83$; relation extraction, $+.10$). In particular, the association holds on the two control datasets taken alone ($-.90$ for Natural Stories and $+.86$ for Podcast).
-
-\subsection{What Can We Learn Across Types of Models?}
+\subsection{Alignment of Cognitively Constrained Models}
 \label{sec:results-pooled}
 
-Table~\ref{tab:pooled} compares the four groups of models at equal size. Among models not trained on BabyLM, memory-constrained models score $+.028$ (SE $.009$) higher than standard models on reading times, and do not differ from them on neural data ($-.083$, SE $.052$). The advantage on reading times is small. It equals the difference expected between two standard models whose sizes differ by a factor of 2.3, in a benchmark where sizes span a factor of more than 1{,}000. It is also not robust: it is no longer significant when model families are taken into account ($+.024$, SE $.014$) or when only public models are used ($+.020$, SE $.012$, Table~\ref{tab:robust}).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pareto_ab.pdf}
+\caption{Behavioral and neural alignment across benchmark models.
+(A) Median normalized scores across all behavioral measures and 
+neural datasets.
+(B) Scores on Natural Stories and Podcast.
+Circles identify Pareto-optimal models, and marker size encodes 
+parameter count.}
+\label{fig:pareto}
+\end{figure*}
+Table~\ref{tab:pooled} compares behavioral and neural alignment 
+across the four model groups at matched model size.
+Memory-constrained models trained outside BabyLM exhibit greater 
+behavioral alignment ($+.028$, SE $.009$) but tend to exhibit 
+poorer neural alignment ($-.083$, SE $.052$) than standard models, 
+although the latter difference is not statistically significant.
+A similar pattern is observed for developmental constraints, 
+with BabyLM models exhibiting greater behavioral alignment 
+($+.073$) but poorer neural alignment ($-.184$).
+Combining memory and developmental constraints does not yield 
+an additional behavioral advantage: the estimated effect of 
+memory constraints within BabyLM models is negative 
+($+.028-.050=-.022$).
+Thus, neither constraint consistently improves both forms 
+of human alignment.
 
-Models trained on BabyLM score $+.073$ higher on reading times and $-.184$ lower on neural data than other models of the same size. Among them, a memory constraint brings no advantage ($+.028-.050=-.022$ on reading times).
+These opposing associations are also observed when considering 
+Natural Stories and Podcast independently 
+(Table~\ref{tab:pooled}, bottom rows).
+Memory-constrained models exhibit greater alignment with 
+Natural Stories ($+.004$) but poorer alignment with Podcast 
+($-.156$), as do data-constrained models 
+($+.012$ and $-.222$, respectively).
+The observed dissociation is therefore not solely attributable 
+to the aggregation of heterogeneous datasets.
+
+Although these comparisons suggest a behavioral advantage 
+of cognitively motivated constraints, the advantage associated 
+with memory constraints is relatively small and sensitive to 
+alternative statistical specifications (Table~\ref{tab:robust}).
+We therefore examine whether these effects persist under 
+controlled comparisons with standard Transformers of the same 
+size and training corpus.
+
+\subsection{Memory Constraint Effects Are Not Robust Across 
+Controlled Comparisons}
+\label{sec:results-matched}
+
+To assess the robustness of the observed memory constraint effects, 
+we compare five memory mechanisms against standard Transformers 
+of the same size and training corpus (Table~\ref{tab:matched}).
+
+The three soft recency biases yield no significant improvement 
+in either form of alignment.
+Taken together, they change behavioral alignment by $+.008$ 
+(95\% CI $[-.002,.018]$) and neural alignment by $+.018$ 
+($[-.042,.079]$).
+Noisy attention tends to improve behavioral alignment ($+.019$, 
+$[-.007,.045]$) while reducing neural alignment ($-.163$, 
+$[-.443,.117]$), although neither average effect is significant.
+These opposing effects become more pronounced with model size 
+(both interactions $p<.001$): at 125M parameters, noisy attention 
+increases behavioral alignment by $+.047$ but decreases neural 
+alignment by $-.347$ (Table~\ref{tab:endpoints}).
+Increasing the constraint strength further reduces neural 
+alignment ($-.018$ per penalty level, $p<.001$) without reliably 
+improving behavioral alignment.
+Hard context windows exhibit no detectable effect on neural 
+alignment ($+.006$, $[-.078,.090]$) and tend to reduce behavioral 
+alignment ($-.041$, $[-.084,.001]$, $p=.058$).
+This reduction becomes more pronounced as the receptive field 
+decreases, with each halving reducing behavioral alignment 
+by $.017$ ($[.011,.022]$, $p<.001$).
+
+The same qualitative conclusion holds when considering Natural 
+Stories and Podcast independently.
+No memory constraint significantly improves alignment with 
+Natural Stories.
+On Podcast, soft recency biases collectively yield a small 
+improvement ($+.043$, $p=.015$), whereas noisy attention and 
+hard context windows reduce alignment ($-.129$ and $-.050$, 
+respectively).
+
+Overall, the behavioral advantage observed across memory-constrained 
+model families is not consistently reproduced under controlled 
+comparisons.
+Where a behavioral benefit emerges, as with noisy attention in 
+our largest trained models, it comes at the expense of neural 
+alignment.
+None of the five tested memory mechanisms reliably improves 
+both forms of alignment.
+
+\label{sec:results-matched}
 
 \begin{table*}[t]
 \centering
@@ -189,23 +545,39 @@ Models trained on BabyLM score $+.073$ higher on reading times and $-.184$ lower
 \label{tab:matched}
 \end{table*}
 
-\paragraph{Control on two datasets.}
-The bottom rows of Table~\ref{tab:pooled} repeat the comparison on Natural Stories and Podcast alone. The pattern is the same. Per tenfold increase in parameters, the score changes by $-.011$ on Natural Stories and by $+.257$ on Podcast. Memory-constrained models score slightly higher on Natural Stories ($+.004$) and lower on Podcast ($-.156$), and BabyLM models higher on Natural Stories ($+.012$) and lower on Podcast ($-.222$). The results above are therefore not an outcome of combining many datasets.
+\subsection{Alignment Under High Cognitive Demands}
+\label{sec:results-where}
 
-In this comparison, constrained and standard models differ in many respects other than their attention, such as their architecture, training data and training recipe. We now turn to networks in which only the constraint differs.
+Memory constraints may not improve alignment uniformly across 
+linguistic stimuli, but their benefits could emerge under 
+conditions associated with greater cognitive demands.
+We investigate this possibility through three exploratory 
+analyses (Table~\ref{tab:matched}).
 
-\subsection{Five Memory Constraints Against the Standard Transformer}
-\label{sec:results-matched}
+First, we examine word pairs containing syntactically costly 
+words, as defined by Dependency Locality Theory 
+\citep{gibson2000dlt}.
+No constraint significantly improves alignment, although 
+noisy attention yields a positive behavioral estimate 
+($+.102$, $p=.054$ after correction).
+Second, we examine pairs containing rare words, whose 
+increased predictability in larger models has been proposed 
+as an explanation for poorer behavioral alignment 
+\citep{ohschuler2023why}.
+No constraint significantly improves alignment, while hard 
+context windows reduce it ($-.113$, $p=.013$).
+Finally, we examine neural alignment within the multiple-demand 
+network, associated with working memory and other demanding 
+tasks \citep{duncan2010multiple,fedorenko2013broad}.
+No constraint significantly improves model rankings within 
+this network.
 
-Table~\ref{tab:matched} gives the effect of each constraint, that is, the difference in score between the constrained networks and the standard networks of the same size trained on the same corpus. A positive value means that the constraint makes the model more similar to the human data.
-
-\paragraph{Soft constraints.}
-The three soft constraints have no detectable effect. Taken together, they change the score by $+.008$ on reading times (95\% CI $[-.002, .018]$) and by $+.018$ on neural data ($[-.042, .079]$). For comparison, the difference between the 125M and the 27M models is $-.047$ on reading times and $+.27$ on neural data. No individual constraint has a significant effect on either kind of data, on the Pile or on BabyLM.
-
-\paragraph{Noisy attention.}
-Averaged over the three sizes, the effect of noisy attention is not significant ($+.019$ on reading times, $[-.007, .045]$; $-.163$ on neural data, $[-.443, .117]$). The effect is found in the largest models. At 27M and 46M, noisy and standard models are close. At 125M, noisy models are $+.047$ higher on reading times and $-.347$ lower on neural data (Table~\ref{tab:endpoints}). The difference between sizes is significant on both kinds of data (both $p<.001$, Table~\ref{tab:dose}). Noisy attention thus does not improve both: where it helps on reading times, it hurts on neural data.
-
-A stronger constraint does not help either. Raising the penalty makes the noise grow faster with distance (Table~\ref{tab:theta}). Each of the five penalty levels changes the score by $-.001$ on reading times (not significant) and by $-.018$ on neural data ($p<.001$).
+Behavioral and neural alignment remain negatively correlated 
+across all three analyses ($\rho=-.79$, $-.76$, and $-.75$, 
+respectively; Figure~\ref{fig:where}).
+Thus, focusing on conditions associated with greater cognitive 
+demands does not resolve the dissociation between behavioral 
+and neural alignment.
 
 \begin{figure*}[t]
 \centering
@@ -214,39 +586,115 @@ A stronger constraint does not help either. Raising the penalty makes the noise 
 \label{fig:where}
 \end{figure*}
 
-\paragraph{Hard window.}
-A hard window does not change the score on neural data ($+.006$, $[-.078, .090]$) and tends to lower it on reading times ($-.041$, $[-.084, .001]$, $p=.058$). The shorter the window, the lower the score on reading times: each halving of the number of tokens that the model can use lowers it by $.017$ ($[.011, .022]$, $p<.001$).
+\subsection{Scaling Dissociates Behavioral and Neural Alignment}
+\label{sec:results-scale}
 
-\paragraph{Control on two datasets.}
-The last two columns of Table~\ref{tab:matched} give the same effects on Natural Stories and Podcast alone. On Natural Stories, no constraint has a significant effect. On Podcast, the soft constraints taken together have a small positive effect ($+.043$, $p=.015$, Table~\ref{tab:dose}), whereas noisy attention and the hard window have negative effects ($-.129$ and $-.050$). No constraint improves both datasets.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
+\caption{Behavioral alignment (left) and neural alignment (right) 
+as a function of model size across the benchmark. 
+Lines indicate least-squares fits over all models.}
+\label{fig:scaling}
+\end{figure*}
 
-\subsection{No Advantage Where Memory Load Is High}
-\label{sec:results-where}
+While memory constraints do not consistently improve both forms 
+of human alignment, model size exhibits systematic but opposing 
+associations with behavioral and neural alignment.
+As shown in Figure~\ref{fig:scaling}, parameter count is negatively 
+correlated with behavioral alignment ($\rho=-.82$) but positively 
+correlated with neural alignment ($\rho=+.79$).
+These opposing associations remain when considering only standard 
+models ($\rho=-.89$ and $+.41$, respectively).
 
-A memory constraint could help only where human memory is under load. We test three such cases. Across the models of the benchmark, behavioral and brain similarity remain negatively correlated in all three (Figure~\ref{fig:where}; $\rho=-.79$, $-.76$ and $-.75$). The effect of each constraint is given in Table~\ref{tab:matched}.
+This dissociation is consistent across individual datasets 
+(Table~\ref{tab:units}): model size is negatively and significantly 
+associated with alignment on 18 of the 20 reading measures, and 
+positively and significantly associated with alignment on all 
+nine neural datasets.
+The two behavioral exceptions correspond to the task-directed 
+reading conditions of ZuCo: sentiment judgment ($\rho=+.83$) 
+and relation extraction ($\rho=+.10$).
+The same opposing trends are observed on Natural Stories 
+($\rho=-.90$) and Podcast ($\rho=+.86$) independently.
 
-\paragraph{Syntactic load.}
-In Dependency Locality Theory, a word is costly when it completes a dependency with a distant word \citep{gibson2000dlt}. We score separately the pairs that contain at least one costly word and the pairs of two words without cost (Appendix~\ref{app:wordclass}). No constraint has a significant effect on the pairs with a costly word. The largest estimate is that of noisy attention ($+.102$, $p=.054$ after correction).
+When behavioral and neural alignment are considered jointly 
+(Figure~\ref{fig:pareto}A), no model achieves the highest alignment 
+on both dimensions.
+The Pareto front extends from our 125M noisy Transformer, which 
+achieves the highest behavioral alignment, to the RWKV-4 models 
+at the neural end of the trade-off.
+Across models, behavioral and neural alignment are negatively 
+correlated ($\rho=-.67$).
+This dissociation is also observed when considering Natural 
+Stories and Podcast independently ($\rho=-.81$;
+Figure~\ref{fig:pareto}B).
 
-\paragraph{Rare words.}
-Large models are thought to predict rare words too well to match human reading times \citep{ohschuler2023why}, and a memory constraint could limit this. No constraint improves the score on pairs that contain a rare word. The hard window lowers it ($-.113$, $p=.013$). The estimate for noisy attention is positive but not significant on the Pile ($+.045$), and significantly lower on BabyLM (interaction $-.106$, $p<.001$).
-
-\paragraph{Multiple-demand network.}
-The multiple-demand (MD) network of the brain is recruited by working memory and other demanding tasks \citep{duncan2010multiple,fedorenko2013broad}. In four datasets, we can score the MD network separately from the language network. Since split-half gains are low in the MD network, we use the rank of each network among our trained networks. The two brain networks rank models almost identically ($\rho=.96$ to $.99$, Table~\ref{tab:md}), and no constraint improves the rank in the MD network. Noisy attention lowers it by 33 percentile points, as it does in the language network (29 points).
+Together, these findings highlight the challenge of developing 
+language models that simultaneously capture human reading 
+behavior and neural responses: increasing model size is associated 
+with improvements in one dimension of alignment at the expense 
+of the other, and existing memory constraints do not reliably 
+reconcile these opposing trends.
 
 \section{Discussion}
 
-\paragraph{Summary.}
-Model size has opposite associations with the two kinds of human data: larger models are less similar to reading times and more similar to neural responses, in almost all datasets. None of the five memory constraints that we tested changes this picture. No constraint makes a model more similar to both reading times and neural responses, whether on all words, on words with a high memory load, or in the multiple-demand network. These conclusions hold on Natural Stories and Podcast taken alone, so they do not depend on how we combine datasets.
+Using HumanScore-Language, we investigated whether memory and 
+developmental constraints bring language models closer to human 
+language processing.
+Although these constraints are associated with greater behavioral 
+alignment, they do not yield a corresponding neural advantage.
+Controlled comparisons reveal that the behavioral benefits of 
+memory constraints are fragile, and none of the five tested 
+mechanisms reliably improves both forms of alignment, even under 
+conditions associated with greater cognitive demands.
+More broadly, model size exhibits opposing associations with 
+behavioral and neural alignment, a pattern that holds across 
+almost all individual datasets.
 
-\paragraph{What the constraints change.}
-The two strong constraints do change the models, in different ways. A hard window removes distant words, and the model becomes less similar to reading times as the window shortens. Noisy attention keeps distant words but makes them imprecise, and in our largest models it raises similarity to reading times and lowers similarity to neural responses. One explanation is that a large standard model uses fine distinctions in distant context that a noisy model cannot retain. Another is that noise makes training harder in deeper networks, since our largest models are also the deepest. Varying depth at a fixed number of parameters would separate the two explanations.
+Our findings suggest that imposing human-inspired memory 
+limitations is not sufficient to promote alignment with both 
+human behavior and brain activity.
+Importantly, different mechanisms for constraining memory have 
+different consequences.
+Restricting access to distant context impairs behavioral 
+alignment as the receptive field decreases, whereas reducing 
+the precision of remembered information through noisy attention 
+can improve behavioral alignment at the expense of neural 
+alignment.
+This distinction suggests that the way information is retained 
+or forgotten may be more important than simply restricting 
+the amount of accessible information.
+Developing architectures that reconcile these two forms of 
+alignment therefore remains an open challenge.
 
-\paragraph{Limitations.}
-Our trained networks have at most 125M parameters and are trained on two corpora, and all datasets are in English. We cannot tell how a larger model would adapt to the same constraints. Reading times are predicted from surprisal and neural responses from hidden states, often on different texts, so the opposite associations with size may come from the model feature as well as from the human measure. Recording reading times and neural responses on the same texts would separate the two. The analyses of memory load are exploratory.
+\section{Limitations.}
+Our controlled comparisons are restricted to models of at most 
+125M parameters and two training corpora, and all human datasets 
+are in English.
+Whether larger models adapt differently to the same memory 
+constraints remains an open question.
+Moreover, behavioral and neural alignment are assessed using 
+different model features (surprisal and hidden representations), 
+often on different linguistic stimuli.
+The observed dissociation may therefore reflect differences 
+in model features as well as differences in human measures.
+Future studies should examine behavioral and neural responses 
+to the same stimuli and systematically vary the model features 
+used to predict them.
+Our analyses of high cognitive demands are exploratory and 
+should be interpreted accordingly.
 
-\paragraph{Conclusion.}
-On current evidence, memory constraints do not make language models more human-like. What changes the similarity of a model to human data is its size, and it changes similarity to reading times and to neural responses in opposite directions.
+\section{Conclusion.}
+From the perspective of Marr's framework, correspondence with 
+human behavior and brain activity provides complementary 
+evidence about the algorithmic level of language processing.
+Our findings demonstrate that greater alignment along one 
+dimension does not necessarily entail greater alignment along 
+the other.
+They motivate the development of new memory-constrained 
+architectures that can reconcile behavioral and neural alignment 
+in language models.
 
 \paragraph{Data and software.}
 We plan to release the benchmark code and derived scores in a version-controlled repository. Access to the original human data follows each source's terms.
