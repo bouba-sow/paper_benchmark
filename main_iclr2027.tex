@@ -322,6 +322,18 @@ where we use the critical word.
 Dataset-specific processing is described in
 Appendices~\ref{app:implementation}--\ref{app:continuous}.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pareto_ab.pdf}
+\caption{\textbf{No model has the highest behavioral and neural alignment.}
+(A) Median normalized scores across all behavioral measures and 
+neural datasets.
+(B) Scores on Natural Stories and Podcast.
+Circles identify Pareto-optimal models, and marker size encodes 
+parameter count.}
+\label{fig:pareto}
+\end{figure*}
+
 \paragraph{Held-out prediction.}
 For each dataset, we predict human dissimilarity $h_{ij}$ from 
 model dissimilarity $m_{ij}$ and a vector of control 
@@ -355,6 +367,20 @@ value.
 We define \emph{behavioral alignment} as the median normalized 
 score across the 20 reading measures, and \emph{neural alignment} 
 as the median normalized score across the nine neural datasets.
+\begin{table*}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Memory $\beta_M$ & Data $\beta_D$ & $M\times D$ $\beta_{MD}$ & $\log_{10}$ params $\beta_S$ \\
+\midrule
+\csname @@input\endcsname pooled_table.tex
+\bottomrule
+\end{tabular}
+\caption{Normalized score differences (SE) across models. $M$ compares memory mechanisms outside BabyLM, $D$ compares BabyLM with other training among models without $M$, and $M D$ is the interaction. The last column gives the change per tenfold increase in parameters. The bottom rows repeat the comparison on the two control datasets (ordinary least squares). Stars use Holm adjustment within each row for the first three effects and unadjusted tests for size ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}
+\label{tab:pooled}
+\end{table*}
+
 \subsection{Assessing the Robustness of Constraint Effects}
 
 \paragraph{Benchmark-level comparisons.}
@@ -415,34 +441,10 @@ cognitive demands. Finally, we examine how model size relates to
 both forms of alignment and whether the same models can achieve 
 high behavioral and neural alignment.
 
-\begin{table*}[t]
-\centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & Memory $\beta_M$ & Data $\beta_D$ & $M\times D$ $\beta_{MD}$ & $\log_{10}$ params $\beta_S$ \\
-\midrule
-\csname @@input\endcsname pooled_table.tex
-\bottomrule
-\end{tabular}
-\caption{Normalized score differences (SE) across models. $M$ compares memory mechanisms outside BabyLM, $D$ compares BabyLM with other training among models without $M$, and $M D$ is the interaction. The last column gives the change per tenfold increase in parameters. The bottom rows repeat the comparison on the two control datasets (ordinary least squares). Stars use Holm adjustment within each row for the first three effects and unadjusted tests for size ($^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$).}
-\label{tab:pooled}
-\end{table*}
 
 \subsection{Alignment of Cognitively Constrained Models}
 \label{sec:results-pooled}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_pareto_ab.pdf}
-\caption{Behavioral and neural alignment across benchmark models.
-(A) Median normalized scores across all behavioral measures and 
-neural datasets.
-(B) Scores on Natural Stories and Podcast.
-Circles identify Pareto-optimal models, and marker size encodes 
-parameter count.}
-\label{fig:pareto}
-\end{figure*}
 Table~\ref{tab:pooled} compares behavioral and neural alignment 
 across the four model groups at matched model size.
 Memory-constrained models trained outside BabyLM exhibit greater 
@@ -459,11 +461,39 @@ memory constraints within BabyLM models is negative
 Thus, neither constraint consistently improves both forms 
 of human alignment.
 
+Figure~\ref{fig:pareto}A shows the models that no other model 
+exceeds on both forms of alignment (the Pareto front).
+The behavioral end of the front is occupied by small constrained 
+models (our 125M noisy and ALiBi Transformers and two BabyLM 
+GPT-BERT models), and the neural end by standard models 
+(Mamba, Pythia and RWKV-4, up to 7B parameters).
+On Natural Stories and Podcast (Figure~\ref{fig:pareto}B), 
+the behavioral end contains only BabyLM GPT-BERT models and 
+the rest of the front only standard models.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+ & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
+ & (20) & (9) & (12) & (12) & (10) & (10) & (4) & (4) & (1) & (1) \\
+\midrule
+\csname @@input\endcsname matched_table.tex
+\bottomrule
+\end{tabular}}
+\caption{Effect of each memory constraint in our trained networks (SE below). The first five rows give the difference from standard Transformers of the same size, trained on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. The last two columns are the two control datasets (NS SPR: Natural Stories self-paced reading). Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
+\label{tab:matched}
+\end{table*}
+
 These opposing associations are also observed when considering 
 Natural Stories and Podcast independently 
 (Table~\ref{tab:pooled}, bottom rows).
-Memory-constrained models exhibit greater alignment with 
-Natural Stories ($+.004$) but poorer alignment with Podcast 
+Memory-constrained models show a small but significant positive 
+difference on Natural Stories ($+.004$) and poorer alignment with Podcast 
 ($-.156$), as do data-constrained models 
 ($+.012$ and $-.222$, respectively).
 The observed dissociation is therefore not solely attributable 
@@ -476,6 +506,22 @@ alternative statistical specifications (Table~\ref{tab:robust}).
 We therefore examine whether these effects persist under 
 controlled comparisons with standard Transformers of the same 
 size and training corpus.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_where.pdf}
+\caption{\textbf{The trade-off between behavioral and neural alignment remains under high cognitive demands.} (A) Natural Stories and Podcast pairs containing a word with high integration cost. (B) Median reading and Podcast scores for pairs containing a rare word. Each subset uses its own split-half normalization. (C) Overall reading median against mean percentile rank in the multiple-demand network across four datasets. Circles have the same meaning as in Figure~\ref{fig:pareto}.}
+\label{fig:where}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
+\caption{\textbf{Larger models have lower behavioral alignment and higher neural alignment.} Behavioral alignment (left) and neural alignment (right) 
+as a function of model size across the benchmark. 
+Lines indicate least-squares fits over all models.}
+\label{fig:scaling}
+\end{figure*}
 
 \subsection{Memory Constraint Effects Are Not Robust Across 
 Controlled Comparisons}
@@ -525,25 +571,7 @@ alignment.
 None of the five tested memory mechanisms reliably improves 
 both forms of alignment.
 
-\label{sec:results-matched}
 
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.4pt}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccccc@{}}
-\toprule
- & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
- & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
- & (20) & (9) & (12) & (12) & (10) & (10) & (4) & (4) & (1) & (1) \\
-\midrule
-\csname @@input\endcsname matched_table.tex
-\bottomrule
-\end{tabular}}
-\caption{Effect of each memory constraint in our trained networks (SE below). The first five rows give the difference from standard Transformers of the same size, trained on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. The last two columns are the two control datasets (NS SPR: Natural Stories self-paced reading). Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
-\label{tab:matched}
-\end{table*}
 
 \subsection{Alignment Under High Cognitive Demands}
 \label{sec:results-where}
@@ -579,24 +607,10 @@ Thus, focusing on conditions associated with greater cognitive
 demands does not resolve the dissociation between behavioral 
 and neural alignment.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_where.pdf}
-\caption{Pareto fronts for three exploratory comparisons. (A) Natural Stories and Podcast pairs containing a word with high integration cost. (B) Median reading and Podcast scores for pairs containing a rare word. Each subset uses its own split-half normalization. (C) Overall reading median against mean percentile rank in the multiple-demand network across four datasets. Circles have the same meaning as in Figure~\ref{fig:pareto}.}
-\label{fig:where}
-\end{figure*}
 
 \subsection{Scaling Dissociates Behavioral and Neural Alignment}
 \label{sec:results-scale}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_scaling.pdf}
-\caption{Behavioral alignment (left) and neural alignment (right) 
-as a function of model size across the benchmark. 
-Lines indicate least-squares fits over all models.}
-\label{fig:scaling}
-\end{figure*}
 
 While memory constraints do not consistently improve both forms 
 of human alignment, model size exhibits systematic but opposing 
@@ -621,9 +635,6 @@ The same opposing trends are observed on Natural Stories
 When behavioral and neural alignment are considered jointly 
 (Figure~\ref{fig:pareto}A), no model achieves the highest alignment 
 on both dimensions.
-The Pareto front extends from our 125M noisy Transformer, which 
-achieves the highest behavioral alignment, to the RWKV-4 models 
-at the neural end of the trade-off.
 Across models, behavioral and neural alignment are negatively 
 correlated ($\rho=-.67$).
 This dissociation is also observed when considering Natural 
@@ -668,7 +679,7 @@ the amount of accessible information.
 Developing architectures that reconcile these two forms of 
 alignment therefore remains an open challenge.
 
-\section{Limitations.}
+\section{Limitations}
 Our controlled comparisons are restricted to models of at most 
 125M parameters and two training corpora, and all human datasets 
 are in English.
@@ -685,7 +696,7 @@ used to predict them.
 Our analyses of high cognitive demands are exploratory and 
 should be interpreted accordingly.
 
-\section{Conclusion.}
+\section{Conclusion}
 From the perspective of Marr's framework, correspondence with 
 human behavior and brain activity provides complementary 
 evidence about the algorithmic level of language processing.
