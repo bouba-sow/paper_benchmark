@@ -53,11 +53,17 @@ n = b.groupby("axis")[["n_models", "n_units"]].first()
 r = pd.read_csv(H / "data/robust_coefficients.csv")
 LAB = {"base": "As in Table~\\ref{tab:pooled}", "lineage": "Random intercept for model family", "slope": "Random slope of size by dataset",
        "slope_lin": "Both", "public": "Public models only", "le400M": "Models with at most 420M parameters",
-       "noabove1": "Without Pereira, Broderick, MEG-MASC"}
+       "noabove1": "Without Pereira, Broderick, MEG-MASC",
+       # added for the review (2026-12-22)
+       "zscore": "Scores standardized within dataset (SD units)", "zscore_lin": "\\quad with random intercept for model family",
+       "hetero": "Residual variance estimated per dataset", "corpus": "Reading measures averaged within corpus",
+       "nobloommolm": "Without BLOOM and MoLM", "nogptbert": "Without GPT-BERT models"}
+HELD = {"zscore", "zscore_lin", "hetero", "corpus", "nobloommolm", "nogptbert"}   # 2026-12-22: computed, kept for the response to reviewers, not in the paper
 R = []
 for s, lab in LAB.items():
+    if s in HELD: continue
     q = r[r.spec == s]; nm = int(q.n_models.iloc[0])
-    cells = [("--" if (s == "noabove1" and ax == "Behavior") else cell(get(q, t, axis=ax))) for ax in ("Behavior", "Brain") for t in ("memory", "data")]
+    cells = [("--" if ((s == "noabove1" and ax == "Behavior") or (s == "corpus" and ax == "Brain")) else cell(get(q, t, axis=ax))) for ax in ("Behavior", "Brain") for t in ("memory", "data")]
     R.append(f"{lab} & {nm} & " + " & ".join(cells) + r" \\")
 (H / "robust_table.tex").write_text("\n".join(R) + "\n"); print("\n".join(R))
 
@@ -161,7 +167,19 @@ for (g, f), d in fam.items():
         if last: FL.append(r"\addlinespace")
         FL.append(rf"\multicolumn{{4}}{{@{{}}l}}{{\textit{{{g}}} ({sum(x['n'] for (gg, _), x in fam.items() if gg == g)})}} \\"); last = g
     rng = d["lo"][1] if d["lo"][1] == d["hi"][1] else f"{d['lo'][1]}--{d['hi'][1]}"
-    ref = {"BabyLM": "BabyLM challenges (see text)", "Llama 3.2": r"\citep{grattafiori2024llama3}", "Ministral 3": "--"}.get(f, d["ref"])
+    ref = {"BabyLM": r"\citep{warstadt2023findings,hu2024secondbabylm}", "Llama 3.2": r"\citep{grattafiori2024llama3}", "Ministral 3": r"\citep{mistral2025mistral3}"}.get(f, d["ref"])
     name = {"Llama 3.2": "Llama 3.1 and 3.2", "BabyLM": "Submissions and baselines"}.get(f, f) + (", standard baselines" if (g, f) == ("Standard LLMs", "Forgetting Tr.") else "")
     FL.append(f"\\quad {name} & {d['n']} & {rng} & {ref} \\\\")
 (H / "family_list.tex").write_text("\n".join(FL) + "\n"); print("\n".join(FL)); assert sum(d["n"] for d in fam.values()) == 113
+
+# ---------------- appendix: Hugging Face identifiers of the 80 public models (added for the review, 2026-12-22)
+bm = pd.read_csv(H / "data/own_bench_seedmean.csv", dtype={"revision": str})
+bm = bm[bm.family != "attnc"].drop_duplicates("model_id").sort_values(["group", "family", "n_params"])
+GN = {"LLM": "Standard", "Memory-Constrained": "Memory-constrained", "BabyLM": "Data-constrained (BabyLM)"}
+ID = []
+for g, q in bm.groupby("group", sort=False):
+    tt = lambda x: r"\texttt{" + x.replace("_", r"\_").replace("/", r"/\allowbreak ").replace("-", r"-\allowbreak ") + "}"   # breakable identifier
+    ids = ", ".join(tt(m) + (rf" (revision {tt(r)})" if r != "main" else "") for m, r in zip(q.model_id, q.revision))
+    ID.append(rf"\emph{{{GN[g]}}} ({len(q)}): {ids}.")
+assert len(bm) == 80
+(H / "model_ids.tex").write_text("\n\n".join(ID) + "\n"); print(len(bm), "public model ids")

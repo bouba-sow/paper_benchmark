@@ -14,11 +14,25 @@ spec <- list(
   slope_lin = list(sub = function(d) d, re = "(1 + log_params|dataset) + (1|lineage) + (1|model_id)"),
   public    = list(sub = function(d) d[family != "attnc"], re = "(1|dataset) + (1|model_id)"),
   le400M    = list(sub = function(d) d[n_params <= 4.2e8], re = "(1|dataset) + (1|model_id)"),
-  noabove1  = list(sub = function(d) d[!dataset %in% c("pereira_fmri", "broderick", "megmasc")], re = "(1|dataset) + (1|model_id)"))
+  noabove1  = list(sub = function(d) d[!dataset %in% c("pereira_fmri", "broderick", "megmasc")], re = "(1|dataset) + (1|model_id)"),
+  # ---- added for the review (2026-12-22): scale of the scores, weight of the corpora, group assignments
+  zscore    = list(sub = function(d) d[, score_norm := (score_norm - mean(score_norm)) / sd(score_norm), by = dataset], re = "(1|model_id)"),
+  zscore_lin = list(sub = function(d) d[, score_norm := (score_norm - mean(score_norm)) / sd(score_norm), by = dataset], re = "(1|lineage) + (1|model_id)"),
+  rank      = list(sub = function(d) d[, score_norm := (frank(score_norm) - .5) / .N, by = dataset], re = "(1|model_id)"),
+  hetero    = list(sub = function(d) d, re = "(1|dataset) + (1|model_id)", hetero = TRUE),
+  corpus    = list(sub = function(d) d[, .(score_norm = mean(score_norm)), by = .(dataset = corpus, model_id, memory, data, log_params, lineage, family, n_params)],
+                   re = "(1|dataset) + (1|model_id)"),
+  nobloommolm = list(sub = function(d) d[!family %in% c("bloom", "molm")], re = "(1|dataset) + (1|model_id)"),
+  nogptbert = list(sub = function(d) d[!grepl("gpt-bert", model_id)], re = "(1|dataset) + (1|model_id)"))
+d0[, corpus := sub("_(fp|gp|sp|tt|sr|tsr|spr)$", "", dataset)]
 out <- list()
 for (mod in c("Behavior", "Brain")) for (nm in names(spec)) {
-  d <- spec[[nm]]$sub(d0[modality == mod & is.finite(score_norm)])
-  m <- lmer(as.formula(paste("score_norm ~ memory * data + log_params +", spec[[nm]]$re)), data = d, REML = TRUE, control = ctrl)
+  d <- spec[[nm]]$sub(copy(d0[modality == mod & is.finite(score_norm)]))
+  d <- copy(d); f <- as.formula(paste("score_norm ~ memory * data + log_params +", spec[[nm]]$re))
+  m <- lmer(f, data = d, REML = TRUE, control = ctrl)
+  if (isTRUE(spec[[nm]]$hetero)) {   # residual variance free per dataset: weights 1 / residual variance of the dataset, iterated 3 times
+    for (k in 1:3) { d[, w := 1 / var(resid(m)[.I]), by = dataset]; d[, w := w / mean(w)]; m <- lmer(f, data = d, weights = w, REML = TRUE, control = ctrl) }
+  }
   s <- as.data.table(coef(summary(m)), keep.rownames = "term"); setnames(s, c("term", "beta", "se", "df", "t", "p"))
   s[, `:=`(axis = mod, spec = nm, n_models = uniqueN(d$model_id), n_units = uniqueN(d$dataset), singular = isSingular(m))]
   out[[length(out) + 1]] <- s

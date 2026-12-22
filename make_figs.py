@@ -34,7 +34,7 @@ for ax, a, lab in zip(axes, ("reading", "brain"), ("Reading times (20 measures)"
     rho = spearmanr(q.lp, q[a]); std = q[q.group == "LLM"]; rs = spearmanr(std.lp, std[a]); ls = linregress(std.lp, std[a])
     out.append(dict(axis=a, n=len(q), slope_per_decade=r.slope, r=r.rvalue, spearman=rho.statistic, p=rho.pvalue,
                     n_std=len(std), slope_std=ls.slope, spearman_std=rs.statistic, p_std=rs.pvalue))
-    ax.set_xscale("log"); ax.set_xlabel("Parameters"); ax.set_ylabel({"reading": "Behavioral similarity", "brain": "Brain similarity"}[a]); ax.set_title(lab, fontsize=9)
+    ax.set_xscale("log"); ax.set_xlabel("Parameters"); ax.set_ylabel({"reading": "Behavioral alignment", "brain": "Neural alignment"}[a]); ax.set_title(lab, fontsize=9)
     ax.text(.03, .04 if a == "brain" else .04, f"Spearman $\\rho$ = {rho.statistic:+.2f}", transform=ax.transAxes, fontsize=8)
 axes[1].legend(frameon=False, fontsize=7, loc="upper left", handletextpad=.2)
 fig.tight_layout(); fig.savefig(H / "figures/fig_scaling.pdf"); plt.close(fig)
@@ -183,14 +183,14 @@ W = B[B.dataset.isin(["podcast_ieeg", "naturalstories_spr"])].pivot_table(index=
 P2 = W.dropna().rename(columns={"podcast_ieeg": "x", "naturalstories_spr": "y"}).join(meta)
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 8})
 fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.9)); LAB = []
-for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "ECoG & SPR"), "AB"):
+for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "Natural Stories & Podcast"), "AB"):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
     k = front(P.x, P.y); F = P.iloc[k].sort_values("x")
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
     LAB.append((ax, F))
-    ax.set_xlabel("Brain similarity", fontsize=9); ax.set_ylabel("Behavioral similarity", fontsize=9)
+    ax.set_xlabel("Neural alignment", fontsize=9); ax.set_ylabel("Behavioral alignment", fontsize=9)
     ax.set_title(ttl, fontsize=10.5, fontweight="bold"); ax.text(-.16, 1.07, let, transform=ax.transAxes, fontsize=14, fontweight="bold")
     ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=P.x.max() * 1.22)
     print("front", ttl, [short(m) for m in F.index]); print("  n", len(P), "rho", round(spearmanr(P.x, P.y).statistic, 3))
@@ -264,15 +264,15 @@ mdx = MD[MD.network == "md"].groupby("model_id")["rank"].agg(["mean", "size"]); 
 PC = pd.DataFrame({"y": C.reading, "x": mdx}).dropna().join(M2)
 fig, axes = plt.subplots(1, 3, figsize=(8.6, 3.5)); LAB = []
 for ax, P, let, ttl, xl in zip(axes, (PA, PB, PC), "ABC", ("Syntactic memory load", "Rare words", "Multiple-demand network"),
-                               ("Brain similarity", "Brain similarity", "Brain similarity, MD network\n(mean percentile rank, 4 datasets)")):
+                               ("Neural alignment", "Neural alignment", "Neural alignment, MD network\n(mean percentile rank, 4 datasets)")):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
     k = front(P.x, P.y); F = P.iloc[k].sort_values("x")
     ax.plot(F.x, F.y, color="#222222", lw=1.2, zorder=3); ax.scatter(F.x, F.y, s=34, facecolors="none", edgecolors="#111111", lw=1.2, zorder=4)
     LAB.append((ax, F))
-    ax.set_xlabel(xl, fontsize=8.5); ax.set_ylabel("Behavioral similarity", fontsize=8.5); ax.set_title(ttl, fontsize=10, fontweight="bold")
-    ax.text(-.2, 1.07, let, transform=ax.transAxes, fontsize=14, fontweight="bold"); ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=P.x.max() * 1.6)
+    ax.set_xlabel(xl, fontsize=8.5); ax.set_ylabel("Behavioral alignment", fontsize=8.5); ax.set_title(ttl, fontsize=10, fontweight="bold")
+    ax.text(-.2, 1.07, let, transform=ax.transAxes, fontsize=14, fontweight="bold"); ax.set_ylim(top=P.y.max() * 1.12); ax.set_xlim(right=1.0 if let == "C" else P.x.max() * 1.6)   # C is a percentile rank: at most 1
     print("panel", let, "n", len(P), "rho", round(spearmanr(P.x, P.y).statistic, 3), "front", [short(m) for m in F.index])
 h1 = [Line2D([], [], marker="o", ls="", color=c, label=n, ms=5) for n, c in PCOL.values()]
 fig.legend(handles=h1, fontsize=7.5, loc="upper center", ncol=4, frameon=False, handletextpad=.2)

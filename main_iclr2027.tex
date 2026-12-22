@@ -28,7 +28,7 @@ Together, our findings motivate the development of new memory-constrained archit
 \setlength{\fboxsep}{0pt}
 \newcommand{\relabel}[4]{\put(#1,#2){\colorbox{white}{\makebox(#3,24)[l]{\sffamily\scriptsize #4}}}}
 \begin{picture}(879,730)
-\put(0,0){\includegraphics[page=1,trim=10 318 10 45,clip,width=\textwidth]{figures/figures_llm_human_benchmark.pdf}}
+\put(0,0){\includegraphics[trim=10 318 10 45,clip,width=\textwidth]{figures/fig_overview_page.png}}
 \relabel{86}{162}{155}{Self-paced reading (3)}
 \relabel{86}{125}{155}{Eye tracking (17)}
 \relabel{316}{167}{122}{fMRI (4)}
@@ -286,6 +286,9 @@ dissimilarities as
 \end{align}
 Computing these dissimilarities across all word pairs yields 
 the corresponding model and behavioral RDMs.
+We sum subword log-probabilities and do not apply the correction 
+for tokenizers with leading whitespace 
+\citep{pimentel2024compute,oh2024leading}.
 
 \paragraph{Neural dissimilarity.}
 Let $\mathbf{z}_i^{(\ell)}$ denote the representation of 
@@ -364,6 +367,8 @@ compute the same predictive gain between two halves of the
 participants, averaged over 15 random splits.
 Each model's score is normalized by this split-half reference 
 value.
+The reference uses half of the participants and is not an upper 
+bound, so normalized scores can exceed one.
 We define \emph{behavioral alignment} as the median normalized 
 score across the 20 reading measures, and \emph{neural alignment} 
 as the median normalized score across the nine neural datasets.
@@ -445,6 +450,24 @@ high behavioral and neural alignment.
 \subsection{Alignment of Cognitively Constrained Models}
 \label{sec:results-pooled}
 
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+ & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
+ & (20) & (9) & (12) & (12) & (10) & (10) & (4) & (4) & (1) & (1) \\
+\midrule
+\csname @@input\endcsname matched_table.tex
+\bottomrule
+\end{tabular}}
+\caption{Effect of each memory constraint in our trained networks (SE below). The first five rows give the difference from standard Transformers of the same size, trained on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. The last two columns are the two control datasets (NS SPR: Natural Stories self-paced reading). Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
+\label{tab:matched}
+\end{table*}
+
 Table~\ref{tab:pooled} compares behavioral and neural alignment 
 across the four model groups at matched model size.
 Memory-constrained models trained outside BabyLM exhibit greater 
@@ -471,23 +494,6 @@ On Natural Stories and Podcast (Figure~\ref{fig:pareto}B),
 the behavioral end contains only BabyLM GPT-BERT models and 
 the rest of the front only standard models.
 
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.4pt}
-\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccccc@{}}
-\toprule
- & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
- & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
- & (20) & (9) & (12) & (12) & (10) & (10) & (4) & (4) & (1) & (1) \\
-\midrule
-\csname @@input\endcsname matched_table.tex
-\bottomrule
-\end{tabular}}
-\caption{Effect of each memory constraint in our trained networks (SE below). The first five rows give the difference from standard Transformers of the same size, trained on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. The last two columns are the two control datasets (NS SPR: Natural Stories self-paced reading). Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
-\label{tab:matched}
-\end{table*}
 
 These opposing associations are also observed when considering 
 Natural Stories and Podcast independently 
@@ -503,6 +509,8 @@ Although these comparisons suggest a behavioral advantage
 of cognitively motivated constraints, the advantage associated 
 with memory constraints is relatively small and sensitive to 
 alternative statistical specifications (Table~\ref{tab:robust}).
+Neither memory effect is significant with a random intercept 
+for model family.
 We therefore examine whether these effects persist under 
 controlled comparisons with standard Transformers of the same 
 size and training corpus.
@@ -510,7 +518,7 @@ size and training corpus.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_where.pdf}
-\caption{\textbf{The trade-off between behavioral and neural alignment remains under high cognitive demands.} (A) Natural Stories and Podcast pairs containing a word with high integration cost. (B) Median reading and Podcast scores for pairs containing a rare word. Each subset uses its own split-half normalization. (C) Overall reading median against mean percentile rank in the multiple-demand network across four datasets. Circles have the same meaning as in Figure~\ref{fig:pareto}.}
+\caption{\textbf{No constraint improves both forms of alignment under high cognitive demands.} (A) Natural Stories and Podcast pairs containing a word with high integration cost. (B) Median reading and Podcast scores for pairs containing a rare word. Each subset uses its own split-half normalization. (C) Overall reading median against mean percentile rank in the multiple-demand network across four datasets. Circles have the same meaning as in Figure~\ref{fig:pareto}.}
 \label{fig:where}
 \end{figure*}
 
@@ -536,6 +544,9 @@ in either form of alignment.
 Taken together, they change behavioral alignment by $+.008$ 
 (95\% CI $[-.002,.018]$) and neural alignment by $+.018$ 
 ($[-.042,.079]$).
+These intervals exclude behavioral gains above $.018$ and neural 
+gains above $.079$, which are small next to the fitted differences 
+between our 27M and 125M models ($.047$ and $.27$).
 Noisy attention tends to improve behavioral alignment ($+.019$, 
 $[-.007,.045]$) while reducing neural alignment ($-.163$, 
 $[-.443,.117]$), although neither average effect is significant.
@@ -599,6 +610,9 @@ network, associated with working memory and other demanding
 tasks \citep{duncan2010multiple,fedorenko2013broad}.
 No constraint significantly improves model rankings within 
 this network.
+Scores in the two networks are highly correlated across models 
+($\rho=.96$ to $.99$; Table~\ref{tab:md}), so this analysis can 
+detect only large network-specific benefits.
 
 Behavioral and neural alignment remain negatively correlated 
 across all three analyses ($\rho=-.79$, $-.76$, and $-.75$, 
@@ -637,6 +651,8 @@ When behavioral and neural alignment are considered jointly
 on both dimensions.
 Across models, behavioral and neural alignment are negatively 
 correlated ($\rho=-.67$).
+This correlation is largely explained by model size: after 
+adjusting for the number of parameters, it is $-.10$ ($p=.29$).
 This dissociation is also observed when considering Natural 
 Stories and Podcast independently ($\rho=-.81$;
 Figure~\ref{fig:pareto}B).
@@ -693,6 +709,13 @@ in model features as well as differences in human measures.
 Future studies should examine behavioral and neural responses 
 to the same stimuli and systematically vary the model features 
 used to predict them.
+The soft constraints also replace the rotary position embeddings 
+of the standard model, so these comparisons change the positional 
+encoding as well.
+For noisy attention and the hard window, the neural confidence 
+intervals are wide, and noisy networks are evaluated with their 
+noise (averaged over 100 draws); we did not score their 
+noise-free activations.
 Our analyses of high cognitive demands are exploratory and 
 should be interpreted accordingly.
 
@@ -744,7 +767,7 @@ All 63 configurations are trained with seeds 1--3, and each soft mechanism on th
 
 \paragraph{Hard window.} Each token attends only to itself and the $N-1$ tokens that precede it. With $L$ layers, a prediction can depend on at most $L(N-1)+1$ tokens, the receptive field of the model. We choose $N$ so that the receptive field is 13, 25 or 49 tokens at every size: $N=7$, 13, 25 with two layers, $N=4$, 7, 13 with four, and $N=2$, 3, 5 with twelve. Hard-window models are trained on the Pile only.
 
-\paragraph{Networks in each comparison.} All 198 networks enter the comparisons of Section~\ref{sec:results-matched}. Each constraint is compared with the standard networks of the same sizes and corpora.
+\paragraph{Networks in each comparison.} All 198 networks enter the comparisons of Section~\ref{sec:results-matched}. Each constraint is compared with the standard networks of the same sizes and corpora. The fourth seeds of the soft mechanisms on the Pile have no standard network of the same seed: their matched set contains only constrained networks, and they inform the comparison through the other terms of the regression.
 
 
 \section{Datasets}
@@ -795,7 +818,7 @@ We store the upper triangle of each representational dissimilarity matrix (RDM).
 \subsection{Noise ceilings}
 \label{app:rsa-ceilings}
 
-For each of 15 participant splits, we construct separate RDMs from each half's channels or mean reading times. We fit the same regressions with the same folds and controls as for model scoring, using one half as predictor and the other as target. The log-likelihood gains in both directions are pooled and divided by the combined test-pair count before averaging across splits \citep{timkey2026dissociation}.
+For each of 15 participant splits, we construct separate RDMs from each half's channels or mean reading times. We fit the same regressions with the same folds and controls as for model scoring, using one half as predictor and the other as target. The log-likelihood gains in both directions are pooled and divided by the combined test-pair count before averaging across splits \citep{timkey2026dissociation}. The reference is not corrected for the halved sample, so it underestimates what the full sample allows, by an amount that differs across datasets. This is why several datasets have normalized scores above one (Table~\ref{tab:units}).
 
 \section{Story-Listening fMRI}
 \label{app:continuous}
@@ -825,15 +848,51 @@ Within each dataset and region set, we rank the 198 trained networks by raw scor
 \paragraph{Scoring.} Pairs of words are \emph{easy--easy} (or \emph{frequent--frequent}) when both words are in the undemanding class, and \emph{any-hard} (or \emph{any-rare}) when at least one is in the demanding class. The RDM regression is refitted within each kind of pair, with the same folds, and the result is divided by a split-half ceiling computed on the same pairs. A measure enters the regressions of Table~\ref{tab:matched} if the demanding class has at least 250 words and the ceilings of both kinds of pairs are stable across splits (coefficient of variation below 0.5).
 
 
+
+
 \section{Initialization and Context Controls}
 \label{app:lin}
 \paragraph{Untrained networks.} For ten Pythia-deduped sizes (14M to 12B) we score the released step-zero checkpoints with the same feature and scoring pipeline as the trained networks (Table~\ref{tab:untrained}). On every neural dataset the untrained median is less than 10\% of the trained one, and the trained score minus the initial score correlates positively with size ($.52$ to $.98$). The association of size with neural scores is thus an association with what training adds.
 
 \paragraph{Comparison with \citet{lin2025vectors}.} This result is specific to the evaluation protocol. In a separate ridge regression on Pereira with the released code of \citet{lin2025vectors} and eight sizes (70M to 12B), we encode the passage, take the final word of each sentence, and fit ridge regressions to language voxels with the two baseline predictors and nested selection of layer and penalty. The correlation of the training gain with size is $-.83$ when folds hold out sentences and $-.10$ when they hold out passages. Sentences within a passage share input and may share neural structure \citep{hadidi2026spurious}. The benchmark encodes Pereira sentences individually.
 
+\begin{table*}[t]
+\begin{minipage}[t]{.42\textwidth}
+\centering
+\footnotesize
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lcccc@{}}
+\toprule
+Dataset & Models & Ceiling, language & Ceiling, MD & $\rho$ \\
+\midrule
+\csname @@input\endcsname md_table.tex
+\bottomrule
+\end{tabular}}
+\caption{The four datasets of the MD analysis. Ceiling: split-half gain in log-likelihood per pair, language and MD network. $\rho$: Spearman correlation between the raw scores on the two networks across the benchmark models. $^{a}$Two passage sets (243 and 384 sentences), scored separately.}
+\label{tab:md}
+\end{minipage}\hfill
+\begin{minipage}[t]{.55\textwidth}
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Median score} & \multicolumn{3}{c}{$\rho$ with size} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Dataset & Trained & Untrained & Trained & Untrained & Difference \\
+\midrule
+\csname @@input\endcsname untrained_table.tex
+\bottomrule
+\end{tabular}}
+\caption{Trained and untrained (step 0) Pythia-deduped on the nine neural datasets. Median normalized score over the ten sizes; Spearman correlation with model size of the trained score, the untrained score, and their difference.}
+\label{tab:untrained}
+\end{minipage}
+\end{table*}
+
+
+
+
 \clearpage
 \begin{table*}[p]
-\centering\small
+\centering\footnotesize
 \begin{tabular}{@{}lccccc@{}}
 \toprule
  & Ceiling & Median & Max & $\rho$ size, all & $\rho$ size, standard \\
@@ -847,7 +906,7 @@ Within each dataset and region set, we rank the 198 trained networks by raw scor
 
 \begin{table*}[p]
 \centering
-\small\setlength{\tabcolsep}{3pt}
+\footnotesize\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{@{}lccccc@{}}
 \toprule
  & & \multicolumn{2}{c}{Behavior} & \multicolumn{2}{c}{Brain} \\
@@ -857,15 +916,23 @@ Variant & Models & Memory & Data & Memory & Data \\
 \csname @@input\endcsname robust_table.tex
 \bottomrule
 \end{tabular}}
-\caption{Alternative specifications for Table~\ref{tab:pooled}. Coefficients (SE) for memory outside BabyLM and BabyLM without a memory constraint. Stars use unadjusted tests at the thresholds in Table~\ref{tab:pooled}. The last row omits neural datasets whose median exceeds one.}
+\caption{Alternative specifications for Table~\ref{tab:pooled}. Coefficients (SE) for memory outside BabyLM and BabyLM without a memory constraint. Stars use unadjusted tests at the thresholds in Table~\ref{tab:pooled}, which uses Holm adjustment; this is why some stars of the first row differ from those of Table~\ref{tab:pooled}.}
 \label{tab:robust}
 \end{table*}
 
-\clearpage
+
+
+
+
+
+
 \begin{table*}[p]
 \centering
-\small
-\begin{tabular}{@{}lcccc@{}}
+\begin{minipage}[t]{.6\textwidth}
+
+\centering
+\footnotesize
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lcccc@{}}
 \toprule
 & \multicolumn{2}{c}{Reading} & \multicolumn{2}{c}{Neural}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
@@ -873,9 +940,26 @@ Mechanism & 27M & 125M & 27M & 125M \\
 \midrule
 \csname @@input\endcsname endpoint_table.tex
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Observed differences from the standard Transformer at the smallest and largest sizes, on the Pile. We subtract the score of the standard network of the same size, seed and dataset, then average over settings, seeds and measures. The regressions include 46M as well.}
 \label{tab:endpoints}
+
+\vspace{1.2em}
+
+\centering
+\footnotesize
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{5}{c}{$\lambda$} \\
+\cmidrule(l){3-7}
+Training set & Size & 0 & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ & $10^{-1}$ \\
+\midrule
+\csname @@input\endcsname theta_table.tex
+\bottomrule
+\end{tabular}}
+\caption{Noisy attention: learned decay rate $\theta$ of the noise precision (mean over heads, layers and three seeds) for each noise penalty $\lambda$. The precision of a token $d$ positions back is proportional to $e^{-\theta d}$, so it halves every $0.69/\theta$ tokens.}
+\label{tab:theta}
+\end{minipage}
 \end{table*}
 
 \begin{table*}[p]
@@ -895,51 +979,5 @@ Mechanism & 27M & 125M & 27M & 125M \\
 \label{tab:dose}
 \end{table*}
 
-\begin{table*}[p]
-\centering
-\small
-\begin{tabular}{@{}llccccc@{}}
-\toprule
- & & \multicolumn{5}{c}{$\lambda$} \\
-\cmidrule(l){3-7}
-Training set & Size & 0 & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ & $10^{-1}$ \\
-\midrule
-\csname @@input\endcsname theta_table.tex
-\bottomrule
-\end{tabular}
-\caption{Noisy attention: learned decay rate $\theta$ of the noise precision (mean over heads, layers and three seeds) for each noise penalty $\lambda$. The precision of a token $d$ positions back is proportional to $e^{-\theta d}$, so it halves every $0.69/\theta$ tokens.}
-\label{tab:theta}
-\end{table*}
-
-\clearpage
-\begin{table*}[p]
-\centering
-\small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Dataset & Models & Ceiling, language & Ceiling, MD & $\rho$ \\
-\midrule
-\csname @@input\endcsname md_table.tex
-\bottomrule
-\end{tabular}
-\caption{The four datasets of the MD analysis. Ceiling: split-half gain in log-likelihood per pair, language and MD network. $\rho$: Spearman correlation between the raw scores on the two networks across the benchmark models. $^{a}$Two passage sets (243 and 384 sentences), scored separately.}
-\label{tab:md}
-\end{table*}
-
-\begin{table*}[p]
-\centering
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
- & \multicolumn{2}{c}{Median score} & \multicolumn{3}{c}{$\rho$ with size} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-6}
-Dataset & Trained & Untrained & Trained & Untrained & Difference \\
-\midrule
-\csname @@input\endcsname untrained_table.tex
-\bottomrule
-\end{tabular}
-\caption{Trained and untrained (step 0) Pythia-deduped on the nine neural datasets. Median normalized score over the ten sizes; Spearman correlation with model size of the trained score, the untrained score, and their difference.}
-\label{tab:untrained}
-\end{table*}
 
 \end{document}

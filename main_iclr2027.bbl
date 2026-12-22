@@ -1,4 +1,4 @@
-\begin{thebibliography}{84}
+\begin{thebibliography}{78}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
@@ -9,16 +9,6 @@ Samira Abnar, Lisa Beinborn, Rochelle Choenni, and Willem Zuidema. 2019.
   language models and brains}.
 \newblock In \emph{Proceedings of the 2019 ACL Workshop BlackboxNLP: Analyzing
   and Interpreting Neural Networks for NLP}, pages 191--203, Florence, Italy.
-
-\bibitem[{AlKhamissi et~al.(2025)AlKhamissi, Tuckute, Tang, Binhuraib,
-  Bosselut, and Schrimpf}]{alkhamissi-etal-2025-language}
-Badr AlKhamissi, Greta Tuckute, Yingtian Tang, Taha Osama~A Binhuraib, Antoine
-  Bosselut, and Martin Schrimpf. 2025.
-\newblock \href {https://doi.org/10.18653/v1/2025.emnlp-main.1237} {From
-  language to cognition: How {LLM}s outgrow the human language network}.
-\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
-  Natural Language Processing}, pages 24321--24339, Suzhou, China. Association
-  for Computational Linguistics.
 
 \bibitem[{Berzak et~al.(2025)Berzak, Malmaud, Shubi, Meiri, Lion, and
   Levy}]{berzak2025onestop}
@@ -358,14 +348,6 @@ Nima Hadidi, Ebrahim Feghhi, Bryan~H. Song, Idan~A. Blank, and Jonathan~C. Kao.
   methods and overlooked confounds}.
 \newblock \emph{Nature Communications}, 17:5769.
 
-\bibitem[{Hahn et~al.(2022)Hahn, Futrell, Levy, and
-  Gibson}]{hahn2022resourcerational}
-Michael Hahn, Richard Futrell, Roger Levy, and Edward Gibson. 2022.
-\newblock A resource-rational model of human processing of recursive linguistic
-  structure.
-\newblock \emph{Proceedings of the National Academy of Sciences},
-  119(43):e2122602119.
-
 \bibitem[{Hale(2001)}]{hale2001probabilistic}
 John Hale. 2001.
 \newblock A probabilistic {E}arley parser as a psycholinguistic model.
@@ -417,28 +399,11 @@ Ryan~J. Hubbard, Joost Rommers, Cassandra~L. Jacobs, and Kara~D. Federmeier.
   recognition memory}.
 \newblock \emph{Frontiers in Human Neuroscience}, 13:291.
 
-\bibitem[{Huh et~al.(2024)Huh, Cheung, Wang, and Isola}]{huh2024platonic}
-Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola. 2024.
-\newblock Position: The platonic representation hypothesis.
-\newblock In \emph{Proceedings of the 41st International Conference on Machine
-  Learning (ICML)}, volume 235 of \emph{Proceedings of Machine Learning
-  Research}, pages 20617--20642.
-\newblock ArXiv:2405.07987.
-
 \bibitem[{Kennedy et~al.(2003)Kennedy, Hill, and Pynte}]{kennedy2003dundee}
 Alan Kennedy, Robin Hill, and Jo{\"e}l Pynte. 2003.
 \newblock The dundee corpus.
 \newblock In \emph{Proceedings of the 12th European Conference on Eye
   Movement}.
-
-\bibitem[{Keshev et~al.(2025)Keshev, Cartner, Meltzer-Asscher, and
-  Dillon}]{keshev2025working}
-Maayan Keshev, Mandy Cartner, Aya Meltzer-Asscher, and Brian Dillon. 2025.
-\newblock A working memory model of sentence processing as binding morphemes to
-  syntactic positions.
-\newblock \emph{Topics in Cognitive Science}, 17(1):88--105.
-\newblock Part of the topic ``Best of Papers from the 2024 Cognitive Science
-  Society Conference''.
 
 \bibitem[{Kriegeskorte et~al.(2008)Kriegeskorte, Mur, and
   Bandettini}]{kriegeskorte2008rsa}
@@ -446,15 +411,6 @@ Nikolaus Kriegeskorte, Marieke Mur, and Peter Bandettini. 2008.
 \newblock Representational similarity analysis -- connecting the branches of
   systems neuroscience.
 \newblock \emph{Frontiers in Systems Neuroscience}, 2:4.
-
-\bibitem[{Kuribayashi et~al.(2025)Kuribayashi, Oseki, Ben~Taieb, Inui, and
-  Baldwin}]{kuribayashi2025humanlike}
-Tatsuki Kuribayashi, Yohei Oseki, Souhaib Ben~Taieb, Kentaro Inui, and Timothy
-  Baldwin. 2025.
-\newblock Large language models are human-like internally.
-\newblock \emph{Transactions of the Association for Computational Linguistics},
-  13.
-\newblock ArXiv:2502.01615.
 
 \bibitem[{Kuribayashi et~al.(2022)Kuribayashi, Oseki, Brassard, and
   Inui}]{kuribayashi2022context}
@@ -538,6 +494,12 @@ David Marr. 1982.
   Representation and Processing of Visual Information}.
 \newblock Henry Holt and Co., Inc., USA.
 
+\bibitem[{{Mistral AI}(2025)}]{mistral2025mistral3}
+{Mistral AI}. 2025.
+\newblock Introducing {M}istral 3.
+\newblock \url{https://mistral.ai/news/mistral-3}.
+\newblock Release of the Ministral 3 family, 2 December 2025.
+
 \bibitem[{Oh and Schuler(2023{\natexlab{a}})}]{ohschuler2023twobillion}
 Byung-Doh Oh and William Schuler. 2023{\natexlab{a}}.
 \newblock Transformer-based language model surprisal predicts human reading
@@ -550,6 +512,14 @@ Byung-Doh Oh and William Schuler. 2023{\natexlab{b}}.
   provide a poorer fit to human reading times?
 \newblock \emph{Transactions of the Association for Computational Linguistics},
   11:336--350.
+
+\bibitem[{Oh and Schuler(2024)}]{oh2024leading}
+Byung-Doh Oh and William Schuler. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.emnlp-main.202} {Leading
+  whitespaces of language models' subword vocabulary pose a confound for
+  calculating word probabilities}.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 3464--3472, Miami, Florida, USA.
 
 \bibitem[{Pasquiou et~al.(2022)Pasquiou, Lakretz, Hale, Thirion, and
   Pallier}]{pasquiou2022neural}
@@ -586,11 +556,12 @@ Francisco Pereira, Bin Lou, Brianna Pritchett, Samuel Ritter, Samuel~J.
   activation.
 \newblock \emph{Nature Communications}, 9:963.
 
-\bibitem[{Press et~al.(2022)Press, Smith, and Lewis}]{press2021train}
-Ofir Press, Noah~A. Smith, and Mike Lewis. 2022.
-\newblock Train short, test long: Attention with linear biases enables input
-  length extrapolation.
-\newblock In \emph{International Conference on Learning Representations}.
+\bibitem[{Pimentel and Meister(2024)}]{pimentel2024compute}
+Tiago Pimentel and Clara Meister. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.emnlp-main.1020} {How to
+  compute the probability of a word}.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 18358--18375, Miami, Florida, USA.
 
 \bibitem[{Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
   Sutskever}]{radford2019gpt2}
@@ -662,27 +633,11 @@ Nathaniel~J. Smith and Roger Levy. 2013.
 \newblock The effect of word predictability on reading time is logarithmic.
 \newblock \emph{Cognition}, 128(3):302--319.
 
-\bibitem[{Su et~al.(2024)Su, Ahmed, Lu, Pan, Bo, and Liu}]{su2024roformer}
-Jianlin Su, Murtadha Ahmed, Yu~Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu.
-  2024.
-\newblock {RoFormer}: Enhanced transformer with rotary position embedding.
-\newblock \emph{Neurocomputing}, 568:127063.
-
 \bibitem[{Szewczyk and Federmeier(2022)}]{szewczyk2022context}
 James~M. Szewczyk and Kara~D. Federmeier. 2022.
 \newblock Context-based facilitation of semantic access follows both
   logarithmic and linear functions of stimulus probability.
 \newblock \emph{Journal of Memory and Language}, 123:104311.
-
-\bibitem[{Tan et~al.(2025)Tan, Yang, Courville, Panda, and
-  Shen}]{tan2025scaling}
-Shawn Tan, Songlin Yang, Aaron Courville, Rameswar Panda, and Yikang Shen.
-  2025.
-\newblock Scaling stick-breaking attention: An efficient implementation and
-  in-depth study.
-\newblock In \emph{The Thirteenth International Conference on Learning
-  Representations (ICLR)}.
-\newblock ArXiv:2410.17980.
 
 \bibitem[{{Team OLMo} et~al.(2025){Team OLMo}, Walsh, Soldaini, Groeneveld, Lo,
   Arora, Bhagia, Gu, Huang, Jordan, Lambert, Schwenk, Tafjord, Anderson,
@@ -812,12 +767,6 @@ Weijie Xu, Brian Dillon, and Richard Futrell. 2026.
 \newblock In \emph{Proceedings of the 64th Annual Meeting of the Association
   for Computational Linguistics (Volume 1: Long Papers)}, pages 33603--33618,
   San Diego, California, USA.
-
-\bibitem[{Xu and Futrell(2026)}]{xufutrell2026strategic}
-Weijie Xu and Richard Futrell. 2026.
-\newblock Strategic resource allocation in memory encoding: An efficiency
-  principle shaping language processing.
-\newblock \emph{Journal of Memory and Language}, 146:104706.
 
 \bibitem[{Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao, Huang,
   Lv, Zheng, Liu, Zhou, Huang, Hu, Ge, Wei, Lin, Tang, Yang, Tu, Zhang, Yang,
