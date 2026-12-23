@@ -1,8 +1,8 @@
-# Two-dataset control (user 2026-12-15): Tables 1-2 regressions on Natural Stories SPR (behavior) and Podcast ECoG (brain) alone.
+# Two-dataset control (user 2026-12-15): Tables 1-2 regressions on Natural Stories SPR (behavior) and Le Petit Prince fMRI (brain; Podcast ECoG until 2026-12-23) alone.
 #   pooled  : data/own_bench_seedmean.csv (seed means, one row per model) -> OLS  score_norm ~ memory*data + log_params
 # Holm over the three constraint terms of each fit. Output: data/two_dataset_coef.csv
 suppressPackageStartupMessages({ library(lme4); library(lmerTest); library(data.table) })
-DS <- c(Behavior = "naturalstories_spr", Brain = "podcast_ieeg"); out <- list()
+DS <- c(Behavior = "naturalstories_spr", Brain = "lpp_fmri"); out <- list()
 b <- fread("data/own_bench_seedmean.csv")
 for (ax in names(DS)) {
   d <- b[dataset == DS[[ax]] & is.finite(score_norm)]

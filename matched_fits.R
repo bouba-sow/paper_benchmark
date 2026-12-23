@@ -2,7 +2,7 @@
 #   analysis  main (all datasets; axis reading | brain)   data/matched_input.csv
 #             dlt, freq (word classes; easy-easy | any-hard, measures with >= 250 class words)   data/bins/<analysis>/own_fit_input.csv
 #             md (percentile rank; lang | md)   data/md_rank_input.csv
-#             one (Natural Stories SPR, Podcast ECoG alone)   data/matched_input.csv
+#             one (Natural Stories SPR, Le Petit Prince fMRI alone)   data/matched_input.csv
 #   level     fx_type     type * corpus + log10 size on the three soft constraints (ALiBi, forgetting, stick-breaking) and their standard
 #                         twins (cells without a soft model are left out): the fit of the earlier version of the table.
 #             fx_cls      the same networks, Memory * Data + log10 size (one indicator for the three soft constraints)
@@ -81,7 +81,7 @@ for (an in c("dlt", "freq")) {
 }
 d <- prep(fread("data/md_rank_input.csv")); d[, `:=`(y = score, ms = paste(dataset, corpus, size, seed))]
 for (ax in c("lang", "md")) add(levels_of(d[axis == ax], RE5, TRUE), "md", ax)
-for (ds in c("naturalstories_spr", "podcast_ieeg")) {
+for (ds in c("naturalstories_spr", "lpp_fmri")) {
   x <- m[dataset == ds]; x[, ms := paste(corpus, size, seed)]
   add(levels_of(x, c("arch", "ms"), TRUE, never = character()), "one", ds)
 }

@@ -44,7 +44,7 @@ for ax, lab in (("Behavior", "Behavior"), ("Brain", "Brain")):
 tw = pd.read_csv(H / "data/two_dataset_coef.csv")
 tp = holm(tw[tw.fit == "pooled"], "axis", "log_params")
 L += [r"\addlinespace", r"\multicolumn{5}{@{}l}{\textit{One dataset on each side}} \\"]
-for ax, lab in (("Behavior", "Behavior, Natural Stories SPR"), ("Brain", "Brain, Podcast ECoG")):
+for ax, lab in (("Behavior", "Behavior, Natural Stories SPR"), ("Brain", "Brain, Le Petit Prince fMRI")):
     L.append(f"\\quad {lab} & " + " & ".join(cellh(get(tp, t, axis=ax)) for t in T) + r" \\")
 n = b.groupby("axis")[["n_models", "n_units"]].first()
 (H / "pooled_table.tex").write_text("\n".join(L) + "\n"); print(n.to_string()); print("\n".join(L))
@@ -123,7 +123,7 @@ for (vec, ctx), lab in ((("final word", "passage"), "Final word, passage context
 # Stars: Holm within each fit (p_holm of matched_fits.R).
 mc = pd.read_csv(H / "data/matched_coef.csv"); mc["ph"] = mc.p_holm.fillna(mc.p)
 COLS = [("main", "reading"), ("main", "brain"), ("dlt", "easy-easy"), ("dlt", "any-hard"), ("freq", "easy-easy"), ("freq", "any-hard"),
-        ("md", "lang"), ("md", "md"), ("one", "naturalstories_spr"), ("one", "podcast_ieeg")]
+        ("md", "lang"), ("md", "md"), ("one", "naturalstories_spr"), ("one", "lpp_fmri")]
 def g2(an, ax, lv, term):
     q = mc[(mc.analysis == an) & (mc.axis == ax) & (mc.level == lv) & (mc.term == term)]
     assert len(q) <= 1; return q.iloc[0] if len(q) else None

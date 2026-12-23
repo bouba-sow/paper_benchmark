@@ -240,8 +240,8 @@ as released by \citet{szewczyk2022context}.
 \paragraph{Dataset-level robustness.}
 To determine whether our findings depend on aggregating heterogeneous 
 datasets, we repeat our analyses on two naturalistic datasets 
-independently: Natural Stories self-paced reading and Podcast 
-electrocorticography.
+independently: Natural Stories self-paced reading and Le Petit 
+Prince fMRI.
 
 \subsection{Quantifying Human--Model Alignment}
 
@@ -331,7 +331,7 @@ Appendices~\ref{app:implementation}--\ref{app:continuous}.
 \caption{\textbf{No model has the highest behavioral and neural alignment.}
 (A) Median normalized scores across all behavioral measures and 
 neural datasets.
-(B) Scores on Natural Stories and Podcast.
+(B) Scores on Natural Stories and Le Petit Prince.
 Circles identify Pareto-optimal models, and marker size encodes 
 parameter count.}
 \label{fig:pareto}
@@ -458,13 +458,13 @@ high behavioral and neural alignment.
 \toprule
  & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
- & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
+ & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & LPP \\
  & (20) & (9) & (12) & (12) & (10) & (10) & (4) & (4) & (1) & (1) \\
 \midrule
 \csname @@input\endcsname matched_table.tex
 \bottomrule
 \end{tabular}}
-\caption{Effect of each memory constraint in our trained networks (SE below). The first five rows give the difference from standard Transformers of the same size, trained on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. The last two columns are the two control datasets (NS SPR: Natural Stories self-paced reading). Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
+\caption{Effect of each memory constraint in our trained networks (SE below). The first five rows give the difference from standard Transformers of the same size, trained on the Pile. BabyLM and size rows come from the soft fit. Interaction rows give the change in each contrast on BabyLM. The first six and last two columns use normalized scores. Hard and rare pairs contain at least one qualifying word. Network columns use fractional ranks. The last two columns are the two control datasets (NS SPR: Natural Stories self-paced reading; LPP: Le Petit Prince fMRI). Counts give measures per outcome. Stars follow Table~\ref{tab:pooled}, with Holm adjustment over all non-size terms within each fit; significant estimates are in bold.}
 \label{tab:matched}
 \end{table*}
 
@@ -490,18 +490,19 @@ The behavioral end of the front is occupied by small constrained
 models (our 125M noisy and ALiBi Transformers and two BabyLM 
 GPT-BERT models), and the neural end by standard models 
 (Mamba, Pythia and RWKV-4, up to 7B parameters).
-On Natural Stories and Podcast (Figure~\ref{fig:pareto}B), 
-the behavioral end contains only BabyLM GPT-BERT models and 
-the rest of the front only standard models.
+On Natural Stories and Le Petit Prince (Figure~\ref{fig:pareto}B), 
+the behavioral end contains only models trained on BabyLM data 
+and the neural end only standard models (GPT-2, Qwen3 and 
+Llama 3.2).
 
 
 These opposing associations are also observed when considering 
-Natural Stories and Podcast independently 
+Natural Stories and Le Petit Prince independently 
 (Table~\ref{tab:pooled}, bottom rows).
 Memory-constrained models show a small but significant positive 
-difference on Natural Stories ($+.004$) and poorer alignment with Podcast 
-($-.156$), as do data-constrained models 
-($+.012$ and $-.222$, respectively).
+difference on Natural Stories ($+.004$) and poorer alignment with 
+Le Petit Prince ($-.013$), as do data-constrained models 
+($+.012$ and $-.044$, respectively).
 The observed dissociation is therefore not solely attributable 
 to the aggregation of heterogeneous datasets.
 
@@ -565,12 +566,12 @@ decreases, with each halving reducing behavioral alignment
 by $.017$ ($[.011,.022]$, $p<.001$).
 
 The same qualitative conclusion holds when considering Natural 
-Stories and Podcast independently.
+Stories and Le Petit Prince independently.
 No memory constraint significantly improves alignment with 
-Natural Stories.
-On Podcast, soft recency biases collectively yield a small 
-improvement ($+.043$, $p=.015$), whereas noisy attention and 
-hard context windows reduce alignment ($-.129$ and $-.050$, 
+either dataset.
+On Le Petit Prince, noisy attention reduces alignment 
+($-.012$, $p=.012$), and the soft recency biases and hard 
+context windows have no significant effect ($-.004$ and $-.007$, 
 respectively).
 
 Overall, the behavioral advantage observed across memory-constrained 
@@ -644,7 +645,7 @@ The two behavioral exceptions correspond to the task-directed
 reading conditions of ZuCo: sentiment judgment ($\rho=+.83$) 
 and relation extraction ($\rho=+.10$).
 The same opposing trends are observed on Natural Stories 
-($\rho=-.90$) and Podcast ($\rho=+.86$) independently.
+($\rho=-.90$) and Le Petit Prince ($\rho=+.75$) independently.
 The neural trend does not come from the number of predictors 
 in the regression, since every model contributes a single 
 dissimilarity predictor.
@@ -662,7 +663,7 @@ correlated ($\rho=-.67$).
 This correlation is largely explained by model size: after 
 adjusting for the number of parameters, it is $-.10$ ($p=.29$).
 This dissociation is also observed when considering Natural 
-Stories and Podcast independently ($\rho=-.81$;
+Stories and Le Petit Prince independently ($\rho=-.76$;
 Figure~\ref{fig:pareto}B).
 
 Together, these findings highlight the challenge of developing 
@@ -933,7 +934,7 @@ Variant & Models & Memory & Data & Memory & Data \\
 \toprule
  & \multicolumn{2}{c}{All datasets} & \multicolumn{2}{c}{Syntactic load} & \multicolumn{2}{c}{Word frequency} & \multicolumn{2}{c}{Network (rank)} & \multicolumn{2}{c}{One dataset} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
- & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & Podcast \\
+ & Behavior & Brain & easy & hard & frequent & rare & language & MD & NS SPR & LPP \\
 \midrule
 \csname @@input\endcsname dose_table.tex
 \bottomrule

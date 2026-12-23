@@ -141,7 +141,7 @@ pooled(B, "as coded")
 pooled(B[~((B.family == "attnc") & (B.memory == 0))], "without our standard models")
 print("our standard models:", B[(B.family == "attnc") & (B.memory == 0)].drop_duplicates("model_id").groupby(["group"]).size().to_dict())
 
-# ---- Figure 2: Pareto fronts, layout of page 2 of "Figures LLM-Human Benchmark.pdf": (A) all datasets, (B) Podcast ECoG x Natural Stories SPR
+# ---- Figure 2: Pareto fronts, layout of page 2 of "Figures LLM-Human Benchmark.pdf": (A) all datasets, (B) Le Petit Prince fMRI x Natural Stories SPR (Podcast ECoG until 2026-12-23)
 PCOL = {"LLM": ("Standard LLM", "#1f77b4"), "Memory-Constrained": ("Memory-Constrained", "#d62728"),
         "Constrained-BabyLM": ("Constrained-BabyLM", "#9467bd"), "BabyLM": ("BabyLM", "#2ca02c")}
 def short(m):
@@ -179,11 +179,11 @@ def front(x, y):
         if y.iloc[k] > best: keep.append(k); best = y.iloc[k]
     return keep
 P1 = C.dropna(subset=["reading", "brain"]).rename(columns={"brain": "x", "reading": "y"})
-W = B[B.dataset.isin(["podcast_ieeg", "naturalstories_spr"])].pivot_table(index="model_id", columns="dataset", values="score_norm")
-P2 = W.dropna().rename(columns={"podcast_ieeg": "x", "naturalstories_spr": "y"}).join(meta)
+W = B[B.dataset.isin(["lpp_fmri", "naturalstories_spr"])].pivot_table(index="model_id", columns="dataset", values="score_norm")
+P2 = W.dropna().rename(columns={"lpp_fmri": "x", "naturalstories_spr": "y"}).join(meta)
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 8})
 fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.9)); LAB = []
-for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "Natural Stories & Podcast"), "AB"):
+for ax, P, ttl, let in zip(axes, (P1, P2), ("All Datasets", "Natural Stories & Le Petit Prince"), "AB"):
     sz = 12 + 26 * (np.log10(P.n_params) - 7).clip(lower=0)
     for g, (name, col) in PCOL.items():
         m = P.group == g; ax.scatter(P.x[m], P.y[m], s=sz[m], color=col, alpha=.6, lw=.3, edgecolors="white")
