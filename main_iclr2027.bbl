@@ -1,4 +1,4 @@
-\begin{thebibliography}{78}
+\begin{thebibliography}{77}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{Abnar et~al.(2019)Abnar, Beinborn, Choenni, and
@@ -338,15 +338,6 @@ Laura Gwilliams, Jean-Remi King, Alec Marantz, and David Poeppel. 2022.
   for content and order.
 \newblock \emph{Nature Communications}, 13(1).
 \newblock MEG-MASC dataset, OpenNeuro ds \url{https://osf.io/rguwj/}.
-
-\bibitem[{Hadidi et~al.(2026)Hadidi, Feghhi, Song, Blank, and
-  Kao}]{hadidi2026spurious}
-Nima Hadidi, Ebrahim Feghhi, Bryan~H. Song, Idan~A. Blank, and Jonathan~C. Kao.
-  2026.
-\newblock \href {https://doi.org/10.1038/s41467-026-72253-7} {Spurious
-  alignment between large language models and brains can emerge from non-robust
-  methods and overlooked confounds}.
-\newblock \emph{Nature Communications}, 17:5769.
 
 \bibitem[{Hale(2001)}]{hale2001probabilistic}
 John Hale. 2001.

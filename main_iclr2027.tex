@@ -849,15 +849,9 @@ Within each dataset and region set, we rank the 198 trained networks by raw scor
 
 
 
-
-\section{Initialization and Context Controls}
-\label{app:lin}
-\paragraph{Untrained networks.} For ten Pythia-deduped sizes (14M to 12B) we score the released step-zero checkpoints with the same feature and scoring pipeline as the trained networks (Table~\ref{tab:untrained}). On every neural dataset the untrained median is less than 10\% of the trained one, and the trained score minus the initial score correlates positively with size ($.52$ to $.98$). The association of size with neural scores is thus an association with what training adds.
-
-\paragraph{Comparison with \citet{lin2025vectors}.} This result is specific to the evaluation protocol. In a separate ridge regression on Pereira with the released code of \citet{lin2025vectors} and eight sizes (70M to 12B), we encode the passage, take the final word of each sentence, and fit ridge regressions to language voxels with the two baseline predictors and nested selection of layer and penalty. The correlation of the training gain with size is $-.83$ when folds hold out sentences and $-.10$ when they hold out passages. Sentences within a passage share input and may share neural structure \citep{hadidi2026spurious}. The benchmark encodes Pereira sentences individually.
-
 \begin{table*}[t]
-\begin{minipage}[t]{.42\textwidth}
+\centering
+\begin{minipage}[t]{.6\textwidth}
 \centering
 \footnotesize
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lcccc@{}}
@@ -869,21 +863,6 @@ Dataset & Models & Ceiling, language & Ceiling, MD & $\rho$ \\
 \end{tabular}}
 \caption{The four datasets of the MD analysis. Ceiling: split-half gain in log-likelihood per pair, language and MD network. $\rho$: Spearman correlation between the raw scores on the two networks across the benchmark models. $^{a}$Two passage sets (243 and 384 sentences), scored separately.}
 \label{tab:md}
-\end{minipage}\hfill
-\begin{minipage}[t]{.55\textwidth}
-\centering
-\footnotesize\setlength{\tabcolsep}{4pt}
-\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lccccc@{}}
-\toprule
- & \multicolumn{2}{c}{Median score} & \multicolumn{3}{c}{$\rho$ with size} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-6}
-Dataset & Trained & Untrained & Trained & Untrained & Difference \\
-\midrule
-\csname @@input\endcsname untrained_table.tex
-\bottomrule
-\end{tabular}}
-\caption{Trained and untrained (step 0) Pythia-deduped on the nine neural datasets. Median normalized score over the ten sizes; Spearman correlation with model size of the trained score, the untrained score, and their difference.}
-\label{tab:untrained}
 \end{minipage}
 \end{table*}
 
