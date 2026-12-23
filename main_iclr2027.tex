@@ -10,7 +10,7 @@
 
 \title{Do Memory Constraints and Developmental Data Make Language Models More Similar to Human Behavior and Brains?}
 \author{Anonymous authors}
-\begin{document}    
+\begin{document}
 \maketitle
 
 \begin{abstract}
@@ -637,7 +637,7 @@ These opposing associations remain when considering only standard
 models ($\rho=-.89$ and $+.41$, respectively).
 
 This dissociation is consistent across individual datasets 
-(Table~\ref{tab:units}): model size is negatively and significantly 
+(Table~\ref{tab:units}, Figure~\ref{fig:scaling-units}): model size is negatively and significantly 
 associated with alignment on 18 of the 20 reading measures, and 
 positively and significantly associated with alignment on all 
 nine neural datasets.
@@ -925,6 +925,16 @@ Variant & Models & Memory & Data & Memory & Data \\
 \caption{Alternative specifications for Table~\ref{tab:pooled}. Coefficients (SE) for memory outside BabyLM and BabyLM without a memory constraint. Stars use unadjusted tests at the thresholds in Table~\ref{tab:pooled}, which uses Holm adjustment; this is why some stars of the first row differ from those of Table~\ref{tab:pooled}.}
 \label{tab:robust}
 \end{table*}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=.93\textwidth]{figures/fig_scaling_reading.pdf}
+
+\vspace{.6em}
+\includegraphics[width=.93\textwidth]{figures/fig_scaling_brain.pdf}
+\caption{\textbf{Larger models have lower alignment with reading times and higher alignment with neural data on almost every dataset.} Normalized score of each model against its number of parameters, for the 20 reading measures (top) and the nine neural datasets (bottom). Lines are least-squares fits on the logarithm of the number of parameters. $\rho$: Spearman correlation with model size, with stars as in Table~\ref{tab:units}.}
+\label{fig:scaling-units}
+\end{figure*}
 
 \begin{table*}[p]
 \centering
