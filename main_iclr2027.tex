@@ -551,9 +551,9 @@ Noisy attention tends to improve behavioral alignment ($+.019$,
 $[-.007,.045]$) while reducing neural alignment ($-.163$, 
 $[-.443,.117]$), although neither average effect is significant.
 These opposing effects become more pronounced with model size 
-(both interactions $p<.001$): at 125M parameters, noisy attention 
-increases behavioral alignment by $+.047$ but decreases neural 
-alignment by $-.347$ (Table~\ref{tab:endpoints}).
+(both interactions $p<.001$): at 125M parameters, the observed 
+difference from the standard Transformer is $+.047$ in behavioral 
+alignment and $-.347$ in neural alignment.
 Increasing the constraint strength further reduces neural 
 alignment ($-.018$ per penalty level, $p<.001$) without reliably 
 improving behavioral alignment.
@@ -645,6 +645,14 @@ reading conditions of ZuCo: sentiment judgment ($\rho=+.83$)
 and relation extraction ($\rho=+.10$).
 The same opposing trends are observed on Natural Stories 
 ($\rho=-.90$) and Podcast ($\rho=+.86$) independently.
+The neural trend does not come from the number of predictors 
+in the regression, since every model contributes a single 
+dissimilarity predictor.
+It does not come from the size of the architecture alone either: 
+untrained networks of the same sizes score below 10\% of the 
+trained ones on every neural dataset, and the gain from training 
+increases with size ($\rho=.52$ to $.98$; 
+Appendix~\ref{app:untrained}).
 
 When behavioral and neural alignment are considered jointly 
 (Figure~\ref{fig:pareto}A), no model achieves the highest alignment 
@@ -849,9 +857,12 @@ Within each dataset and region set, we rank the 198 trained networks by raw scor
 
 
 
+\section{Untrained Networks}
+\label{app:untrained}
+For ten Pythia-deduped sizes (14M to 12B) we score the released step-zero checkpoints with the same feature and scoring pipeline as the trained networks (Table~\ref{tab:untrained}). On every neural dataset the untrained median is less than 10\% of the trained one, and the trained score minus the initial score correlates positively with size ($.52$ to $.98$). The association of size with neural scores is thus an association with what training adds.
+
 \begin{table*}[t]
-\centering
-\begin{minipage}[t]{.6\textwidth}
+\begin{minipage}[t]{.42\textwidth}
 \centering
 \footnotesize
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lcccc@{}}
@@ -863,6 +874,21 @@ Dataset & Models & Ceiling, language & Ceiling, MD & $\rho$ \\
 \end{tabular}}
 \caption{The four datasets of the MD analysis. Ceiling: split-half gain in log-likelihood per pair, language and MD network. $\rho$: Spearman correlation between the raw scores on the two networks across the benchmark models. $^{a}$Two passage sets (243 and 384 sentences), scored separately.}
 \label{tab:md}
+\end{minipage}\hfill
+\begin{minipage}[t]{.55\textwidth}
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Median score} & \multicolumn{3}{c}{$\rho$ with size} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Dataset & Trained & Untrained & Trained & Untrained & Difference \\
+\midrule
+\csname @@input\endcsname untrained_table.tex
+\bottomrule
+\end{tabular}}
+\caption{Trained and untrained (step 0) Pythia-deduped on the nine neural datasets. Median normalized score over the ten sizes; Spearman correlation with model size of the trained score, the untrained score, and their difference.}
+\label{tab:untrained}
 \end{minipage}
 \end{table*}
 
@@ -897,48 +923,6 @@ Variant & Models & Memory & Data & Memory & Data \\
 \end{tabular}}
 \caption{Alternative specifications for Table~\ref{tab:pooled}. Coefficients (SE) for memory outside BabyLM and BabyLM without a memory constraint. Stars use unadjusted tests at the thresholds in Table~\ref{tab:pooled}, which uses Holm adjustment; this is why some stars of the first row differ from those of Table~\ref{tab:pooled}.}
 \label{tab:robust}
-\end{table*}
-
-
-
-
-
-
-
-\begin{table*}[p]
-\centering
-\begin{minipage}[t]{.6\textwidth}
-
-\centering
-\footnotesize
-\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}lcccc@{}}
-\toprule
-& \multicolumn{2}{c}{Reading} & \multicolumn{2}{c}{Neural}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Mechanism & 27M & 125M & 27M & 125M \\
-\midrule
-\csname @@input\endcsname endpoint_table.tex
-\bottomrule
-\end{tabular}}
-\caption{Observed differences from the standard Transformer at the smallest and largest sizes, on the Pile. We subtract the score of the standard network of the same size, seed and dataset, then average over settings, seeds and measures. The regressions include 46M as well.}
-\label{tab:endpoints}
-
-\vspace{1.2em}
-
-\centering
-\footnotesize
-\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{@{}llccccc@{}}
-\toprule
- & & \multicolumn{5}{c}{$\lambda$} \\
-\cmidrule(l){3-7}
-Training set & Size & 0 & $10^{-4}$ & $10^{-3}$ & $10^{-2}$ & $10^{-1}$ \\
-\midrule
-\csname @@input\endcsname theta_table.tex
-\bottomrule
-\end{tabular}}
-\caption{Noisy attention: learned decay rate $\theta$ of the noise precision (mean over heads, layers and three seeds) for each noise penalty $\lambda$. The precision of a token $d$ positions back is proportional to $e^{-\theta d}$, so it halves every $0.69/\theta$ tokens.}
-\label{tab:theta}
-\end{minipage}
 \end{table*}
 
 \begin{table*}[p]
